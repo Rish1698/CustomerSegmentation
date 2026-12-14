@@ -1,0 +1,1039 @@
+{
+    "version": "68.0",
+    "nodes": {
+        "L_ACC": {
+            "action": "load",
+            "parameters": {
+                "dataset": {
+                    "type": "analyticsDataset",
+                    "name": "SEG_Account"
+                },
+                "sampleDetails": {
+                    "sortBy": [],
+                    "type": "TopN"
+                },
+                "fields": [
+                    "Researched_Segment",
+                    "Segment_Group",
+                    "LOB_Final",
+                    "Is_Channel",
+                    "Revenue",
+                    "Gensets",
+                    "Criticality",
+                    "Holds_Contract",
+                    "CAMC_Revenue",
+                    "Potential",
+                    "Gensets_12y_Plus",
+                    "Dated_Gensets"
+                ]
+            },
+            "sources": []
+        },
+        "FI": {
+            "action": "sqlFilter",
+            "parameters": {
+                "sqlFilterExpression": "LOB_Final = 'Powergen' AND Is_Channel = 'No' AND Researched_Segment != 'Untagged' AND NOT startswith(Researched_Segment, 'Unclear')"
+            },
+            "sources": [
+                "L_ACC"
+            ]
+        },
+        "F0_0": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "case when Criticality in ('High','Critical') then Revenue else 0 end",
+                        "label": "HiCrit_Rev",
+                        "name": "HiCrit_Rev",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "FI"
+            ]
+        },
+        "F0": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "coalesce(Potential, 0)",
+                        "label": "Pot",
+                        "name": "Pot",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "F0_0"
+            ]
+        },
+        "AGG_X": {
+            "action": "extractGrains",
+            "parameters": {
+                "grainExtractions": []
+            },
+            "sources": [
+                "F0"
+            ]
+        },
+        "AGG": {
+            "action": "aggregate",
+            "parameters": {
+                "aggregations": [
+                    {
+                        "action": "COUNT",
+                        "label": "Accts",
+                        "name": "Accts"
+                    },
+                    {
+                        "action": "SUM",
+                        "label": "Revenue",
+                        "name": "Revenue",
+                        "source": "Revenue"
+                    },
+                    {
+                        "action": "SUM",
+                        "label": "Gensets",
+                        "name": "Gensets",
+                        "source": "Gensets"
+                    },
+                    {
+                        "action": "SUM",
+                        "label": "HiCrit_Rev",
+                        "name": "HiCrit_Rev",
+                        "source": "HiCrit_Rev"
+                    },
+                    {
+                        "action": "SUM",
+                        "label": "CAMC_Revenue",
+                        "name": "CAMC_Revenue",
+                        "source": "CAMC_Revenue"
+                    },
+                    {
+                        "action": "SUM",
+                        "label": "Potential",
+                        "name": "Potential",
+                        "source": "Pot"
+                    },
+                    {
+                        "action": "SUM",
+                        "label": "Gensets_12y",
+                        "name": "Gensets_12y",
+                        "source": "Gensets_12y_Plus"
+                    },
+                    {
+                        "action": "SUM",
+                        "label": "Dated_Gensets",
+                        "name": "Dated_Gensets",
+                        "source": "Dated_Gensets"
+                    }
+                ],
+                "groupings": [
+                    "Researched_Segment",
+                    "Segment_Group"
+                ],
+                "nodeType": "STANDARD",
+                "pivots": []
+            },
+            "sources": [
+                "AGG_X"
+            ]
+        },
+        "F1_0": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "'All'",
+                        "label": "All_Key",
+                        "name": "All_Key",
+                        "precision": 255,
+                        "type": "TEXT"
+                    }
+                ]
+            },
+            "sources": [
+                "AGG"
+            ]
+        },
+        "F1_1": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "Revenue / 10000000",
+                        "label": "Revenue_Cr",
+                        "name": "Revenue_Cr",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "F1_0"
+            ]
+        },
+        "F1_2": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "case when (Gensets) is null or (Gensets) = 0 then null else (Revenue / 100000) / (Gensets) end",
+                        "label": "Rev_per_Genset_L",
+                        "name": "Rev_per_Genset_L",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "F1_1"
+            ]
+        },
+        "F1_3": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "case when (Revenue) is null or (Revenue) = 0 then null else (100 * CAMC_Revenue) / (Revenue) end",
+                        "label": "Contract_Pct",
+                        "name": "Contract_Pct",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "F1_2"
+            ]
+        },
+        "F1_4": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "case when (Revenue) is null or (Revenue) = 0 then null else (100 * (Revenue - CAMC_Revenue)) / (Revenue) end",
+                        "label": "Uncontracted_Pct",
+                        "name": "Uncontracted_Pct",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "F1_3"
+            ]
+        },
+        "F1_5": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "case when (Revenue) is null or (Revenue) = 0 then null else (100 * HiCrit_Rev) / (Revenue) end",
+                        "label": "HiCrit_Pct",
+                        "name": "HiCrit_Pct",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "F1_4"
+            ]
+        },
+        "F1_6": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "case when (Revenue) is null or (Revenue) = 0 then null else (100 * Potential) / (Revenue) end",
+                        "label": "Potential_Pct",
+                        "name": "Potential_Pct",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "F1_5"
+            ]
+        },
+        "F1": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "case when (Dated_Gensets) is null or (Dated_Gensets) = 0 then null else (100 * Gensets_12y) / (Dated_Gensets) end",
+                        "label": "Aged12_Pct",
+                        "name": "Aged12_Pct",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "F1_6"
+            ]
+        },
+        "CR_TOP": {
+            "action": "computeRelative",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "row_number()",
+                        "label": "Rev_Rank",
+                        "name": "Rev_Rank",
+                        "precision": 10,
+                        "scale": 0,
+                        "type": "NUMBER"
+                    }
+                ],
+                "orderBy": [
+                    {
+                        "direction": "DESC",
+                        "fieldName": "Revenue"
+                    }
+                ],
+                "partitionBy": [
+                    "All_Key"
+                ]
+            },
+            "sources": [
+                "F1"
+            ]
+        },
+        "FI_TOP": {
+            "action": "sqlFilter",
+            "parameters": {
+                "sqlFilterExpression": "Rev_Rank <= 10"
+            },
+            "sources": [
+                "CR_TOP"
+            ]
+        },
+        "RK_REV": {
+            "action": "computeRelative",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "rank()",
+                        "label": "r_Revenue",
+                        "name": "r_Revenue",
+                        "precision": 10,
+                        "scale": 0,
+                        "type": "NUMBER"
+                    }
+                ],
+                "orderBy": [
+                    {
+                        "direction": "ASC",
+                        "fieldName": "Revenue"
+                    }
+                ],
+                "partitionBy": [
+                    "All_Key"
+                ]
+            },
+            "sources": [
+                "FI_TOP"
+            ]
+        },
+        "RK_GEN": {
+            "action": "computeRelative",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "rank()",
+                        "label": "r_Gensets",
+                        "name": "r_Gensets",
+                        "precision": 10,
+                        "scale": 0,
+                        "type": "NUMBER"
+                    }
+                ],
+                "orderBy": [
+                    {
+                        "direction": "ASC",
+                        "fieldName": "Gensets"
+                    }
+                ],
+                "partitionBy": [
+                    "All_Key"
+                ]
+            },
+            "sources": [
+                "RK_REV"
+            ]
+        },
+        "RK_RPG": {
+            "action": "computeRelative",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "rank()",
+                        "label": "r_Rev_per_Genset_L",
+                        "name": "r_Rev_per_Genset_L",
+                        "precision": 10,
+                        "scale": 0,
+                        "type": "NUMBER"
+                    }
+                ],
+                "orderBy": [
+                    {
+                        "direction": "ASC",
+                        "fieldName": "Rev_per_Genset_L"
+                    }
+                ],
+                "partitionBy": [
+                    "All_Key"
+                ]
+            },
+            "sources": [
+                "RK_GEN"
+            ]
+        },
+        "RK_HC": {
+            "action": "computeRelative",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "rank()",
+                        "label": "r_HiCrit_Pct",
+                        "name": "r_HiCrit_Pct",
+                        "precision": 10,
+                        "scale": 0,
+                        "type": "NUMBER"
+                    }
+                ],
+                "orderBy": [
+                    {
+                        "direction": "ASC",
+                        "fieldName": "HiCrit_Pct"
+                    }
+                ],
+                "partitionBy": [
+                    "All_Key"
+                ]
+            },
+            "sources": [
+                "RK_RPG"
+            ]
+        },
+        "RK_UNC": {
+            "action": "computeRelative",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "rank()",
+                        "label": "r_Uncontracted_Pct",
+                        "name": "r_Uncontracted_Pct",
+                        "precision": 10,
+                        "scale": 0,
+                        "type": "NUMBER"
+                    }
+                ],
+                "orderBy": [
+                    {
+                        "direction": "ASC",
+                        "fieldName": "Uncontracted_Pct"
+                    }
+                ],
+                "partitionBy": [
+                    "All_Key"
+                ]
+            },
+            "sources": [
+                "RK_HC"
+            ]
+        },
+        "RK_POT": {
+            "action": "computeRelative",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "rank()",
+                        "label": "r_Potential_Pct",
+                        "name": "r_Potential_Pct",
+                        "precision": 10,
+                        "scale": 0,
+                        "type": "NUMBER"
+                    }
+                ],
+                "orderBy": [
+                    {
+                        "direction": "ASC",
+                        "fieldName": "Potential_Pct"
+                    }
+                ],
+                "partitionBy": [
+                    "All_Key"
+                ]
+            },
+            "sources": [
+                "RK_UNC"
+            ]
+        },
+        "RK_AGE": {
+            "action": "computeRelative",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "rank()",
+                        "label": "r_Aged12_Pct",
+                        "name": "r_Aged12_Pct",
+                        "precision": 10,
+                        "scale": 0,
+                        "type": "NUMBER"
+                    }
+                ],
+                "orderBy": [
+                    {
+                        "direction": "ASC",
+                        "fieldName": "Aged12_Pct"
+                    }
+                ],
+                "partitionBy": [
+                    "All_Key"
+                ]
+            },
+            "sources": [
+                "RK_POT"
+            ]
+        },
+        "F2_0": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "0.40 * (r_Revenue - 1) / 9 * 100 + 0.20 * (r_Gensets - 1) / 9 * 100 + 0.25 * (r_Rev_per_Genset_L - 1) / 9 * 100 + 0.15 * (r_HiCrit_Pct - 1) / 9 * 100",
+                        "label": "Value_Score",
+                        "name": "Value_Score",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "RK_AGE"
+            ]
+        },
+        "F2": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "0.40 * (r_Uncontracted_Pct - 1) / 9 * 100 + 0.30 * (r_Potential_Pct - 1) / 9 * 100 + 0.30 * (r_Aged12_Pct - 1) / 9 * 100",
+                        "label": "Headroom_Score",
+                        "name": "Headroom_Score",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "F2_0"
+            ]
+        },
+        "F3": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "case when Value_Score >= 50 and Headroom_Score >= 50 then 'PRIORITY' when Value_Score >= 50 then 'PROTECT' when Headroom_Score >= 50 then 'DEVELOP' else 'MAINTAIN' end",
+                        "label": "Verdict",
+                        "name": "Verdict",
+                        "precision": 255,
+                        "type": "TEXT"
+                    }
+                ]
+            },
+            "sources": [
+                "F2"
+            ]
+        },
+        "S_OUT": {
+            "action": "schema",
+            "parameters": {
+                "fields": [],
+                "slice": {
+                    "fields": [
+                        "Researched_Segment",
+                        "Segment_Group",
+                        "Accts",
+                        "Revenue",
+                        "Revenue_Cr",
+                        "Gensets",
+                        "Rev_per_Genset_L",
+                        "Contract_Pct",
+                        "Uncontracted_Pct",
+                        "HiCrit_Pct",
+                        "Potential_Pct",
+                        "Aged12_Pct",
+                        "Rev_Rank",
+                        "Value_Score",
+                        "Headroom_Score",
+                        "Verdict"
+                    ],
+                    "ignoreMissingFields": true,
+                    "mode": "SELECT"
+                }
+            },
+            "sources": [
+                "F3"
+            ]
+        },
+        "OUT": {
+            "action": "save",
+            "parameters": {
+                "dataset": {
+                    "folderName": "Account_Segmentation",
+                    "label": "SEG_Segment_Scorecard",
+                    "name": "SEG_Segment_Scorecard",
+                    "type": "analyticsDataset"
+                },
+                "fields": [],
+                "measuresToCurrencies": []
+            },
+            "sources": [
+                "S_OUT"
+            ]
+        }
+    },
+    "ui": {
+        "nodes": {
+            "L_ACC": {
+                "label": "SEG_Account",
+                "type": "LOAD_DATASET",
+                "top": 113.58981577145695,
+                "left": 110.72814738283441,
+                "parameters": {
+                    "sampleSize": 2000
+                }
+            },
+            "FI": {
+                "label": "Powergen, end users, tagged",
+                "type": "FILTER",
+                "top": 252,
+                "left": 110.72814738283441
+            },
+            "T_F0": {
+                "label": "Per-account helpers",
+                "type": "TRANSFORM",
+                "top": 390.41018422854296,
+                "left": 110.72814738283441,
+                "graph": {
+                    "F0_0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "HiCrit_Rev"
+                    },
+                    "F0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "Pot"
+                    }
+                },
+                "connectors": [
+                    {
+                        "source": "F0_0",
+                        "target": "F0"
+                    }
+                ]
+            },
+            "AG_AGG": {
+                "label": "By segment",
+                "type": "AGGREGATE",
+                "top": 530.2,
+                "left": 112,
+                "graph": {
+                    "AGG_X": null,
+                    "AGG": null
+                },
+                "connectors": [
+                    {
+                        "source": "AGG_X",
+                        "target": "AGG"
+                    }
+                ]
+            },
+            "T_F1": {
+                "label": "Segment ratios",
+                "type": "TRANSFORM",
+                "top": 670.2,
+                "left": 112,
+                "graph": {
+                    "F1_0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "All_Key"
+                    },
+                    "F1_1": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "Revenue_Cr"
+                    },
+                    "F1_2": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "Rev_per_Genset_L"
+                    },
+                    "F1_3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "Contract_Pct"
+                    },
+                    "F1_4": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "Uncontracted_Pct"
+                    },
+                    "F1_5": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "HiCrit_Pct"
+                    },
+                    "F1_6": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "Potential_Pct"
+                    },
+                    "F1": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "Aged12_Pct"
+                    }
+                },
+                "connectors": [
+                    {
+                        "source": "F1_0",
+                        "target": "F1_1"
+                    },
+                    {
+                        "source": "F1_1",
+                        "target": "F1_2"
+                    },
+                    {
+                        "source": "F1_2",
+                        "target": "F1_3"
+                    },
+                    {
+                        "source": "F1_3",
+                        "target": "F1_4"
+                    },
+                    {
+                        "source": "F1_4",
+                        "target": "F1_5"
+                    },
+                    {
+                        "source": "F1_5",
+                        "target": "F1_6"
+                    },
+                    {
+                        "source": "F1_6",
+                        "target": "F1"
+                    }
+                ]
+            },
+            "T_CR_TOP": {
+                "label": "Row number",
+                "type": "TRANSFORM",
+                "top": 810.2,
+                "left": 112,
+                "graph": {
+                    "CR_TOP": {
+                        "label": "Row number"
+                    }
+                },
+                "connectors": []
+            },
+            "FI_TOP": {
+                "label": "Top 10 by revenue",
+                "type": "FILTER",
+                "top": 950.2,
+                "left": 112
+            },
+            "T_RK_REV": {
+                "label": "Rank Revenue",
+                "type": "TRANSFORM",
+                "top": 1090.2,
+                "left": 112,
+                "graph": {
+                    "RK_REV": {
+                        "label": "Rank Revenue"
+                    }
+                },
+                "connectors": []
+            },
+            "T_RK_GEN": {
+                "label": "Rank Gensets",
+                "type": "TRANSFORM",
+                "top": 1230.2,
+                "left": 112,
+                "graph": {
+                    "RK_GEN": {
+                        "label": "Rank Gensets"
+                    }
+                },
+                "connectors": []
+            },
+            "T_RK_RPG": {
+                "label": "Rank Rev_per_Genset_L",
+                "type": "TRANSFORM",
+                "top": 1370.2,
+                "left": 112,
+                "graph": {
+                    "RK_RPG": {
+                        "label": "Rank Rev_per_Genset_L"
+                    }
+                },
+                "connectors": []
+            },
+            "T_RK_HC": {
+                "label": "Rank HiCrit_Pct",
+                "type": "TRANSFORM",
+                "top": 1510.2,
+                "left": 112,
+                "graph": {
+                    "RK_HC": {
+                        "label": "Rank HiCrit_Pct"
+                    }
+                },
+                "connectors": []
+            },
+            "T_RK_UNC": {
+                "label": "Rank Uncontracted_Pct",
+                "type": "TRANSFORM",
+                "top": 110.72814738283441,
+                "left": 253.27185261716556,
+                "graph": {
+                    "RK_UNC": {
+                        "label": "Rank Uncontracted_Pct"
+                    }
+                },
+                "connectors": []
+            },
+            "T_RK_POT": {
+                "label": "Rank Potential_Pct",
+                "type": "TRANSFORM",
+                "top": 250.2,
+                "left": 252,
+                "graph": {
+                    "RK_POT": {
+                        "label": "Rank Potential_Pct"
+                    }
+                },
+                "connectors": []
+            },
+            "T_RK_AGE": {
+                "label": "Rank Aged12_Pct",
+                "type": "TRANSFORM",
+                "top": 390.2,
+                "left": 252,
+                "graph": {
+                    "RK_AGE": {
+                        "label": "Rank Aged12_Pct"
+                    }
+                },
+                "connectors": []
+            },
+            "T_F2": {
+                "label": "Scores",
+                "type": "TRANSFORM",
+                "top": 530.2,
+                "left": 252,
+                "graph": {
+                    "F2_0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "Value_Score"
+                    },
+                    "F2": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "Headroom_Score"
+                    }
+                },
+                "connectors": [
+                    {
+                        "source": "F2_0",
+                        "target": "F2"
+                    }
+                ]
+            },
+            "T_F3": {
+                "label": "Verdict",
+                "type": "TRANSFORM",
+                "top": 670.2,
+                "left": 252,
+                "graph": {
+                    "F3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "Verdict"
+                    }
+                },
+                "connectors": []
+            },
+            "T_S_OUT": {
+                "label": "Select columns",
+                "type": "TRANSFORM",
+                "top": 810.2,
+                "left": 252,
+                "graph": {
+                    "S_OUT": {
+                        "label": "Select columns"
+                    }
+                },
+                "connectors": []
+            },
+            "OUT": {
+                "label": "SEG_Segment_Scorecard",
+                "type": "OUTPUT",
+                "top": 950.2,
+                "left": 252
+            }
+        },
+        "connectors": [
+            {
+                "source": "L_ACC",
+                "target": "FI"
+            },
+            {
+                "source": "FI",
+                "target": "T_F0"
+            },
+            {
+                "source": "T_F0",
+                "target": "AG_AGG"
+            },
+            {
+                "source": "AG_AGG",
+                "target": "T_F1"
+            },
+            {
+                "source": "T_F1",
+                "target": "T_CR_TOP"
+            },
+            {
+                "source": "T_CR_TOP",
+                "target": "FI_TOP"
+            },
+            {
+                "source": "FI_TOP",
+                "target": "T_RK_REV"
+            },
+            {
+                "source": "T_RK_REV",
+                "target": "T_RK_GEN"
+            },
+            {
+                "source": "T_RK_GEN",
+                "target": "T_RK_RPG"
+            },
+            {
+                "source": "T_RK_RPG",
+                "target": "T_RK_HC"
+            },
+            {
+                "source": "T_RK_HC",
+                "target": "T_RK_UNC"
+            },
+            {
+                "source": "T_RK_UNC",
+                "target": "T_RK_POT"
+            },
+            {
+                "source": "T_RK_POT",
+                "target": "T_RK_AGE"
+            },
+            {
+                "source": "T_RK_AGE",
+                "target": "T_F2"
+            },
+            {
+                "source": "T_F2",
+                "target": "T_F3"
+            },
+            {
+                "source": "T_F3",
+                "target": "T_S_OUT"
+            },
+            {
+                "source": "T_S_OUT",
+                "target": "OUT"
+            }
+        ],
+        "hiddenColumns": []
+    }
+}
