@@ -1,0 +1,7770 @@
+{
+ "label": "Customer Segmentation",
+ "mobileDisabled": false,
+ "description": "Cummins account segmentation",
+ "state": {
+  "dataSourceLinksInfo": {
+   "enableAutomaticLinking": true,
+   "excludeRelationships": [],
+   "links": []
+  },
+  "filters": [
+   {
+    "dataset": {
+     "id": "0Fbhy00000008IXCAY",
+     "name": "SEG_Account",
+     "url": "/services/data/v68.0/wave/datasets/0Fbhy00000008IXCAY"
+    },
+    "dependent": true,
+    "fields": [
+     "In_Cohort"
+    ],
+    "locked": false,
+    "operator": "in"
+   },
+   {
+    "dataset": {
+     "id": "0Fbhy00000008IXCAY",
+     "name": "SEG_Account",
+     "url": "/services/data/v68.0/wave/datasets/0Fbhy00000008IXCAY"
+    },
+    "dependent": true,
+    "fields": [
+     "LOB_Final"
+    ],
+    "locked": false,
+    "operator": "in"
+   },
+   {
+    "dataset": {
+     "id": "0Fbhy00000008IXCAY",
+     "name": "SEG_Account",
+     "url": "/services/data/v68.0/wave/datasets/0Fbhy00000008IXCAY"
+    },
+    "dependent": true,
+    "fields": [
+     "Is_Channel"
+    ],
+    "locked": false,
+    "operator": "in"
+   },
+   {
+    "dataset": {
+     "id": "0Fbhy00000008IXCAY",
+     "name": "SEG_Account",
+     "url": "/services/data/v68.0/wave/datasets/0Fbhy00000008IXCAY"
+    },
+    "dependent": true,
+    "fields": [
+     "Segment_Group"
+    ],
+    "locked": false,
+    "operator": "in"
+   },
+   {
+    "dataset": {
+     "id": "0Fbhy00000008IXCAY",
+     "name": "SEG_Account",
+     "url": "/services/data/v68.0/wave/datasets/0Fbhy00000008IXCAY"
+    },
+    "dependent": true,
+    "fields": [
+     "Researched_Segment"
+    ],
+    "locked": false,
+    "operator": "in"
+   },
+   {
+    "dataset": {
+     "id": "0Fbhy00000008IXCAY",
+     "name": "SEG_Account",
+     "url": "/services/data/v68.0/wave/datasets/0Fbhy00000008IXCAY"
+    },
+    "dependent": true,
+    "fields": [
+     "Customer_Segment"
+    ],
+    "locked": false,
+    "operator": "in"
+   },
+   {
+    "dataset": {
+     "id": "0Fbhy00000008IXCAY",
+     "name": "SEG_Account",
+     "url": "/services/data/v68.0/wave/datasets/0Fbhy00000008IXCAY"
+    },
+    "dependent": true,
+    "fields": [
+     "Criticality"
+    ],
+    "locked": false,
+    "operator": "in"
+   },
+   {
+    "dataset": {
+     "id": "0Fbhy00000008IXCAY",
+     "name": "SEG_Account",
+     "url": "/services/data/v68.0/wave/datasets/0Fbhy00000008IXCAY"
+    },
+    "dependent": true,
+    "fields": [
+     "Fleet_Band"
+    ],
+    "locked": false,
+    "operator": "in"
+   },
+   {
+    "dataset": {
+     "id": "0Fbhy00000008IXCAY",
+     "name": "SEG_Account",
+     "url": "/services/data/v68.0/wave/datasets/0Fbhy00000008IXCAY"
+    },
+    "dependent": true,
+    "fields": [
+     "CAMC_Status"
+    ],
+    "locked": false,
+    "operator": "in"
+   }
+  ],
+  "gridLayouts": [
+   {
+    "name": "Default",
+    "numColumns": 12,
+    "pages": [
+     {
+      "label": "Overview",
+      "name": "page_1",
+      "navigationHidden": false,
+      "widgets": [
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "title_0",
+        "row": 0,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#F3F6FB",
+         "borderColor": "#F3F6FB",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "filters_0",
+        "row": 4,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 2,
+        "column": 0,
+        "name": "kpi_Accounts",
+        "row": 7,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#2F6FE4",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 2,
+        "column": 2,
+        "name": "kpi_Revenue_Cr",
+        "row": 7,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#1FA971",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 2,
+        "column": 4,
+        "name": "kpi_Gensets",
+        "row": 7,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#1BA9C9",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 2,
+        "column": 6,
+        "name": "kpi_Rs_L_per_Genset",
+        "row": 7,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#2D9CDB",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 2,
+        "column": 8,
+        "name": "kpi_Contract_Cover_Pct",
+        "row": 7,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#8B5CF6",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 2,
+        "column": 10,
+        "name": "kpi_Potential_Cr",
+        "row": 7,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E8A317",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 4,
+        "column": 4,
+        "name": "ch_lob",
+        "row": 10,
+        "rowspan": 9,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 4,
+        "column": 0,
+        "name": "ch_month",
+        "row": 10,
+        "rowspan": 9,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "note_camc",
+        "row": 6,
+        "rowspan": 1,
+        "widgetStyle": {
+         "backgroundColor": "#EAF2FF",
+         "borderColor": "#C9DCF9",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 10,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 4,
+        "column": 8,
+        "name": "ins_1",
+        "row": 10,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#EAF2FF",
+         "borderColor": "#2F6FE4",
+         "borderEdges": [
+          "left"
+         ],
+         "borderRadius": 8,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 4,
+        "column": 8,
+        "name": "ins_2",
+        "row": 12,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#E8F8F0",
+         "borderColor": "#1FA971",
+         "borderEdges": [
+          "left"
+         ],
+         "borderRadius": 8,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 4,
+        "column": 8,
+        "name": "ins_3",
+        "row": 14,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#FDECEC",
+         "borderColor": "#E5484D",
+         "borderEdges": [
+          "left"
+         ],
+         "borderRadius": 8,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 4,
+        "column": 8,
+        "name": "ins_4",
+        "row": 16,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFF6E0",
+         "borderColor": "#E8A317",
+         "borderEdges": [
+          "left"
+         ],
+         "borderRadius": 8,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 5,
+        "column": 7,
+        "name": "ch_act_p1",
+        "row": 19,
+        "rowspan": 10,
+        "widgetStyle": {}
+       },
+       {
+        "row": 2,
+        "column": 0,
+        "rowspan": 2,
+        "colspan": 12,
+        "name": "navigation_1",
+        "widgetStyle": {
+         "borderRadius": 12,
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderWidth": 1
+        }
+       },
+       {
+        "row": 19,
+        "column": 0,
+        "rowspan": 10,
+        "colspan": 7,
+        "name": "repeater_1",
+        "widgetStyle": {}
+       }
+      ]
+     },
+     {
+      "label": "Who they are",
+      "name": "page_2",
+      "navigationHidden": false,
+      "widgets": [
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "title_1",
+        "row": 0,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#F3F6FB",
+         "borderColor": "#F3F6FB",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "filters_1",
+        "row": 4,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 6,
+        "column": 0,
+        "name": "ch_seg",
+        "row": 9,
+        "rowspan": 14,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 6,
+        "column": 6,
+        "name": "ch_conf",
+        "row": 9,
+        "rowspan": 5,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 6,
+        "column": 6,
+        "name": "ch_grp",
+        "row": 14,
+        "rowspan": 9,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "ch_lobcs",
+        "row": 23,
+        "rowspan": 10,
+        "widgetStyle": {}
+       },
+       {
+        "name": "navigation_1",
+        "row": 2,
+        "column": 0,
+        "colspan": 12,
+        "rowspan": 2,
+        "widgetStyle": {
+         "borderRadius": 12,
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderWidth": 1
+        }
+       }
+      ]
+     },
+     {
+      "label": "Fleet profile",
+      "name": "page_3",
+      "navigationHidden": false,
+      "widgets": [
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "title_2",
+        "row": 0,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#F3F6FB",
+         "borderColor": "#F3F6FB",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "filters_2",
+        "row": 4,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 6,
+        "column": 0,
+        "name": "ch_fl_0",
+        "row": 12,
+        "rowspan": 8,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 6,
+        "column": 6,
+        "name": "ch_fl_1",
+        "row": 12,
+        "rowspan": 8,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 6,
+        "column": 0,
+        "name": "ch_fl_2",
+        "row": 20,
+        "rowspan": 8,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 6,
+        "column": 6,
+        "name": "ch_fl_3",
+        "row": 20,
+        "rowspan": 8,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 6,
+        "column": 0,
+        "name": "ch_fl_4",
+        "row": 28,
+        "rowspan": 8,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 6,
+        "column": 6,
+        "name": "ch_fl_5",
+        "row": 28,
+        "rowspan": 8,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 6,
+        "column": 0,
+        "name": "kpi_Duty_Hrs_Month",
+        "row": 7,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#2F6FE4",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 6,
+        "column": 6,
+        "name": "kpi_Past_12y_Pct_of_Dated",
+        "row": 7,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#1FA971",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "name": "navigation_1",
+        "row": 2,
+        "column": 0,
+        "colspan": 12,
+        "rowspan": 2,
+        "widgetStyle": {
+         "borderRadius": 12,
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderWidth": 1
+        }
+       }
+      ]
+     },
+     {
+      "label": "Targeting grid",
+      "name": "page_4",
+      "navigationHidden": false,
+      "widgets": [
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "title_3",
+        "row": 0,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#F3F6FB",
+         "borderColor": "#F3F6FB",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 6,
+        "column": 0,
+        "name": "ch_scatter",
+        "row": 5,
+        "rowspan": 14,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 6,
+        "column": 6,
+        "name": "tb_sc",
+        "row": 5,
+        "rowspan": 14,
+        "widgetStyle": {}
+       },
+       {
+        "name": "navigation_1",
+        "row": 2,
+        "column": 0,
+        "colspan": 12,
+        "rowspan": 2,
+        "widgetStyle": {
+         "borderRadius": 12,
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderWidth": 1
+        }
+       }
+      ]
+     },
+     {
+      "label": "Priority accounts",
+      "name": "page_5",
+      "navigationHidden": false,
+      "widgets": [
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "title_4",
+        "row": 0,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#F3F6FB",
+         "borderColor": "#F3F6FB",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "filters_4",
+        "row": 4,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 4,
+        "column": 0,
+        "name": "ch_act",
+        "row": 9,
+        "rowspan": 8,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 8,
+        "column": 4,
+        "name": "tb_acct",
+        "row": 9,
+        "rowspan": 16,
+        "widgetStyle": {}
+       },
+       {
+        "name": "navigation_1",
+        "row": 2,
+        "column": 0,
+        "colspan": 12,
+        "rowspan": 2,
+        "widgetStyle": {
+         "borderRadius": 12,
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderWidth": 1
+        }
+       }
+      ]
+     },
+     {
+      "label": "Triggers",
+      "name": "page_6",
+      "navigationHidden": false,
+      "widgets": [
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "title_5",
+        "row": 0,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#F3F6FB",
+         "borderColor": "#F3F6FB",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "filters_5",
+        "row": 4,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 3,
+        "column": 0,
+        "name": "tr_DEF_Due",
+        "row": 9,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#1BA9C9",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 3,
+        "column": 3,
+        "name": "tr_Falling",
+        "row": 9,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#2D9CDB",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 3,
+        "column": 6,
+        "name": "tr_Rescue",
+        "row": 9,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#8B5CF6",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 3,
+        "column": 9,
+        "name": "tr_No_Retrofit_5plus",
+        "row": 9,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E8A317",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "tb_trl",
+        "row": 12,
+        "rowspan": 14,
+        "widgetStyle": {}
+       },
+       {
+        "name": "navigation_1",
+        "row": 2,
+        "column": 0,
+        "colspan": 12,
+        "rowspan": 2,
+        "widgetStyle": {
+         "borderRadius": 12,
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderWidth": 1
+        }
+       }
+      ]
+     },
+     {
+      "label": "Parts & pitches",
+      "name": "page_7",
+      "navigationHidden": false,
+      "widgets": [
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "title_6",
+        "row": 0,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#F3F6FB",
+         "borderColor": "#F3F6FB",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "filters_6",
+        "row": 4,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 3,
+        "column": 0,
+        "name": "pt_Parts_Cr",
+        "row": 9,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#2F6FE4",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 3,
+        "column": 3,
+        "name": "pt_DEF_L",
+        "row": 9,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#1FA971",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 3,
+        "column": 6,
+        "name": "pt_Retrofit_L",
+        "row": 9,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#1BA9C9",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 3,
+        "column": 9,
+        "name": "pt_PCC_L",
+        "row": 9,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#2D9CDB",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "tb_prta",
+        "row": 12,
+        "rowspan": 12,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "pt_note",
+        "row": 24,
+        "rowspan": 2,
+        "widgetStyle": {}
+       },
+       {
+        "name": "navigation_1",
+        "row": 2,
+        "column": 0,
+        "colspan": 12,
+        "rowspan": 2,
+        "widgetStyle": {
+         "borderRadius": 12,
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderWidth": 1
+        }
+       }
+      ]
+     },
+     {
+      "label": "Trend",
+      "name": "page_8",
+      "navigationHidden": false,
+      "widgets": [
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "title_7",
+        "row": 0,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#F3F6FB",
+         "borderColor": "#F3F6FB",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "filters_7",
+        "row": 4,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "ch_mtr",
+        "row": 9,
+        "rowspan": 10,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "ch_h1",
+        "row": 19,
+        "rowspan": 12,
+        "widgetStyle": {}
+       },
+       {
+        "name": "navigation_1",
+        "row": 2,
+        "column": 0,
+        "colspan": 12,
+        "rowspan": 2,
+        "widgetStyle": {
+         "borderRadius": 12,
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderWidth": 1
+        }
+       }
+      ]
+     },
+     {
+      "label": "Data coverage",
+      "name": "page_9",
+      "navigationHidden": false,
+      "widgets": [
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "title_8",
+        "row": 0,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#F3F6FB",
+         "borderColor": "#F3F6FB",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "filters_8",
+        "row": 4,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 1
+        }
+       },
+       {
+        "colspan": 3,
+        "column": 0,
+        "name": "cv_kVA_Pct",
+        "row": 9,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#8B5CF6",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 3,
+        "column": 3,
+        "name": "cv_Dated_Pct",
+        "row": 9,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E8A317",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 3,
+        "column": 6,
+        "name": "cv_Measured_Pct",
+        "row": 9,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#2F6FE4",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 3,
+        "column": 9,
+        "name": "cv_HP_Pct",
+        "row": 9,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#1FA971",
+         "borderEdges": [
+          "top"
+         ],
+         "borderRadius": 12,
+         "borderWidth": 4
+        }
+       },
+       {
+        "colspan": 4,
+        "column": 0,
+        "name": "ch_cv_LOB_Source",
+        "row": 12,
+        "rowspan": 7,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 4,
+        "column": 4,
+        "name": "ch_cv_Segment_Confidence",
+        "row": 12,
+        "rowspan": 7,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 4,
+        "column": 8,
+        "name": "ch_cv_CS_Verified",
+        "row": 12,
+        "rowspan": 7,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 4,
+        "column": 0,
+        "name": "ch_cv_HP_Basis",
+        "row": 19,
+        "rowspan": 7,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 4,
+        "column": 4,
+        "name": "ch_cv_Duty_Basis",
+        "row": 19,
+        "rowspan": 7,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 4,
+        "column": 8,
+        "name": "ch_cv_Potential_Basis",
+        "row": 19,
+        "rowspan": 7,
+        "widgetStyle": {}
+       },
+       {
+        "colspan": 12,
+        "column": 0,
+        "name": "cv_caveats",
+        "row": 26,
+        "rowspan": 4,
+        "widgetStyle": {}
+       },
+       {
+        "name": "navigation_1",
+        "row": 2,
+        "column": 0,
+        "colspan": 12,
+        "rowspan": 2,
+        "widgetStyle": {
+         "borderRadius": 12,
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#E3E8F0",
+         "borderEdges": [
+          "all"
+         ],
+         "borderWidth": 1
+        }
+       }
+      ]
+     }
+    ],
+    "rowHeight": "normal",
+    "selectors": [],
+    "style": {
+     "alignmentX": "left",
+     "alignmentY": "top",
+     "backgroundColor": "#F3F6FB",
+     "cellSpacingX": 10,
+     "cellSpacingY": 10,
+     "fit": "original",
+     "gutterColor": "#F3F6FB"
+    },
+    "version": 1
+   }
+  ],
+  "layouts": [],
+  "steps": {
+   "h1": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "h1",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = filter q by 'Researched_Segment' != \"Untagged\";\nq = filter q by 'Researched_Segment' not in [\"Channel - not an end user\", \"Unclear - needs BDM\"];\nq = group q by 'Researched_Segment';\nq = foreach q generate 'Researched_Segment' as 'Researched_Segment', sum('H1_Base') / 10000000 as 'Apr_Sep_2025_Cr', sum('H1_Current') / 10000000 as 'Apr_Sep_2026_Cr';\nq = order q by 'Apr_Sep_2026_Cr' desc;\nq = limit q 20;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "conf": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "conf",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by 'Segment_Confidence';\nq = foreach q generate 'Segment_Confidence' as 'Segment_Confidence', sum('Revenue') / 10000000 as 'Revenue_Cr', count() as 'Accounts';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 50;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "lobcs": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "lobcs",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by ('LOB_Final', 'Customer_Segment');\nq = foreach q generate 'LOB_Final' as 'LOB_Final', 'Customer_Segment' as 'Customer_Segment', count() as 'Accounts';\nq = limit q 1000;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "cov": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "cov",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by all;\nq = foreach q generate sum('Gensets') as 'Gensets', 100 * sum('kVA_Gensets') / sum('Gensets') as 'kVA_Pct', 100 * sum('Dated_Gensets') / sum('Gensets') as 'Dated_Pct', 100 * sum('Measured_Gensets') / sum('Gensets') as 'Measured_Pct', 100 * sum('HP_Classed_Gensets') / sum('Gensets') as 'HP_Pct';",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "cv_HP_Basis": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "cv_HP_Basis",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by 'HP_Basis';\nq = foreach q generate 'HP_Basis' as 'HP_Basis', sum('Revenue') / 10000000 as 'Revenue_Cr', count() as 'Accounts';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 50;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "fl_5": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "fl_5",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by 'Holds_Contract';\nq = foreach q generate 'Holds_Contract' as 'Holds_Contract', sum('Revenue') / 10000000 as 'Revenue_Cr', count() as 'Accounts', sum('Gensets') as 'Gensets', 100 * sum('Dated_Gensets') / sum('Gensets') as 'Dated_Pct', 100 * sum('Measured_Gensets') / sum('Gensets') as 'Measured_Pct', 100 * sum('kVA_Gensets') / sum('Gensets') as 'kVA_Pct', sum('Revenue') / sum('Gensets') / 100000 as 'Rs_L_per_Genset';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 50;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "act": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "act",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = filter q by 'Segment_Verdict' == \"PRIORITY\";\nq = group q by 'Priority_Action';\nq = foreach q generate 'Priority_Action' as 'Priority_Action', count() as 'Accounts', sum('Revenue') / 10000000 as 'Revenue_Cr';",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "seg": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "seg",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = filter q by 'Researched_Segment' != \"Untagged\";\nq = filter q by 'Researched_Segment' not in [\"Channel - not an end user\", \"Unclear - needs BDM\"];\nq = group q by 'Researched_Segment';\nq = foreach q generate 'Researched_Segment' as 'Researched_Segment', sum('Revenue') / 10000000 as 'Revenue_Cr', count() as 'Accounts', 100 * sum('CAMC_Revenue') / sum('Revenue') as 'Contract_Pct';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 20;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "fl_4": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "fl_4",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by 'HP_Mix';\nq = foreach q generate 'HP_Mix' as 'HP_Mix', sum('Revenue') / 10000000 as 'Revenue_Cr', count() as 'Accounts', sum('Gensets') as 'Gensets', 100 * sum('Dated_Gensets') / sum('Gensets') as 'Dated_Pct', 100 * sum('Measured_Gensets') / sum('Gensets') as 'Measured_Pct', 100 * sum('kVA_Gensets') / sum('Gensets') as 'kVA_Pct', sum('Revenue') / sum('Gensets') / 100000 as 'Rs_L_per_Genset';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 50;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "cv_Potential_Basis": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "cv_Potential_Basis",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by 'Potential_Basis';\nq = foreach q generate 'Potential_Basis' as 'Potential_Basis', sum('Revenue') / 10000000 as 'Revenue_Cr', count() as 'Accounts';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 50;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "fl_3": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "fl_3",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by 'kVA_Band_Final';\nq = foreach q generate 'kVA_Band_Final' as 'kVA_Band_Final', sum('Revenue') / 10000000 as 'Revenue_Cr', count() as 'Accounts', sum('Gensets') as 'Gensets', 100 * sum('Dated_Gensets') / sum('Gensets') as 'Dated_Pct', 100 * sum('Measured_Gensets') / sum('Gensets') as 'Measured_Pct', 100 * sum('kVA_Gensets') / sum('Gensets') as 'kVA_Pct', sum('Revenue') / sum('Gensets') / 100000 as 'Rs_L_per_Genset';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 50;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "fl_2": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "fl_2",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by 'Age_Band';\nq = foreach q generate 'Age_Band' as 'Age_Band', sum('Revenue') / 10000000 as 'Revenue_Cr', count() as 'Accounts', sum('Gensets') as 'Gensets', 100 * sum('Dated_Gensets') / sum('Gensets') as 'Dated_Pct', 100 * sum('Measured_Gensets') / sum('Gensets') as 'Measured_Pct', 100 * sum('kVA_Gensets') / sum('Gensets') as 'kVA_Pct', sum('Revenue') / sum('Gensets') / 100000 as 'Rs_L_per_Genset';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 50;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "scg": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "scg",
+    "numbers": [],
+    "query": "q = load \"SEG_Segment_Scorecard\";\nq = foreach q generate 'Researched_Segment' as 'Researched_Segment', 'Verdict' as 'Verdict', 'Value_Score' as 'Value_Score', 'Headroom_Score' as 'Headroom_Score', 'Revenue_Cr' as 'Revenue_Cr';\nq = limit q 20;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": false,
+    "sortable": true
+   },
+   "fl_1": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "fl_1",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by 'Usage_Band';\nq = foreach q generate 'Usage_Band' as 'Usage_Band', sum('Revenue') / 10000000 as 'Revenue_Cr', count() as 'Accounts', sum('Gensets') as 'Gensets', 100 * sum('Dated_Gensets') / sum('Gensets') as 'Dated_Pct', 100 * sum('Measured_Gensets') / sum('Gensets') as 'Measured_Pct', 100 * sum('kVA_Gensets') / sum('Gensets') as 'kVA_Pct', sum('Revenue') / sum('Gensets') / 100000 as 'Rs_L_per_Genset';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 50;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "fl_0": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "fl_0",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by 'Criticality';\nq = foreach q generate 'Criticality' as 'Criticality', sum('Revenue') / 10000000 as 'Revenue_Cr', count() as 'Accounts', sum('Gensets') as 'Gensets', 100 * sum('Dated_Gensets') / sum('Gensets') as 'Dated_Pct', 100 * sum('Measured_Gensets') / sum('Gensets') as 'Measured_Pct', 100 * sum('kVA_Gensets') / sum('Gensets') as 'kVA_Pct', sum('Revenue') / sum('Gensets') / 100000 as 'Rs_L_per_Genset';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 50;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "cv_Duty_Basis": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "cv_Duty_Basis",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by 'Duty_Basis';\nq = foreach q generate 'Duty_Basis' as 'Duty_Basis', sum('Revenue') / 10000000 as 'Revenue_Cr', count() as 'Accounts';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 50;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "prta": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "prta",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = filter q by 'Parts_Value' > 0;\nq = foreach q generate 'Account_Name' as 'Account', 'Engine_Platform' as 'Platform', 'kVA_Band_Final' as 'kVA_Band', 'Parts_Value' / 100000 as 'Parts_L', 'Gensets' as 'Gensets', 'Parts_Value' / 'Gensets' / 1000 as 'Parts_K_per_Genset';\nq = order q by 'Parts_L' desc;\nq = limit q 500;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "grp": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "grp",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by ('Segment_Group', 'Researched_Segment');\nq = foreach q generate 'Segment_Group' as 'Segment_Group', 'Researched_Segment' as 'Researched_Segment', sum('Revenue') / 10000000 as 'Revenue_Cr';\nq = limit q 500;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "kpi": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "kpi",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = foreach q generate 'Revenue' as 'Revenue', 'Gensets' as 'Gensets', 'CAMC_Revenue' as 'CAMC_Revenue', 'Gensets_12y_Plus' as 'Gensets_12y_Plus', 'Dated_Gensets' as 'Dated_Gensets', 'Potential' as 'Potential', 'Measured_Gensets' as 'Measured_Gensets', 'Duty_Hrs_Month' * 'Measured_Gensets' as 'Duty_x_Measured';\nq = group q by all;\nq = foreach q generate count() as 'Accounts', sum('Revenue') / 10000000 as 'Revenue_Cr', sum('Gensets') as 'Gensets', sum('Revenue') / sum('Gensets') / 100000 as 'Rs_L_per_Genset', 100 * sum('CAMC_Revenue') / sum('Revenue') as 'Contract_Cover_Pct', sum('Duty_x_Measured') / sum('Measured_Gensets') as 'Duty_Hrs_Month', 100 * sum('Gensets_12y_Plus') / sum('Dated_Gensets') as 'Past_12y_Pct_of_Dated', sum('Potential') / 10000000 as 'Potential_Cr', sum('Dated_Gensets') as 'Dated_Gensets', sum('Measured_Gensets') as 'Measured_Gensets';",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "sct": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "sct",
+    "numbers": [],
+    "query": "q = load \"SEG_Segment_Scorecard\";\nq = foreach q generate 'Researched_Segment' as 'Segment', 'Accts' as 'Accts', 'Revenue_Cr' as 'Rs_Cr', 'Gensets' as 'Gensets', 'Rev_per_Genset_L' as 'Rs_L_per_genset', 'Contract_Pct' as 'Contract_Pct', 'HiCrit_Pct' as 'HiCrit_Pct', 'Potential_Pct' as 'Potential_Pct', 'Aged12_Pct' as 'Past_12y_Pct_of_Dated', 'Value_Score' as 'Value', 'Headroom_Score' as 'Headroom', 'Verdict' as 'Verdict';\nq = order q by 'Rs_Cr' desc;\nq = limit q 20;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": false,
+    "sortable": true
+   },
+   "trg": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "trg",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = foreach q generate (case when 'Trig_DEF' == \"Yes\" then 1 else 0 end) as 'd', (case when 'Falling_Spend' == \"Yes\" then 1 else 0 end) as 'f', (case when 'Candidate_Action' == \"RESCUE\" then 1 else 0 end) as 'r', (case when 'Retrofit_Buyer' == \"No\" && 'Gensets' >= 5 then 1 else 0 end) as 'nr';\nq = group q by all;\nq = foreach q generate sum('d') as 'DEF_Due', sum('f') as 'Falling', sum('r') as 'Rescue', sum('nr') as 'No_Retrofit_5plus';",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "mtr": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "mtr",
+    "numbers": [],
+    "query": "q = load \"SEG_Account_Month\";\nq = group q by ('Month', 'LOB_Final');\nq = foreach q generate 'Month' as 'Month', 'LOB_Final' as 'LOB_Final', sum('Revenue') / 10000000 as 'Revenue_Cr';\nq = order q by 'Month' asc;\nq = limit q 2000;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "cv_CS_Verified": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "cv_CS_Verified",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by 'CS_Verified';\nq = foreach q generate 'CS_Verified' as 'CS_Verified', sum('Revenue') / 10000000 as 'Revenue_Cr', count() as 'Accounts';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 50;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "cv_LOB_Source": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "cv_LOB_Source",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by 'LOB_Source';\nq = foreach q generate 'LOB_Source' as 'LOB_Source', sum('Revenue') / 10000000 as 'Revenue_Cr', count() as 'Accounts';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 50;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "trl": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "trl",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = filter q by 'Trig_DEF' == \"Yes\" || 'Falling_Spend' == \"Yes\" || 'Candidate_Action' == \"RESCUE\" || ('Retrofit_Buyer' == \"No\" && 'Gensets' >= 5);\nq = foreach q generate 'Account_Name' as 'Account', 'Researched_Segment' as 'Segment', 'Trig_DEF' as 'DEF_Due', 'Falling_Spend' as 'Falling', 'Candidate_Action' as 'Action', 'Retrofit_Buyer' as 'Retrofit_Bought', 'DEF_New_Sets' as 'CPCB_IV_Sets', 'kVA_Band_Final' as 'kVA_Band', 'Growth_H1_Pct' as 'Growth_H1_Pct', 'Revenue_Cr' as 'Rs_Cr';\nq = order q by 'Rs_Cr' desc;\nq = limit q 1000;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "prt": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "prt",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by all;\nq = foreach q generate sum('Parts_Value') / 10000000 as 'Parts_Cr', sum('DEF_Value') / 100000 as 'DEF_L', sum('Retrofit_Value') / 100000 as 'Retrofit_L', sum('PCC_Value') / 100000 as 'PCC_L';",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "cv_Segment_Confidence": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "cv_Segment_Confidence",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by 'Segment_Confidence';\nq = foreach q generate 'Segment_Confidence' as 'Segment_Confidence', sum('Revenue') / 10000000 as 'Revenue_Cr', count() as 'Accounts';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 50;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "month": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "month",
+    "numbers": [],
+    "query": "q = load \"SEG_Account_Month\";\nq = group q by ('Month', 'Sales_Type');\nq = foreach q generate 'Month' as 'Month', 'Sales_Type' as 'Sales_Type', sum('Revenue') / 10000000 as 'Revenue_Cr';\nq = order q by 'Month' asc;\nq = limit q 2000;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "lob": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "lob",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = group q by 'LOB_Final';\nq = foreach q generate 'LOB_Final' as 'LOB_Final', sum('Revenue') / 10000000 as 'Revenue_Cr', count() as 'Accounts', sum('Revenue') / sum('Gensets') / 100000 as 'Rs_L_per_Genset', sum('Gensets') as 'Gensets';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 50;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "acct": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "acct",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = filter q by 'Segment_Verdict' == \"PRIORITY\";\nq = foreach q generate 'Account_Name' as 'Account', 'Researched_Segment' as 'Segment', 'Priority_Action' as 'Action', 'Action_Reason' as 'Reason', 'Action_Flags' as 'Flags', 'Revenue_Cr' as 'Rs_Cr', 'Gensets' as 'Gensets', 'Growth_H1_Pct' as 'Growth_H1_Pct', 'Holds_Contract' as 'Contract', 'Potential_Cr' as 'Potential_Cr_benchmark';\nq = order q by 'Rs_Cr' desc;\nq = limit q 1000;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "segr": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "segr",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = filter q by 'Researched_Segment' != \"Untagged\";\nq = filter q by 'Researched_Segment' not in [\"Channel - not an end user\", \"Unclear - needs BDM\"];\nq = group q by 'Researched_Segment';\nq = foreach q generate 'Researched_Segment' as 'Researched_Segment', count() as 'Accounts', round(sum('Revenue') / 10000000, 1) as 'Revenue_Cr', round(sum('Revenue') / sum('Gensets') / 100000, 1) as 'Rs_L_per_Genset', round(100 * sum('CAMC_Revenue') / sum('Revenue'), 0) as 'Contract_Pct', round(sum('Potential_Cr'), 1) as 'Potential_Cr';\nq = foreach q generate 'Researched_Segment', 'Accounts', 'Revenue_Cr', 'Rs_L_per_Genset', 'Contract_Pct', 'Potential_Cr', max('Accounts') over ([..] partition by all) as 'mA', max('Revenue_Cr') over ([..] partition by all) as 'mR', max('Rs_L_per_Genset') over ([..] partition by all) as 'mG', max('Potential_Cr') over ([..] partition by all) as 'mP';\nq = foreach q generate 'Researched_Segment', 'Accounts', 'Revenue_Cr', 'Rs_L_per_Genset', 'Contract_Pct', 'Potential_Cr', (case when 'Accounts' >= 0.8 * 'mA' then \"█████\" when 'Accounts' >= 0.6 * 'mA' then \"████\" when 'Accounts' >= 0.4 * 'mA' then \"███\" when 'Accounts' >= 0.2 * 'mA' then \"██\" else \"█\" end) as 'Bar_A', (case when 'Revenue_Cr' >= 0.8 * 'mR' then \"█████\" when 'Revenue_Cr' >= 0.6 * 'mR' then \"████\" when 'Revenue_Cr' >= 0.4 * 'mR' then \"███\" when 'Revenue_Cr' >= 0.2 * 'mR' then \"██\" else \"█\" end) as 'Bar_R', (case when 'Rs_L_per_Genset' >= 0.8 * 'mG' then \"█████\" when 'Rs_L_per_Genset' >= 0.6 * 'mG' then \"████\" when 'Rs_L_per_Genset' >= 0.4 * 'mG' then \"███\" when 'Rs_L_per_Genset' >= 0.2 * 'mG' then \"██\" else \"█\" end) as 'Bar_G', (case when 'Contract_Pct' >= 60 then \"█████\" when 'Contract_Pct' >= 40 then \"████\" when 'Contract_Pct' >= 20 then \"███\" when 'Contract_Pct' >= 5 then \"██\" else \"█\" end) as 'Bar_C', (case when 'Potential_Cr' >= 0.8 * 'mP' then \"█████\" when 'Potential_Cr' >= 0.6 * 'mP' then \"████\" when 'Potential_Cr' >= 0.4 * 'mP' then \"███\" when 'Potential_Cr' >= 0.2 * 'mP' then \"██\" else \"█\" end) as 'Bar_P';\nq = order q by 'Revenue_Cr' desc;\nq = limit q 12;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "ins_big": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "ins_big",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = filter q by 'Researched_Segment' != \"Untagged\";\nq = filter q by 'Researched_Segment' not in [\"Channel - not an end user\", \"Unclear - needs BDM\"];\nq = group q by 'Researched_Segment';\nq = foreach q generate 'Researched_Segment' as 'Seg', round(sum('Revenue') / 10000000, 1) as 'Rev', count() as 'Accts';\nq = order q by 'Rev' desc;\nq = limit q 1;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "ins_grow": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "ins_grow",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = filter q by 'Researched_Segment' != \"Untagged\";\nq = filter q by 'Researched_Segment' not in [\"Channel - not an end user\", \"Unclear - needs BDM\"];\nq = group q by 'Researched_Segment';\nq = foreach q generate 'Researched_Segment' as 'Seg', sum('H1_Base') as 'b', sum('H1_Current') as 'c';\nq = filter q by 'b' >= 10000000;\nq = foreach q generate 'Seg', round(100 * ('c' - 'b') / 'b', 0) as 'Gr', round('b' / 10000000, 1) as 'B', round('c' / 10000000, 1) as 'C';\nq = order q by 'Gr' desc;\nq = limit q 1;",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "ins_risk": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "ins_risk",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = filter q by 'Researched_Segment' != \"Untagged\";\nq = filter q by 'Researched_Segment' not in [\"Channel - not an end user\", \"Unclear - needs BDM\"];\nq = filter q by 'Falling_Spend' == \"Yes\";\nq = group q by all;\nq = foreach q generate count() as 'N', round(sum('Revenue') / 10000000, 1) as 'Rev';",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   },
+   "ins_open": {
+    "broadcastFacet": true,
+    "groups": [],
+    "label": "ins_open",
+    "numbers": [],
+    "query": "q = load \"SEG_Account\";\nq = filter q by 'Researched_Segment' != \"Untagged\";\nq = filter q by 'Researched_Segment' not in [\"Channel - not an end user\", \"Unclear - needs BDM\"];\nq = filter q by 'Retrofit_Buyer' == \"No\" && 'Gensets' >= 5;\nq = group q by all;\nq = foreach q generate count() as 'N', round(sum('Gensets'), 0) as 'G', round(sum('Revenue') / 10000000, 1) as 'Rev';",
+    "receiveFacetSource": {
+     "mode": "all",
+     "steps": []
+    },
+    "selectMode": "single",
+    "strings": [],
+    "type": "saql",
+    "useExternalFilters": true,
+    "useGlobal": true,
+    "sortable": true
+   }
+  },
+  "widgetStyle": {
+   "backgroundColor": "#FFFFFF",
+   "borderColor": "#E3E8F0",
+   "borderEdges": [
+    "all"
+   ],
+   "borderRadius": 12,
+   "borderWidth": 1,
+   "tooltipStyle": {
+    "backgroundColor": "#2A1763",
+    "labelColor": "#C9BDF0",
+    "valueColor": "#FFFFFF"
+   }
+  },
+  "widgets": {
+   "title_0": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "11px",
+         "color": "#5B6B80",
+         "bold": false
+        },
+        "insert": "POWERGEN AFTERMARKET"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "22px",
+         "color": "#1B2A41",
+         "bold": true
+        },
+        "insert": "Customer Segmentation Dashboard"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "12px",
+         "color": "#5B6B80"
+        },
+        "insert": "1 · Funnel & overview — invoicing masters, Mar 2025 – Sep 2026 (preprod data; snapshot 30 Sep 2026)"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ]
+     },
+     "interactions": [],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "title_1": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "11px",
+         "color": "#5B6B80",
+         "bold": false
+        },
+        "insert": "POWERGEN AFTERMARKET"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "22px",
+         "color": "#1B2A41",
+         "bold": true
+        },
+        "insert": "Customer Segmentation Dashboard"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "12px",
+         "color": "#5B6B80"
+        },
+        "insert": "2 · Who they are — segment, line of business and CRM vertical"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ]
+     },
+     "interactions": [],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "title_2": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "11px",
+         "color": "#5B6B80",
+         "bold": false
+        },
+        "insert": "POWERGEN AFTERMARKET"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "22px",
+         "color": "#1B2A41",
+         "bold": true
+        },
+        "insert": "Customer Segmentation Dashboard"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "12px",
+         "color": "#5B6B80"
+        },
+        "insert": "3 · Fleet profile — how hard and how old the fleet runs; every ratio has its coverage in the tooltip"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ]
+     },
+     "interactions": [],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "title_3": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "11px",
+         "color": "#5B6B80",
+         "bold": false
+        },
+        "insert": "POWERGEN AFTERMARKET"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "22px",
+         "color": "#1B2A41",
+         "bold": true
+        },
+        "insert": "Customer Segmentation Dashboard"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "12px",
+         "color": "#5B6B80"
+        },
+        "insert": "4 · Targeting grid — top 10 Powergen end-user segments by revenue, rank-scaled scores"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ]
+     },
+     "interactions": [],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "title_4": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "11px",
+         "color": "#5B6B80",
+         "bold": false
+        },
+        "insert": "POWERGEN AFTERMARKET"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "22px",
+         "color": "#1B2A41",
+         "bold": true
+        },
+        "insert": "Customer Segmentation Dashboard"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "12px",
+         "color": "#5B6B80"
+        },
+        "insert": "5 · Priority accounts — one action per account, first rule wins: RESCUE → ATTACH → UPLIFT → PROTECT → MONITOR"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ]
+     },
+     "interactions": [],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "title_5": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "11px",
+         "color": "#5B6B80",
+         "bold": false
+        },
+        "insert": "POWERGEN AFTERMARKET"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "22px",
+         "color": "#1B2A41",
+         "bold": true
+        },
+        "insert": "Customer Segmentation Dashboard"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "12px",
+         "color": "#5B6B80"
+        },
+        "insert": "6 · Triggers — who is due for DEF, retrofit or a rescue call"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ]
+     },
+     "interactions": [],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "title_6": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "11px",
+         "color": "#5B6B80",
+         "bold": false
+        },
+        "insert": "POWERGEN AFTERMARKET"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "22px",
+         "color": "#1B2A41",
+         "bold": true
+        },
+        "insert": "Customer Segmentation Dashboard"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "12px",
+         "color": "#5B6B80"
+        },
+        "insert": "7 · Parts & pitches — part spend by account (pitch table follows R4)"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ]
+     },
+     "interactions": [],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "title_7": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "11px",
+         "color": "#5B6B80",
+         "bold": false
+        },
+        "insert": "POWERGEN AFTERMARKET"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "22px",
+         "color": "#1B2A41",
+         "bold": true
+        },
+        "insert": "Customer Segmentation Dashboard"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "12px",
+         "color": "#5B6B80"
+        },
+        "insert": "8 · Trend — is it growing?"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ]
+     },
+     "interactions": [],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "title_8": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "11px",
+         "color": "#5B6B80",
+         "bold": false
+        },
+        "insert": "POWERGEN AFTERMARKET"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "22px",
+         "color": "#1B2A41",
+         "bold": true
+        },
+        "insert": "Customer Segmentation Dashboard"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "12px",
+         "color": "#5B6B80"
+        },
+        "insert": "9 · Data coverage — how far to trust each figure"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ]
+     },
+     "interactions": [],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "filters_0": {
+    "parameters": {
+     "filterItemOptions": {
+      "propertyColor": "#5B6B80",
+      "valueColor": "#1B2A41"
+     },
+     "filters": [
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "In_Cohort"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "LOB_Final"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Is_Channel"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Segment_Group"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Researched_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Customer_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Criticality"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Fleet_Band"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "CAMC_Status"
+      }
+     ],
+     "showAllFilters": false
+    },
+    "type": "filterpanel"
+   },
+   "filters_1": {
+    "parameters": {
+     "filterItemOptions": {
+      "propertyColor": "#5B6B80",
+      "valueColor": "#1B2A41"
+     },
+     "filters": [
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "In_Cohort"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "LOB_Final"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Is_Channel"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Segment_Group"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Researched_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Customer_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Criticality"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Fleet_Band"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "CAMC_Status"
+      }
+     ],
+     "showAllFilters": false
+    },
+    "type": "filterpanel"
+   },
+   "filters_2": {
+    "parameters": {
+     "filterItemOptions": {
+      "propertyColor": "#5B6B80",
+      "valueColor": "#1B2A41"
+     },
+     "filters": [
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "In_Cohort"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "LOB_Final"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Is_Channel"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Segment_Group"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Researched_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Customer_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Criticality"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Fleet_Band"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "CAMC_Status"
+      }
+     ],
+     "showAllFilters": false
+    },
+    "type": "filterpanel"
+   },
+   "filters_4": {
+    "parameters": {
+     "filterItemOptions": {
+      "propertyColor": "#5B6B80",
+      "valueColor": "#1B2A41"
+     },
+     "filters": [
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "In_Cohort"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "LOB_Final"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Is_Channel"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Segment_Group"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Researched_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Customer_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Criticality"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Fleet_Band"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "CAMC_Status"
+      }
+     ],
+     "showAllFilters": false
+    },
+    "type": "filterpanel"
+   },
+   "filters_5": {
+    "parameters": {
+     "filterItemOptions": {
+      "propertyColor": "#5B6B80",
+      "valueColor": "#1B2A41"
+     },
+     "filters": [
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "In_Cohort"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "LOB_Final"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Is_Channel"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Segment_Group"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Researched_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Customer_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Criticality"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Fleet_Band"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "CAMC_Status"
+      }
+     ],
+     "showAllFilters": false
+    },
+    "type": "filterpanel"
+   },
+   "filters_6": {
+    "parameters": {
+     "filterItemOptions": {
+      "propertyColor": "#5B6B80",
+      "valueColor": "#1B2A41"
+     },
+     "filters": [
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "In_Cohort"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "LOB_Final"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Is_Channel"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Segment_Group"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Researched_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Customer_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Criticality"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Fleet_Band"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "CAMC_Status"
+      }
+     ],
+     "showAllFilters": false
+    },
+    "type": "filterpanel"
+   },
+   "filters_7": {
+    "parameters": {
+     "filterItemOptions": {
+      "propertyColor": "#5B6B80",
+      "valueColor": "#1B2A41"
+     },
+     "filters": [
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "In_Cohort"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "LOB_Final"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Is_Channel"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Segment_Group"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Researched_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Customer_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Criticality"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Fleet_Band"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "CAMC_Status"
+      }
+     ],
+     "showAllFilters": false
+    },
+    "type": "filterpanel"
+   },
+   "filters_8": {
+    "parameters": {
+     "filterItemOptions": {
+      "propertyColor": "#5B6B80",
+      "valueColor": "#1B2A41"
+     },
+     "filters": [
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "In_Cohort"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "LOB_Final"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Is_Channel"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Segment_Group"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Researched_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Customer_Segment"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Criticality"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "Fleet_Band"
+      },
+      {
+       "dataset": {
+        "name": "SEG_Account"
+       },
+       "field": "CAMC_Status"
+      }
+     ],
+     "showAllFilters": false
+    },
+    "type": "filterpanel"
+   },
+   "kpi_Accounts": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "Accounts",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "kpi",
+     "textAlignment": "left",
+     "title": "Accounts",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "kpi_Revenue_Cr": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "Revenue_Cr",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "kpi",
+     "textAlignment": "left",
+     "title": "Revenue (Rs Cr)",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "kpi_Gensets": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "Gensets",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "kpi",
+     "textAlignment": "left",
+     "title": "Gensets",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "kpi_Rs_L_per_Genset": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "Rs_L_per_Genset",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "kpi",
+     "textAlignment": "left",
+     "title": "Rs L per genset",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "kpi_Contract_Cover_Pct": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "Contract_Cover_Pct",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "kpi",
+     "textAlignment": "left",
+     "title": "Contract cover % (CAMC share of revenue)",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "kpi_Duty_Hrs_Month": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "Duty_Hrs_Month",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "kpi",
+     "textAlignment": "left",
+     "title": "Duty h/month (per measured genset)",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "kpi_Past_12y_Pct_of_Dated": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "Past_12y_Pct_of_Dated",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "kpi",
+     "textAlignment": "left",
+     "title": "Fleet past 12 yrs, % of dated gensets",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "kpi_Potential_Cr": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "Potential_Cr",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "kpi",
+     "textAlignment": "left",
+     "title": "Benchmark potential Rs Cr (benchmark, not forecast)",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "ch_lob": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "sync",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "pie",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Revenue by line of business",
+      "align": "left",
+      "subtitleLabel": "Rs Cr"
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "plots": [
+       "Revenue_Cr"
+      ],
+      "dimension": [
+       "LOB_Final"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": false,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "colorblind",
+     "step": "lob",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true,
+     "inner": 60,
+     "centerText": "",
+     "centerValueType": "number",
+     "showMeasureTitle": false
+    },
+    "type": "chart"
+   },
+   "ch_month": {
+    "parameters": {
+     "showPoints": true,
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "top-center",
+      "inside": false
+     },
+     "axisMode": "multi",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "line",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Monthly revenue, Rs Cr",
+      "align": "left",
+      "subtitleLabel": "Jan 2025 – Jul 2026"
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "showZero": true,
+     "valueType": "compactNumber",
+     "theme": "wave",
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true,
+     "drawArea": true,
+     "autoFitMode": "fit",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "dashLine": {
+      "measures": "",
+      "showDashLine": false
+     },
+     "fillArea": true,
+     "columnMap": {
+      "split": [
+       "Sales_Type"
+      ],
+      "trellis": [],
+      "dimensionAxis": [
+       "Month"
+      ],
+      "plots": [
+       "Revenue_Cr"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": false,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "step": "month",
+     "compactDecimalDigits": -1
+    },
+    "type": "chart"
+   },
+   "ch_seg": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#5B3A9D",
+        "label": ""
+       },
+       "medium": {
+        "color": "#5B3A9D",
+        "label": ""
+       },
+       "low": {
+        "color": "#5B3A9D",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "sync",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "hbar",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Revenue by researched segment, top 20 (tagged accounts only)",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": true,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "dimensionAxis": [
+       "Researched_Segment"
+      ],
+      "plots": [
+       "Revenue_Cr"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": false,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "wave",
+     "step": "seg",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true
+    },
+    "type": "chart"
+   },
+   "ch_conf": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "sync",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "pie",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Research confidence",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "plots": [
+       "Revenue_Cr"
+      ],
+      "dimension": [
+       "Segment_Confidence"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "colorblind",
+     "step": "conf",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true,
+     "inner": 60,
+     "centerText": "",
+     "centerValueType": "number",
+     "showMeasureTitle": false
+    },
+    "type": "chart"
+   },
+   "ch_grp": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "legend": {
+      "descOrder": false,
+      "showHeader": true,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "treemap",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Segment group → segment, Rs Cr",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "dimension": [
+       "Segment_Group",
+       "Researched_Segment"
+      ],
+      "plots": [
+       "Revenue_Cr"
+      ]
+     },
+     "showActionMenu": true,
+     "valueType": "compactNumber",
+     "theme": "wave",
+     "step": "grp",
+     "compactDecimalDigits": -1,
+     "applyConditionalFormatting": true
+    },
+    "type": "chart"
+   },
+   "ch_lobcs": {
+    "parameters": {
+     "autoFitMode": "none",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "bottom-center",
+      "inside": false
+     },
+     "axisMode": "sync",
+     "highColor": "#2A1763",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "lowColor": "#EFEAFB",
+     "visualizationType": "heatmap",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "LOB_Final (product run) against CRM Customer Segment (owning vertical), accounts",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "color": [
+       "Accounts"
+      ],
+      "x": [
+       "Customer_Segment"
+      ],
+      "y": [
+       "LOB_Final"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "x": {
+      "showTitle": false,
+      "showAxis": true,
+      "title": ""
+     },
+     "y": {
+      "showTitle": false,
+      "showAxis": true,
+      "title": ""
+     },
+     "theme": "wave",
+     "step": "lobcs",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true
+    },
+    "type": "chart"
+   },
+   "ch_scatter": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "legend": {
+      "descOrder": false,
+      "showHeader": true,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "scatter",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Value vs headroom (quadrant lines at 50), bubble = Rs Cr",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "radiusRatio": 5,
+     "columnMap": {
+      "r": [
+       "Revenue_Cr"
+      ],
+      "x": [
+       "Value_Score"
+      ],
+      "y": [
+       "Headroom_Score"
+      ],
+      "trellis": [],
+      "plots": [
+       "Researched_Segment"
+      ]
+     },
+     "showActionMenu": true,
+     "x": {
+      "sqrtScale": false,
+      "showZero": true,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "y": {
+      "sqrtScale": false,
+      "showZero": true,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "wave",
+     "step": "scg",
+     "applyConditionalFormatting": true
+    },
+    "type": "chart"
+   },
+   "tb_sc": {
+    "parameters": {
+     "borderColor": "#E3E8F0",
+     "borderWidth": 1,
+     "cell": {
+      "backgroundColor": "#FFFFFF",
+      "fontColor": "#1B2A41",
+      "fontSize": 12,
+      "textWrap": true
+     },
+     "columnProperties": {
+      "Accts": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Rs_Cr": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Gensets": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Rs_L_per_genset": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Contract_Pct": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "HiCrit_Pct": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Potential_Pct": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Past_12y_Pct_of_Dated": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Value": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Headroom": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Verdict": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      }
+     },
+     "columns": [],
+     "customBulkActions": [],
+     "exploreLink": true,
+     "header": {
+      "alignment": "center",
+      "backgroundColor": "#EEF3FA",
+      "fontColor": "#1B2A41",
+      "fontSize": 12,
+      "italic": false,
+      "textWrap": true,
+      "underline": false
+     },
+     "headerProperties": {},
+     "innerMajorBorderColor": "#E3E8F0",
+     "innerMinorBorderColor": "#EDF1F7",
+     "interactions": [],
+     "maxColumnWidth": 300,
+     "minColumnWidth": 40,
+     "mode": "variable",
+     "numberOfLines": 1,
+     "pivoted": false,
+     "showActionMenu": true,
+     "showRowIndexColumn": false,
+     "step": "sct",
+     "totals": true,
+     "verticalPadding": 8,
+     "evenRowColor": "#FFFFFF",
+     "oddRowColor": "#F8FAFD"
+    },
+    "type": "table"
+   },
+   "ch_act": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "sync",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "hbar",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Action buckets in PRIORITY segments",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "dimensionAxis": [
+       "Priority_Action"
+      ],
+      "plots": [
+       "Accounts",
+       "Revenue_Cr"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": false,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "wave",
+     "step": "act",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true
+    },
+    "type": "chart"
+   },
+   "tb_acct": {
+    "parameters": {
+     "borderColor": "#E3E8F0",
+     "borderWidth": 1,
+     "cell": {
+      "backgroundColor": "#FFFFFF",
+      "fontColor": "#1B2A41",
+      "fontSize": 12,
+      "textWrap": true
+     },
+     "columnProperties": {
+      "Segment": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Action": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Reason": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Flags": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Rs_Cr": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Gensets": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Growth_H1_Pct": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Contract": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Potential_Cr_benchmark": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      }
+     },
+     "columns": [],
+     "customBulkActions": [],
+     "exploreLink": true,
+     "header": {
+      "alignment": "center",
+      "backgroundColor": "#EEF3FA",
+      "fontColor": "#1B2A41",
+      "fontSize": 12,
+      "italic": false,
+      "textWrap": true,
+      "underline": false
+     },
+     "headerProperties": {},
+     "innerMajorBorderColor": "#E3E8F0",
+     "innerMinorBorderColor": "#EDF1F7",
+     "interactions": [],
+     "maxColumnWidth": 300,
+     "minColumnWidth": 40,
+     "mode": "variable",
+     "numberOfLines": 1,
+     "pivoted": false,
+     "showActionMenu": true,
+     "showRowIndexColumn": false,
+     "step": "acct",
+     "totals": true,
+     "verticalPadding": 8,
+     "evenRowColor": "#FFFFFF",
+     "oddRowColor": "#F8FAFD"
+    },
+    "type": "table"
+   },
+   "tr_DEF_Due": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "DEF_Due",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "trg",
+     "textAlignment": "left",
+     "title": "DEF due: CPCB IV+ sets in 63-1000 kVA, no DEF bought",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "tr_Falling": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "Falling",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "trg",
+     "textAlignment": "left",
+     "title": "Falling spend: 5+ gensets, H1 down 40%+",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "tr_Rescue": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "Rescue",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "trg",
+     "textAlignment": "left",
+     "title": "RESCUE candidates (Powergen end users)",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "tr_No_Retrofit_5plus": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "No_Retrofit_5plus",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "trg",
+     "textAlignment": "left",
+     "title": "5+ gensets, no retrofit bought",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "tb_trl": {
+    "parameters": {
+     "borderColor": "#E3E8F0",
+     "borderWidth": 1,
+     "cell": {
+      "backgroundColor": "#FFFFFF",
+      "fontColor": "#1B2A41",
+      "fontSize": 12,
+      "textWrap": true
+     },
+     "columnProperties": {
+      "Segment": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "DEF_Due": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Falling": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Action": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Retrofit_Bought": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "CPCB_IV_Sets": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "kVA_Band": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Growth_H1_Pct": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Rs_Cr": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      }
+     },
+     "columns": [],
+     "customBulkActions": [],
+     "exploreLink": true,
+     "header": {
+      "alignment": "center",
+      "backgroundColor": "#EEF3FA",
+      "fontColor": "#1B2A41",
+      "fontSize": 12,
+      "italic": false,
+      "textWrap": true,
+      "underline": false
+     },
+     "headerProperties": {},
+     "innerMajorBorderColor": "#E3E8F0",
+     "innerMinorBorderColor": "#EDF1F7",
+     "interactions": [],
+     "maxColumnWidth": 300,
+     "minColumnWidth": 40,
+     "mode": "variable",
+     "numberOfLines": 1,
+     "pivoted": false,
+     "showActionMenu": true,
+     "showRowIndexColumn": false,
+     "step": "trl",
+     "totals": true,
+     "verticalPadding": 8,
+     "evenRowColor": "#FFFFFF",
+     "oddRowColor": "#F8FAFD"
+    },
+    "type": "table"
+   },
+   "pt_Parts_Cr": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "Parts_Cr",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "prt",
+     "textAlignment": "left",
+     "title": "Parts value Rs Cr (classed lines)",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "pt_DEF_L": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "DEF_L",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "prt",
+     "textAlignment": "left",
+     "title": "DEF Rs L",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "pt_Retrofit_L": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "Retrofit_L",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "prt",
+     "textAlignment": "left",
+     "title": "Retrofit kits Rs L",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "pt_PCC_L": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "PCC_L",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "prt",
+     "textAlignment": "left",
+     "title": "PCC kits Rs L",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "tb_prta": {
+    "parameters": {
+     "borderColor": "#E3E8F0",
+     "borderWidth": 1,
+     "cell": {
+      "backgroundColor": "#FFFFFF",
+      "fontColor": "#1B2A41",
+      "fontSize": 12,
+      "textWrap": true
+     },
+     "columnProperties": {
+      "Platform": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "kVA_Band": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Parts_L": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Gensets": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      },
+      "Parts_K_per_Genset": {
+       "parameters": {
+        "alignment": "center"
+       },
+       "type": "text"
+      }
+     },
+     "columns": [],
+     "customBulkActions": [],
+     "exploreLink": true,
+     "header": {
+      "alignment": "center",
+      "backgroundColor": "#EEF3FA",
+      "fontColor": "#1B2A41",
+      "fontSize": 12,
+      "italic": false,
+      "textWrap": true,
+      "underline": false
+     },
+     "headerProperties": {},
+     "innerMajorBorderColor": "#E3E8F0",
+     "innerMinorBorderColor": "#EDF1F7",
+     "interactions": [],
+     "maxColumnWidth": 300,
+     "minColumnWidth": 40,
+     "mode": "variable",
+     "numberOfLines": 1,
+     "pivoted": false,
+     "showActionMenu": true,
+     "showRowIndexColumn": false,
+     "step": "prta",
+     "totals": true,
+     "verticalPadding": 8,
+     "evenRowColor": "#FFFFFF",
+     "oddRowColor": "#F8FAFD"
+    },
+    "type": "table"
+   },
+   "pt_note": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "12px",
+         "color": "#B22222"
+        },
+        "insert": "Part-level pitches (SEG_Account_Part, recipe R4) are pending open decision 3: build R4 as a recipe or upload the Python output monthly. Invoice lines join to a header for only part of line value; line-level coverage is not shown on any page yet."
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ]
+     },
+     "interactions": [],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "ch_mtr": {
+    "parameters": {
+     "showPoints": true,
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "top-center",
+      "inside": false
+     },
+     "axisMode": "multi",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "line",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Monthly revenue by LOB, Rs Cr",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "showZero": true,
+     "valueType": "compactNumber",
+     "theme": "wave",
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true,
+     "drawArea": {
+      "measure": "Requested",
+      "showDrawArea": false,
+      "bounding1": "Requested",
+      "bounding2": "Requested"
+     },
+     "autoFitMode": "fit",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "dashLine": {
+      "measures": "",
+      "showDashLine": false
+     },
+     "fillArea": true,
+     "columnMap": {
+      "split": [
+       "LOB_Final"
+      ],
+      "trellis": [],
+      "dimensionAxis": [
+       "Month"
+      ],
+      "plots": [
+       "Revenue_Cr"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": false,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "step": "mtr",
+     "compactDecimalDigits": -1
+    },
+    "type": "chart"
+   },
+   "ch_h1": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "sync",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "vbar",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Half on half by segment: Apr–Sep 2025 vs Apr–Sep 2026, Rs Cr",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "dimensionAxis": [
+       "Researched_Segment"
+      ],
+      "plots": [
+       "Apr_Sep_2025_Cr",
+       "Apr_Sep_2026_Cr"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": false,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "wave",
+     "step": "h1",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true
+    },
+    "type": "chart"
+   },
+   "ch_fl_0": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "multi",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "hbar",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Criticality: revenue Rs Cr and Rs L/genset (coverage % in tooltip)",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "dimensionAxis": [
+       "Criticality"
+      ],
+      "plots": [
+       "Revenue_Cr",
+       "Rs_L_per_Genset"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": false,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "wave",
+     "step": "fl_0",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true
+    },
+    "type": "chart"
+   },
+   "ch_fl_1": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "multi",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "hbar",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Duty band: revenue Rs Cr and Rs L/genset (coverage % in tooltip)",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "dimensionAxis": [
+       "Usage_Band"
+      ],
+      "plots": [
+       "Revenue_Cr",
+       "Rs_L_per_Genset"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": false,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "wave",
+     "step": "fl_1",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true
+    },
+    "type": "chart"
+   },
+   "ch_fl_2": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "multi",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "hbar",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Age band (mean age): revenue Rs Cr and Rs L/genset (coverage % in tooltip)",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "dimensionAxis": [
+       "Age_Band"
+      ],
+      "plots": [
+       "Revenue_Cr",
+       "Rs_L_per_Genset"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": false,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "wave",
+     "step": "fl_2",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true
+    },
+    "type": "chart"
+   },
+   "ch_fl_3": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "multi",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "hbar",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "kVA band (majority): revenue Rs Cr and Rs L/genset (coverage % in tooltip)",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "dimensionAxis": [
+       "kVA_Band_Final"
+      ],
+      "plots": [
+       "Revenue_Cr",
+       "Rs_L_per_Genset"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": false,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "wave",
+     "step": "fl_3",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true
+    },
+    "type": "chart"
+   },
+   "ch_fl_4": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "multi",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "hbar",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "HP class mix: revenue Rs Cr and Rs L/genset (coverage % in tooltip)",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "dimensionAxis": [
+       "HP_Mix"
+      ],
+      "plots": [
+       "Revenue_Cr",
+       "Rs_L_per_Genset"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": false,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "wave",
+     "step": "fl_4",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true
+    },
+    "type": "chart"
+   },
+   "ch_fl_5": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "multi",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "hbar",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Holds contract: revenue Rs Cr and Rs L/genset (coverage % in tooltip)",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "dimensionAxis": [
+       "Holds_Contract"
+      ],
+      "plots": [
+       "Revenue_Cr",
+       "Rs_L_per_Genset"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": false,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "wave",
+     "step": "fl_5",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true
+    },
+    "type": "chart"
+   },
+   "ch_cv_LOB_Source": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "sync",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "pie",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "LOB Source",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "plots": [
+       "Accounts"
+      ],
+      "dimension": [
+       "LOB_Source"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "colorblind",
+     "step": "cv_LOB_Source",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true,
+     "inner": 60,
+     "centerText": "",
+     "centerValueType": "number",
+     "showMeasureTitle": false
+    },
+    "type": "chart"
+   },
+   "ch_cv_Segment_Confidence": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "sync",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "pie",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Segment Confidence",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "plots": [
+       "Accounts"
+      ],
+      "dimension": [
+       "Segment_Confidence"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "colorblind",
+     "step": "cv_Segment_Confidence",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true,
+     "inner": 60,
+     "centerText": "",
+     "centerValueType": "number",
+     "showMeasureTitle": false
+    },
+    "type": "chart"
+   },
+   "ch_cv_CS_Verified": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "sync",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "pie",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "CS Verified",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "plots": [
+       "Accounts"
+      ],
+      "dimension": [
+       "CS_Verified"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "colorblind",
+     "step": "cv_CS_Verified",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true,
+     "inner": 60,
+     "centerText": "",
+     "centerValueType": "number",
+     "showMeasureTitle": false
+    },
+    "type": "chart"
+   },
+   "ch_cv_HP_Basis": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "sync",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "pie",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "HP Basis",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "plots": [
+       "Accounts"
+      ],
+      "dimension": [
+       "HP_Basis"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "colorblind",
+     "step": "cv_HP_Basis",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true,
+     "inner": 60,
+     "centerText": "",
+     "centerValueType": "number",
+     "showMeasureTitle": false
+    },
+    "type": "chart"
+   },
+   "ch_cv_Duty_Basis": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "sync",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "pie",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Duty Basis",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "plots": [
+       "Accounts"
+      ],
+      "dimension": [
+       "Duty_Basis"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "colorblind",
+     "step": "cv_Duty_Basis",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true,
+     "inner": 60,
+     "centerText": "",
+     "centerValueType": "number",
+     "showMeasureTitle": false
+    },
+    "type": "chart"
+   },
+   "ch_cv_Potential_Basis": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": true,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "sync",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "pie",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Potential Basis",
+      "align": "left",
+      "subtitleLabel": ""
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "trellis": [],
+      "plots": [
+       "Accounts"
+      ],
+      "dimension": [
+       "Potential_Basis"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": false,
+      "showTitle": false,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "theme": "colorblind",
+     "step": "cv_Potential_Basis",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true,
+     "inner": 60,
+     "centerText": "",
+     "centerValueType": "number",
+     "showMeasureTitle": false
+    },
+    "type": "chart"
+   },
+   "cv_kVA_Pct": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "kVA_Pct",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "cov",
+     "textAlignment": "left",
+     "title": "kVA known, % of gensets",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "cv_Dated_Pct": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "Dated_Pct",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "cov",
+     "textAlignment": "left",
+     "title": "Commission date known, %",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "cv_Measured_Pct": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "Measured_Pct",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "cov",
+     "textAlignment": "left",
+     "title": "Duty measured (meter or RO), %",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "cv_HP_Pct": {
+    "parameters": {
+     "compact": false,
+     "exploreLink": false,
+     "interactions": [],
+     "measureField": "HP_Pct",
+     "noResultsLabel": "-",
+     "numberBold": true,
+     "numberColor": "#1B2A41",
+     "numberItalic": false,
+     "numberSize": 26,
+     "showActionMenu": false,
+     "step": "cov",
+     "textAlignment": "left",
+     "title": "HP class known (after fill), %",
+     "titleBold": false,
+     "titleColor": "#5B6B80",
+     "titleItalic": false,
+     "titleSize": 12,
+     "tooltip": {
+      "customizeTooltip": false,
+      "showTitleTooltip": true
+     }
+    },
+    "type": "number"
+   },
+   "cv_caveats": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "12px",
+         "color": "#16325c"
+        },
+        "insert": "Caveats: (1) Contract is inferred from CAMC/Ashwasan claim types on invoices, not from active service contracts. (2) Built on all preprod invoices (about 3x the rows the prod analysis used), window Mar 2025 – Sep 2026; figures differ from prod. (3) Research tags cover the 4,187 researched prod accounts (Sep 2026); others show Untagged. (4) Potential and gap are peer benchmarks for ranking, not forecasts. (5) Undated gensets are unknown age, not young. Ages and kVA are means, not medians. (6) Customer = claim customer where an invoice has a claim, else repair-order / invoice customer. Customer Segment comes from Customer_Segment_Base, matched by account name. Sub-segments exist only for Powergen accounts; channel and unclear tags are shown as Untagged. (7) \"Top RFM Account\" = Yes means R5, F5 and M5: invoiced in the last 45 days, 10+ invoices, revenue above Rs 1.4 L. (8) Customer Segment is the owning vertical, not the product line."
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ]
+     },
+     "interactions": [],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "note_camc": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "11px",
+         "color": "#2F6FE4",
+         "bold": true
+        },
+        "insert": "CAMC = "
+       },
+       {
+        "attributes": {
+         "size": "11px",
+         "color": "#33475B"
+        },
+        "insert": "invoices under CAMC Service / Ashwasan Service claims. Contract cover % = CAMC invoice value ÷ all invoice value. Use the CAMC Status filter for CAMC / Not CAMC."
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ]
+     },
+     "interactions": [],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "ins_1": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "10px",
+         "color": "#2F6FE4",
+         "bold": true
+        },
+        "insert": "BIGGEST SEGMENT  ·  Core revenue"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "15px",
+         "color": "#1B2A41",
+         "bold": true
+        },
+        "insert": "[Seg]"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "11px",
+         "color": "#5B6B80"
+        },
+        "insert": "₹[Rev] Cr revenue from [Accts] accounts"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ],
+      "values": {
+       "Seg": {
+        "compact": false,
+        "field": "Seg",
+        "sourceType": "result",
+        "step": "ins_big"
+       },
+       "Rev": {
+        "compact": false,
+        "field": "Rev",
+        "sourceType": "result",
+        "step": "ins_big"
+       },
+       "Accts": {
+        "compact": false,
+        "field": "Accts",
+        "sourceType": "result",
+        "step": "ins_big"
+       }
+      }
+     },
+     "interactions": [
+      {
+       "actions": [
+        {
+         "destinationLink": {
+          "name": "page_2"
+         },
+         "destinationType": "page",
+         "type": "navigate"
+        }
+       ],
+       "event": "click"
+      }
+     ],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "ins_2": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "10px",
+         "color": "#1FA971",
+         "bold": true
+        },
+        "insert": "FASTEST GROWING  ·  Apr–Sep vs last year"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "15px",
+         "color": "#1B2A41",
+         "bold": true
+        },
+        "insert": "[Seg]  +[Gr]%"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "11px",
+         "color": "#5B6B80"
+        },
+        "insert": "₹[B] Cr → ₹[C] Cr"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ],
+      "values": {
+       "Seg": {
+        "compact": false,
+        "field": "Seg",
+        "sourceType": "result",
+        "step": "ins_grow"
+       },
+       "Gr": {
+        "compact": false,
+        "field": "Gr",
+        "sourceType": "result",
+        "step": "ins_grow"
+       },
+       "B": {
+        "compact": false,
+        "field": "B",
+        "sourceType": "result",
+        "step": "ins_grow"
+       },
+       "C": {
+        "compact": false,
+        "field": "C",
+        "sourceType": "result",
+        "step": "ins_grow"
+       }
+      }
+     },
+     "interactions": [
+      {
+       "actions": [
+        {
+         "destinationLink": {
+          "name": "page_2"
+         },
+         "destinationType": "page",
+         "type": "navigate"
+        }
+       ],
+       "event": "click"
+      }
+     ],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "ins_3": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "10px",
+         "color": "#E5484D",
+         "bold": true
+        },
+        "insert": "BIGGEST RISK  ·  Spend falling"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "15px",
+         "color": "#1B2A41",
+         "bold": true
+        },
+        "insert": "[N] accounts spending less"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "11px",
+         "color": "#5B6B80"
+        },
+        "insert": "₹[Rev] Cr of revenue at risk"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ],
+      "values": {
+       "N": {
+        "compact": false,
+        "field": "N",
+        "sourceType": "result",
+        "step": "ins_risk"
+       },
+       "Rev": {
+        "compact": false,
+        "field": "Rev",
+        "sourceType": "result",
+        "step": "ins_risk"
+       }
+      }
+     },
+     "interactions": [
+      {
+       "actions": [
+        {
+         "destinationLink": {
+          "name": "page_6"
+         },
+         "destinationType": "page",
+         "type": "navigate"
+        }
+       ],
+       "event": "click"
+      }
+     ],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "ins_4": {
+    "parameters": {
+     "content": {
+      "richTextContent": [
+       {
+        "attributes": {
+         "size": "10px",
+         "color": "#E8A317",
+         "bold": true
+        },
+        "insert": "BIGGEST OPENING  ·  No retrofit yet"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "15px",
+         "color": "#1B2A41",
+         "bold": true
+        },
+        "insert": "[N] large fleets (5+ gensets)"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       },
+       {
+        "attributes": {
+         "size": "11px",
+         "color": "#5B6B80"
+        },
+        "insert": "[G] gensets · ₹[Rev] Cr revenue"
+       },
+       {
+        "attributes": {
+         "align": "left"
+        },
+        "insert": "\n"
+       }
+      ],
+      "values": {
+       "N": {
+        "compact": false,
+        "field": "N",
+        "sourceType": "result",
+        "step": "ins_open"
+       },
+       "G": {
+        "compact": false,
+        "field": "G",
+        "sourceType": "result",
+        "step": "ins_open"
+       },
+       "Rev": {
+        "compact": false,
+        "field": "Rev",
+        "sourceType": "result",
+        "step": "ins_open"
+       }
+      }
+     },
+     "interactions": [
+      {
+       "actions": [
+        {
+         "destinationLink": {
+          "name": "page_6"
+         },
+         "destinationType": "page",
+         "type": "navigate"
+        }
+       ],
+       "event": "click"
+      }
+     ],
+     "showActionMenu": false
+    },
+    "type": "text"
+   },
+   "ch_act_p1": {
+    "parameters": {
+     "autoFitMode": "keepLabels",
+     "bins": {
+      "breakpoints": {
+       "high": 100,
+       "low": 0
+      },
+      "bands": {
+       "high": {
+        "color": "#008000",
+        "label": ""
+       },
+       "low": {
+        "color": "#B22222",
+        "label": ""
+       },
+       "medium": {
+        "color": "#ffa500",
+        "label": ""
+       }
+      }
+     },
+     "legend": {
+      "descOrder": false,
+      "showHeader": false,
+      "show": false,
+      "customSize": "auto",
+      "position": "right-top",
+      "inside": false
+     },
+     "axisMode": "sync",
+     "totalSumMode": "none",
+     "segmentStyle": {
+      "borderColor": "#FFFFFF",
+      "gap": 2,
+      "showBorder": false,
+      "showGap": false
+     },
+     "tooltip": {
+      "content": {
+       "legend": {
+        "showBinLabel": true,
+        "measures": [],
+        "showNullValues": true,
+        "customizeLegend": false,
+        "showPercentage": true,
+        "showDimensions": true,
+        "showMeasures": true,
+        "dimensions": []
+       }
+      }
+     },
+     "visualizationType": "stackhbar",
+     "exploreLink": true,
+     "title": {
+      "fontSize": 14,
+      "subtitleFontSize": 11,
+      "label": "Priority actions",
+      "align": "left",
+      "subtitleLabel": "Accounts by recommended action"
+     },
+     "binValues": false,
+     "trellis": {
+      "flipLabels": false,
+      "showGridLines": true,
+      "size": [
+       100,
+       100
+      ],
+      "enable": false,
+      "type": "x",
+      "chartsPerLine": 4
+     },
+     "columnMap": {
+      "split": [
+       "Priority_Action"
+      ],
+      "trellis": [],
+      "dimensionAxis": [
+       "Priority_Action"
+      ],
+      "plots": [
+       "Accounts"
+      ]
+     },
+     "showActionMenu": true,
+     "measureAxis2": {
+      "sqrtScale": false,
+      "showTitle": true,
+      "showAxis": true,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "valueType": "compactNumber",
+     "measureAxis1": {
+      "sqrtScale": true,
+      "showTitle": false,
+      "showAxis": false,
+      "title": "",
+      "customDomain": {
+       "showDomain": false
+      }
+     },
+     "normalize": false,
+     "theme": "wave",
+     "step": "act",
+     "compactDecimalDigits": -1,
+     "dimensionAxis": {
+      "showTitle": true,
+      "customSize": "auto",
+      "showAxis": true,
+      "title": "Item",
+      "icons": {
+       "useIcons": false,
+       "iconProps": {
+        "fit": "cover",
+        "column": "",
+        "type": "round"
+       }
+      }
+     },
+     "applyConditionalFormatting": true
+    },
+    "type": "chart"
+   },
+   "navigation_1": {
+    "type": "navigation",
+    "parameters": {
+     "fontSize": 14,
+     "textColor": "#33475B",
+     "tabCount": 9,
+     "selectedTab": {
+      "backgroundColor": "#2F6FE4",
+      "borderColor": "#2F6FE4",
+      "borderEdges": [
+       "bottom",
+       "top"
+      ],
+      "borderWidth": 2,
+      "textColor": "#FFFFFF"
+     }
+    }
+   },
+   "repeater_1": {
+    "parameters": {
+     "cardProperties": {
+      "cellSpacingX": 0,
+      "cellSpacingY": 0,
+      "numColumns": 50,
+      "rowHeight": "fine",
+      "selectedStyles": {
+       "backgroundColor": "#FFFFFF",
+       "borderColor": "#0070D2",
+       "borderEdges": [],
+       "borderRadius": 4,
+       "borderWidth": 1
+      },
+      "styles": {
+       "backgroundColor": "#FFFFFF",
+       "borderColor": "#E6ECF2",
+       "borderEdges": [],
+       "borderRadius": 4,
+       "borderWidth": 1,
+       "bottomPadding": 6,
+       "leftPadding": 2,
+       "rightPadding": 4,
+       "topPadding": 5
+      }
+     },
+     "cellProperties": {
+      "text_40": {
+       "parameters": {
+        "content": {
+         "richTextContent": [
+          {
+           "attributes": {
+            "color": "#1B2A41",
+            "size": "13px",
+            "bold": true
+           },
+           "insert": "[Researched_Segment]"
+          },
+          {
+           "attributes": {
+            "align": "left"
+           },
+           "insert": "\n"
+          }
+         ],
+         "values": {
+          "Researched_Segment": {
+           "field": "Researched_Segment",
+           "sourceType": "result",
+           "step": "segr"
+          }
+         }
+        },
+        "interactions": []
+       },
+       "position": {
+        "colspan": 16,
+        "column": 0,
+        "row": 0,
+        "rowspan": 3,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#FFFFFF",
+         "borderEdges": [
+          "bottom"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "text"
+      },
+      "number_21": {
+       "parameters": {
+        "compact": false,
+        "measureField": "Accounts",
+        "numberBold": true,
+        "numberColor": "#2F6FE4",
+        "numberItalic": false,
+        "numberSize": 16,
+        "textAlignment": "center",
+        "title": "",
+        "titleBold": false,
+        "titleColor": "#091A3E",
+        "titleItalic": false,
+        "titleSize": 16,
+        "tooltip": {
+         "customizeTooltip": false,
+         "showTitleTooltip": true
+        }
+       },
+       "position": {
+        "colspan": 7,
+        "column": 16,
+        "row": 0,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#EAF2FF",
+         "borderColor": "#EAF2FF",
+         "borderEdges": [],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "number"
+      },
+      "text_51": {
+       "parameters": {
+        "content": {
+         "richTextContent": [
+          {
+           "attributes": {
+            "color": "#2F6FE4",
+            "size": "10px"
+           },
+           "insert": "[Bar_A]"
+          },
+          {
+           "attributes": {
+            "align": "center"
+           },
+           "insert": "\n"
+          }
+         ],
+         "values": {
+          "Bar_A": {
+           "field": "Bar_A",
+           "sourceType": "result",
+           "step": "segr"
+          }
+         }
+        },
+        "interactions": []
+       },
+       "position": {
+        "colspan": 7,
+        "column": 16,
+        "row": 2,
+        "rowspan": 1,
+        "widgetStyle": {
+         "backgroundColor": "#EAF2FF",
+         "borderColor": "#EAF2FF",
+         "borderEdges": [
+          "bottom"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "text"
+      },
+      "number_22": {
+       "parameters": {
+        "compact": false,
+        "measureField": "Revenue_Cr",
+        "numberBold": true,
+        "numberColor": "#1B2A41",
+        "numberItalic": false,
+        "numberSize": 16,
+        "textAlignment": "center",
+        "title": "",
+        "titleBold": false,
+        "titleColor": "#091A3E",
+        "titleItalic": false,
+        "titleSize": 16,
+        "tooltip": {
+         "customizeTooltip": false,
+         "showTitleTooltip": true
+        }
+       },
+       "position": {
+        "colspan": 7,
+        "column": 23,
+        "row": 0,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#E6F6EF",
+         "borderColor": "#E6F6EF",
+         "borderEdges": [],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "number"
+      },
+      "text_52": {
+       "parameters": {
+        "content": {
+         "richTextContent": [
+          {
+           "attributes": {
+            "color": "#1FA971",
+            "size": "10px"
+           },
+           "insert": "[Bar_R]"
+          },
+          {
+           "attributes": {
+            "align": "center"
+           },
+           "insert": "\n"
+          }
+         ],
+         "values": {
+          "Bar_R": {
+           "field": "Bar_R",
+           "sourceType": "result",
+           "step": "segr"
+          }
+         }
+        },
+        "interactions": []
+       },
+       "position": {
+        "colspan": 7,
+        "column": 23,
+        "row": 2,
+        "rowspan": 1,
+        "widgetStyle": {
+         "backgroundColor": "#E6F6EF",
+         "borderColor": "#E6F6EF",
+         "borderEdges": [
+          "bottom"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "text"
+      },
+      "number_23": {
+       "parameters": {
+        "compact": false,
+        "measureField": "Rs_L_per_Genset",
+        "numberBold": true,
+        "numberColor": "#1B2A41",
+        "numberItalic": false,
+        "numberSize": 16,
+        "textAlignment": "center",
+        "title": "",
+        "titleBold": false,
+        "titleColor": "#091A3E",
+        "titleItalic": false,
+        "titleSize": 16,
+        "tooltip": {
+         "customizeTooltip": false,
+         "showTitleTooltip": true
+        }
+       },
+       "position": {
+        "colspan": 7,
+        "column": 30,
+        "row": 0,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#E4F6FA",
+         "borderColor": "#E4F6FA",
+         "borderEdges": [],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "number"
+      },
+      "text_53": {
+       "parameters": {
+        "content": {
+         "richTextContent": [
+          {
+           "attributes": {
+            "color": "#1BA9C9",
+            "size": "10px"
+           },
+           "insert": "[Bar_G]"
+          },
+          {
+           "attributes": {
+            "align": "center"
+           },
+           "insert": "\n"
+          }
+         ],
+         "values": {
+          "Bar_G": {
+           "field": "Bar_G",
+           "sourceType": "result",
+           "step": "segr"
+          }
+         }
+        },
+        "interactions": []
+       },
+       "position": {
+        "colspan": 7,
+        "column": 30,
+        "row": 2,
+        "rowspan": 1,
+        "widgetStyle": {
+         "backgroundColor": "#E4F6FA",
+         "borderColor": "#E4F6FA",
+         "borderEdges": [
+          "bottom"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "text"
+      },
+      "number_24": {
+       "parameters": {
+        "compact": false,
+        "measureField": "Contract_Pct",
+        "numberBold": true,
+        "numberColor": "#1B2A41",
+        "numberItalic": false,
+        "numberSize": 16,
+        "textAlignment": "center",
+        "title": "",
+        "titleBold": false,
+        "titleColor": "#091A3E",
+        "titleItalic": false,
+        "titleSize": 16,
+        "tooltip": {
+         "customizeTooltip": false,
+         "showTitleTooltip": true
+        }
+       },
+       "position": {
+        "colspan": 6,
+        "column": 37,
+        "row": 0,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#F1EBFE",
+         "borderColor": "#F1EBFE",
+         "borderEdges": [],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "number"
+      },
+      "text_54": {
+       "parameters": {
+        "content": {
+         "richTextContent": [
+          {
+           "attributes": {
+            "color": "#8B5CF6",
+            "size": "10px"
+           },
+           "insert": "[Bar_C]"
+          },
+          {
+           "attributes": {
+            "align": "center"
+           },
+           "insert": "\n"
+          }
+         ],
+         "values": {
+          "Bar_C": {
+           "field": "Bar_C",
+           "sourceType": "result",
+           "step": "segr"
+          }
+         }
+        },
+        "interactions": []
+       },
+       "position": {
+        "colspan": 6,
+        "column": 37,
+        "row": 2,
+        "rowspan": 1,
+        "widgetStyle": {
+         "backgroundColor": "#F1EBFE",
+         "borderColor": "#F1EBFE",
+         "borderEdges": [
+          "bottom"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "text"
+      },
+      "number_25": {
+       "parameters": {
+        "compact": false,
+        "measureField": "Potential_Cr",
+        "numberBold": true,
+        "numberColor": "#1B2A41",
+        "numberItalic": false,
+        "numberSize": 16,
+        "textAlignment": "center",
+        "title": "",
+        "titleBold": false,
+        "titleColor": "#091A3E",
+        "titleItalic": false,
+        "titleSize": 16,
+        "tooltip": {
+         "customizeTooltip": false,
+         "showTitleTooltip": true
+        }
+       },
+       "position": {
+        "colspan": 7,
+        "column": 43,
+        "row": 0,
+        "rowspan": 2,
+        "widgetStyle": {
+         "backgroundColor": "#FFF6E0",
+         "borderColor": "#FFF6E0",
+         "borderEdges": [],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "number"
+      },
+      "text_55": {
+       "parameters": {
+        "content": {
+         "richTextContent": [
+          {
+           "attributes": {
+            "color": "#E8A317",
+            "size": "10px"
+           },
+           "insert": "[Bar_P]"
+          },
+          {
+           "attributes": {
+            "align": "center"
+           },
+           "insert": "\n"
+          }
+         ],
+         "values": {
+          "Bar_P": {
+           "field": "Bar_P",
+           "sourceType": "result",
+           "step": "segr"
+          }
+         }
+        },
+        "interactions": []
+       },
+       "position": {
+        "colspan": 7,
+        "column": 43,
+        "row": 2,
+        "rowspan": 1,
+        "widgetStyle": {
+         "backgroundColor": "#FFF6E0",
+         "borderColor": "#FFF6E0",
+         "borderEdges": [
+          "bottom"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "text"
+      }
+     },
+     "exploreLink": true,
+     "headerCellProperties": {
+      "text_60": {
+       "parameters": {
+        "content": {
+         "richTextContent": [
+          {
+           "attributes": {
+            "color": "#5B6B80",
+            "size": "11px",
+            "bold": true
+           },
+           "insert": "SEGMENT"
+          },
+          {
+           "attributes": {
+            "align": "left"
+           },
+           "insert": "\n"
+          }
+         ]
+        },
+        "interactions": []
+       },
+       "position": {
+        "colspan": 16,
+        "column": 0,
+        "row": 0,
+        "rowspan": 1,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#C6D3E1",
+         "borderEdges": [
+          "bottom"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "text"
+      },
+      "text_61": {
+       "parameters": {
+        "content": {
+         "richTextContent": [
+          {
+           "attributes": {
+            "color": "#5B6B80",
+            "size": "11px",
+            "bold": true
+           },
+           "insert": "ACCOUNTS"
+          },
+          {
+           "attributes": {
+            "align": "center"
+           },
+           "insert": "\n"
+          }
+         ]
+        },
+        "interactions": []
+       },
+       "position": {
+        "colspan": 7,
+        "column": 16,
+        "row": 0,
+        "rowspan": 1,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#C6D3E1",
+         "borderEdges": [
+          "bottom"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "text"
+      },
+      "text_62": {
+       "parameters": {
+        "content": {
+         "richTextContent": [
+          {
+           "attributes": {
+            "color": "#5B6B80",
+            "size": "11px",
+            "bold": true
+           },
+           "insert": "REVENUE ₹ Cr"
+          },
+          {
+           "attributes": {
+            "align": "center"
+           },
+           "insert": "\n"
+          }
+         ]
+        },
+        "interactions": []
+       },
+       "position": {
+        "colspan": 7,
+        "column": 23,
+        "row": 0,
+        "rowspan": 1,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#C6D3E1",
+         "borderEdges": [
+          "bottom"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "text"
+      },
+      "text_63": {
+       "parameters": {
+        "content": {
+         "richTextContent": [
+          {
+           "attributes": {
+            "color": "#5B6B80",
+            "size": "11px",
+            "bold": true
+           },
+           "insert": "₹ L / GENSET"
+          },
+          {
+           "attributes": {
+            "align": "center"
+           },
+           "insert": "\n"
+          }
+         ]
+        },
+        "interactions": []
+       },
+       "position": {
+        "colspan": 7,
+        "column": 30,
+        "row": 0,
+        "rowspan": 1,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#C6D3E1",
+         "borderEdges": [
+          "bottom"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "text"
+      },
+      "text_64": {
+       "parameters": {
+        "content": {
+         "richTextContent": [
+          {
+           "attributes": {
+            "color": "#5B6B80",
+            "size": "11px",
+            "bold": true
+           },
+           "insert": "CAMC %"
+          },
+          {
+           "attributes": {
+            "align": "center"
+           },
+           "insert": "\n"
+          }
+         ]
+        },
+        "interactions": []
+       },
+       "position": {
+        "colspan": 6,
+        "column": 37,
+        "row": 0,
+        "rowspan": 1,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#C6D3E1",
+         "borderEdges": [
+          "bottom"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "text"
+      },
+      "text_65": {
+       "parameters": {
+        "content": {
+         "richTextContent": [
+          {
+           "attributes": {
+            "color": "#5B6B80",
+            "size": "11px",
+            "bold": true
+           },
+           "insert": "POTENTIAL ₹ Cr"
+          },
+          {
+           "attributes": {
+            "align": "center"
+           },
+           "insert": "\n"
+          }
+         ]
+        },
+        "interactions": []
+       },
+       "position": {
+        "colspan": 7,
+        "column": 43,
+        "row": 0,
+        "rowspan": 1,
+        "widgetStyle": {
+         "backgroundColor": "#FFFFFF",
+         "borderColor": "#C6D3E1",
+         "borderEdges": [
+          "bottom"
+         ],
+         "borderRadius": 0,
+         "borderWidth": 1
+        }
+       },
+       "type": "text"
+      }
+     },
+     "interactions": [],
+     "itemsPerRow": 1,
+     "showActionMenu": true,
+     "showHeader": true,
+     "sortableColumns": "all",
+     "step": "segr"
+    },
+    "type": "repeater"
+   }
+  },
+  "parameters": []
+ },
+ "datasets": [
+  {
+   "id": "0Fbhy00000008IXCAY",
+   "label": "SEG_Account",
+   "name": "SEG_Account",
+   "url": "/services/data/v68.0/wave/datasets/0Fbhy00000008IXCAY"
+  },
+  {
+   "id": "0Fbhy00000008IYCAY",
+   "label": "SEG_Account_Month",
+   "name": "SEG_Account_Month",
+   "url": "/services/data/v68.0/wave/datasets/0Fbhy00000008IYCAY"
+  },
+  {
+   "id": "0Fbhy00000008K9CAI",
+   "label": "SEG_Segment_Scorecard",
+   "name": "SEG_Segment_Scorecard",
+   "url": "/services/data/v68.0/wave/datasets/0Fbhy00000008K9CAI"
+  }
+ ]
+}
