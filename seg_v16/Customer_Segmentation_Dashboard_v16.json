@@ -3919,31 +3919,7 @@
             },
             "Contract_Pct": {
               "parameters": {
-                "alignment": "center",
-                "conditionalFormatting": {
-                  "type": "bins",
-                  "referenceColumn": "Contract_Pct",
-                  "parameters": {
-                    "breakpoints": {
-                      "low": 25,
-                      "high": 25
-                    },
-                    "bands": {
-                      "low": {
-                        "color": "#F4CCCC",
-                        "label": ""
-                      },
-                      "medium": {
-                        "color": "#E6EFC2",
-                        "label": ""
-                      },
-                      "high": {
-                        "color": "#E6EFC2",
-                        "label": ""
-                      }
-                    }
-                  }
-                }
+                "alignment": "center"
               },
               "type": "text"
             },
@@ -3961,91 +3937,19 @@
             },
             "Past_12y_Pct_of_Dated": {
               "parameters": {
-                "alignment": "center",
-                "conditionalFormatting": {
-                  "type": "bins",
-                  "referenceColumn": "Past_12y_Pct_of_Dated",
-                  "parameters": {
-                    "breakpoints": {
-                      "low": 40,
-                      "high": 40
-                    },
-                    "bands": {
-                      "low": {
-                        "color": "#E6EFC2",
-                        "label": ""
-                      },
-                      "medium": {
-                        "color": "#F4CCCC",
-                        "label": ""
-                      },
-                      "high": {
-                        "color": "#F4CCCC",
-                        "label": ""
-                      }
-                    }
-                  }
-                }
+                "alignment": "center"
               },
               "type": "text"
             },
             "Value": {
               "parameters": {
-                "alignment": "center",
-                "conditionalFormatting": {
-                  "type": "bins",
-                  "referenceColumn": "Value",
-                  "parameters": {
-                    "breakpoints": {
-                      "low": 60,
-                      "high": 60
-                    },
-                    "bands": {
-                      "low": {
-                        "color": "#F4CCCC",
-                        "label": ""
-                      },
-                      "medium": {
-                        "color": "#E6EFC2",
-                        "label": ""
-                      },
-                      "high": {
-                        "color": "#E6EFC2",
-                        "label": ""
-                      }
-                    }
-                  }
-                }
+                "alignment": "center"
               },
               "type": "text"
             },
             "Headroom": {
               "parameters": {
-                "alignment": "center",
-                "conditionalFormatting": {
-                  "type": "bins",
-                  "referenceColumn": "Headroom",
-                  "parameters": {
-                    "breakpoints": {
-                      "low": 50,
-                      "high": 50
-                    },
-                    "bands": {
-                      "low": {
-                        "color": "#F4CCCC",
-                        "label": ""
-                      },
-                      "medium": {
-                        "color": "#E6EFC2",
-                        "label": ""
-                      },
-                      "high": {
-                        "color": "#E6EFC2",
-                        "label": ""
-                      }
-                    }
-                  }
-                }
+                "alignment": "center"
               },
               "type": "text"
             },
@@ -4260,31 +4164,7 @@
             },
             "Growth_H1_Pct": {
               "parameters": {
-                "alignment": "center",
-                "conditionalFormatting": {
-                  "type": "bins",
-                  "referenceColumn": "Growth_H1_Pct",
-                  "parameters": {
-                    "breakpoints": {
-                      "low": 0,
-                      "high": 0
-                    },
-                    "bands": {
-                      "low": {
-                        "color": "#F4CCCC",
-                        "label": ""
-                      },
-                      "medium": {
-                        "color": "#E6EFC2",
-                        "label": ""
-                      },
-                      "high": {
-                        "color": "#E6EFC2",
-                        "label": ""
-                      }
-                    }
-                  }
-                }
+                "alignment": "center"
               },
               "type": "text"
             },
@@ -4491,31 +4371,7 @@
             },
             "Growth_H1_Pct": {
               "parameters": {
-                "alignment": "center",
-                "conditionalFormatting": {
-                  "type": "bins",
-                  "referenceColumn": "Growth_H1_Pct",
-                  "parameters": {
-                    "breakpoints": {
-                      "low": 0,
-                      "high": 0
-                    },
-                    "bands": {
-                      "low": {
-                        "color": "#F4CCCC",
-                        "label": ""
-                      },
-                      "medium": {
-                        "color": "#E6EFC2",
-                        "label": ""
-                      },
-                      "high": {
-                        "color": "#E6EFC2",
-                        "label": ""
-                      }
-                    }
-                  }
-                }
+                "alignment": "center"
               },
               "type": "text"
             },
