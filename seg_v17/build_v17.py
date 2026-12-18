@@ -1,7 +1,9 @@
 import json,copy,os
-v=json.load(open('seg_v16/Customer_Segmentation_Dashboard_v16.json'))
+v=json.load(open('/tmp/claude-0/s/331386400827/scratchpad/up2/n.json'))
 v13=json.load(open('seg_v13/Customer_Segmentation_Dashboard_v13.json'))
 s=v['state'];W=s['widgets'];S=s['steps']
+s['gridLayouts'][0]['pages']=[p for p in s['gridLayouts'][0]['pages'] if p['name'].startswith('page_')]
+for k in [k for k,w in W.items() if w['type']=='image' and k.startswith('image_')]: W.pop(k)
 pages=s['gridLayouts'][0]['pages'];s['gridLayouts'][0]['numColumns']=24
 BLUE='#2F6FE4'
 # ---- svgs
