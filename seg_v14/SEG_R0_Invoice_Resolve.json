@@ -1,0 +1,783 @@
+{
+    "version": "68.0",
+    "nodes": {
+        "F_A3_3": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "case when Inv_Date >= to_date('2025-04-01') and Inv_Date <= to_date('2025-09-30') then Amount else 0 end",
+                        "label": "H1_Base_Amt",
+                        "name": "H1_Base_Amt",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "F_A3_0"
+            ]
+        },
+        "FI_A": {
+            "action": "sqlFilter",
+            "parameters": {
+                "sqlFilterExpression": "Inv_Date >= to_date('2025-03-01') AND Inv_Date <= to_date('2026-09-30') AND dmpl__Status__c IN ('Invoiced','Approved') AND (Status__c IS NULL OR Status__c NOT IN ('Canceled Invoice','CanceledBI'))"
+            },
+            "sources": [
+                "F_A0"
+            ]
+        },
+        "L_CLM": {
+            "action": "load",
+            "parameters": {
+                "dataset": {
+                    "connectionName": "SFDC_LOCAL",
+                    "mode": "SYNCED",
+                    "sourceObjectName": "dmpl__Claim__c",
+                    "type": "connectedDataset"
+                },
+                "fields": [
+                    "Id",
+                    "CustomerName__c"
+                ],
+                "preserveCurrencyFields": [],
+                "sampleDetails": {
+                    "sortBy": [],
+                    "type": "TopN"
+                }
+            },
+            "sources": []
+        },
+        "F_A0": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "format": "yyyy-MM-dd",
+                        "formulaExpression": "to_date(CreatedDate)",
+                        "label": "Inv_Date",
+                        "name": "Inv_Date",
+                        "type": "DATE_ONLY"
+                    }
+                ]
+            },
+            "sources": [
+                "L_INV"
+            ]
+        },
+        "L_ACC": {
+            "action": "load",
+            "parameters": {
+                "dataset": {
+                    "connectionName": "SFDC_LOCAL",
+                    "mode": "SYNCED",
+                    "sourceObjectName": "Account",
+                    "type": "connectedDataset"
+                },
+                "fields": [
+                    "Id",
+                    "Name"
+                ],
+                "preserveCurrencyFields": [],
+                "sampleDetails": {
+                    "sortBy": [],
+                    "type": "TopN"
+                }
+            },
+            "sources": []
+        },
+        "F_A2_3": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "datediff(Inv_Date, to_date('2000-01-01'))",
+                        "label": "Inv_Day",
+                        "name": "Inv_Day",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "F_A2_2"
+            ]
+        },
+        "S_ACCMAP": {
+            "action": "schema",
+            "parameters": {
+                "fields": [],
+                "slice": {
+                    "fields": [
+                        "Id",
+                        "Master_Id"
+                    ],
+                    "ignoreMissingFields": true,
+                    "mode": "SELECT"
+                }
+            },
+            "sources": [
+                "F_ACCMAP"
+            ]
+        },
+        "J_A_AM": {
+            "action": "join",
+            "parameters": {
+                "joinType": "LOOKUP",
+                "leftKeys": [
+                    "Final_Account_Id"
+                ],
+                "rightKeys": [
+                    "Id"
+                ],
+                "rightQualifier": "AM"
+            },
+            "schema": {
+                "fields": [],
+                "slice": {
+                    "fields": [],
+                    "ignoreMissingFields": true,
+                    "mode": "DROP"
+                }
+            },
+            "sources": [
+                "F_A1",
+                "S_ACCMAP"
+            ]
+        },
+        "F_A3": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "case when Inv_Date >= to_date('2026-04-01') and Inv_Date <= to_date('2026-09-30') then Amount else 0 end",
+                        "label": "H1_Cur_Amt",
+                        "name": "H1_Cur_Amt",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "F_A3_3"
+            ]
+        },
+        "J_ACCMAP": {
+            "action": "join",
+            "parameters": {
+                "joinType": "LOOKUP",
+                "leftKeys": [
+                    "Id"
+                ],
+                "rightKeys": [
+                    "Account_Id"
+                ],
+                "rightQualifier": "M"
+            },
+            "schema": {
+                "fields": [],
+                "slice": {
+                    "fields": [],
+                    "ignoreMissingFields": true,
+                    "mode": "DROP"
+                }
+            },
+            "sources": [
+                "L_ACC",
+                "L_MAST"
+            ]
+        },
+        "J_A_CLM": {
+            "action": "join",
+            "parameters": {
+                "joinType": "LOOKUP",
+                "leftKeys": [
+                    "dmpl__ClaimId__c"
+                ],
+                "rightKeys": [
+                    "Id"
+                ],
+                "rightQualifier": "CLM"
+            },
+            "schema": {
+                "fields": [],
+                "slice": {
+                    "fields": [],
+                    "ignoreMissingFields": true,
+                    "mode": "DROP"
+                }
+            },
+            "sources": [
+                "J_A_RO",
+                "L_CLM"
+            ]
+        },
+        "F_ACCMAP": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "coalesce(\"M.Master_Account_Id\", Id)",
+                        "label": "Master_Id",
+                        "name": "Master_Id",
+                        "precision": 255,
+                        "type": "TEXT"
+                    }
+                ]
+            },
+            "sources": [
+                "J_ACCMAP"
+            ]
+        },
+        "F_A1": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "coalesce(\"CLM.CustomerName__c\", \"RO.dmpl__AccountId__c\", dmpl__AccountId__c)",
+                        "label": "Final_Account_Id",
+                        "name": "Final_Account_Id",
+                        "precision": 255,
+                        "type": "TEXT"
+                    }
+                ]
+            },
+            "sources": [
+                "J_A_CLM"
+            ]
+        },
+        "L_RO": {
+            "action": "load",
+            "parameters": {
+                "dataset": {
+                    "connectionName": "SFDC_LOCAL",
+                    "mode": "SYNCED",
+                    "sourceObjectName": "dmpl__RepairOrder__c",
+                    "type": "connectedDataset"
+                },
+                "fields": [
+                    "Id",
+                    "dmpl__AccountId__c"
+                ],
+                "preserveCurrencyFields": [],
+                "sampleDetails": {
+                    "sortBy": [],
+                    "type": "TopN"
+                }
+            },
+            "sources": []
+        },
+        "F_A2_1": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "coalesce(dmpl__TotalAmount__c, 0)",
+                        "label": "Amount",
+                        "name": "Amount",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "F_A2_0"
+            ]
+        },
+        "F_A2_2": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "case when ClaimType__c in ('CAMC Service','Ashwasan Service') then 'CAMC' when ClaimType__c in ('Warranty','Performance Check') then 'Warranty' else 'Other' end",
+                        "label": "Sales_Type",
+                        "name": "Sales_Type",
+                        "precision": 255,
+                        "type": "TEXT"
+                    }
+                ]
+            },
+            "sources": [
+                "F_A2_1"
+            ]
+        },
+        "F_A3_0": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "case when Sales_Type = 'CAMC' then Amount else 0 end",
+                        "label": "CAMC_Amount",
+                        "name": "CAMC_Amount",
+                        "precision": 18,
+                        "scale": 4,
+                        "type": "NUMBER"
+                    }
+                ]
+            },
+            "sources": [
+                "F_A2"
+            ]
+        },
+        "J_A_RO": {
+            "action": "join",
+            "parameters": {
+                "joinType": "LOOKUP",
+                "leftKeys": [
+                    "dmpl__RepairOrderId__c"
+                ],
+                "rightKeys": [
+                    "Id"
+                ],
+                "rightQualifier": "RO"
+            },
+            "schema": {
+                "fields": [],
+                "slice": {
+                    "fields": [],
+                    "ignoreMissingFields": true,
+                    "mode": "DROP"
+                }
+            },
+            "sources": [
+                "FI_A",
+                "L_RO"
+            ]
+        },
+        "L_INV": {
+            "action": "load",
+            "parameters": {
+                "dataset": {
+                    "connectionName": "SFDC_LOCAL",
+                    "mode": "SYNCED",
+                    "sourceObjectName": "dmpl__SaleInvoice__c",
+                    "type": "connectedDataset"
+                },
+                "fields": [
+                    "Id",
+                    "CreatedDate",
+                    "dmpl__AccountId__c",
+                    "dmpl__RepairOrderId__c",
+                    "dmpl__TotalAmount__c",
+                    "ClaimType__c",
+                    "dmpl__Status__c",
+                    "Status__c",
+                    "dmpl__ClaimId__c"
+                ],
+                "preserveCurrencyFields": [],
+                "sampleDetails": {
+                    "sortBy": [],
+                    "type": "TopN"
+                }
+            },
+            "sources": []
+        },
+        "F_A2": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "date_format(Inv_Date, 'yyyy-MM')",
+                        "label": "Inv_Month",
+                        "name": "Inv_Month",
+                        "precision": 255,
+                        "type": "TEXT"
+                    }
+                ]
+            },
+            "sources": [
+                "F_A2_3"
+            ]
+        },
+        "L_MAST": {
+            "action": "load",
+            "parameters": {
+                "dataset": {
+                    "name": "SEG_Account_Master",
+                    "type": "analyticsDataset"
+                },
+                "fields": [
+                    "Account_Id",
+                    "Master_Account_Id"
+                ],
+                "preserveCurrencyFields": [],
+                "sampleDetails": {
+                    "sortBy": [],
+                    "type": "TopN"
+                }
+            },
+            "sources": []
+        },
+        "F_A2_0": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "coalesce(\"AM.Master_Id\", Final_Account_Id)",
+                        "label": "Master_Id",
+                        "name": "Master_Id",
+                        "precision": 255,
+                        "type": "TEXT"
+                    }
+                ]
+            },
+            "sources": [
+                "J_A_AM"
+            ]
+        },
+        "S_INVR": {
+            "action": "schema",
+            "parameters": {
+                "fields": [],
+                "slice": {
+                    "fields": [
+                        "Id",
+                        "Master_Id",
+                        "Amount",
+                        "Sales_Type",
+                        "Inv_Day",
+                        "Inv_Month",
+                        "CAMC_Amount",
+                        "H1_Base_Amt",
+                        "H1_Cur_Amt"
+                    ],
+                    "ignoreMissingFields": true,
+                    "mode": "SELECT"
+                }
+            },
+            "sources": [
+                "F_A3"
+            ]
+        },
+        "OUT_INV": {
+            "action": "save",
+            "parameters": {
+                "dataset": {
+                    "folderName": "Account_Segmentation",
+                    "label": "SEG_Invoice_Resolved",
+                    "name": "SEG_Invoice_Resolved",
+                    "type": "analyticsDataset"
+                },
+                "fields": [],
+                "measuresToCurrencies": []
+            },
+            "sources": [
+                "S_INVR"
+            ]
+        }
+    },
+    "ui": {
+        "nodes": {
+            "L_INV": {
+                "label": "dmpl__SaleInvoice__c",
+                "type": "LOAD_DATASET",
+                "top": 1092.5,
+                "left": 672.4,
+                "parameters": {
+                    "sampleSize": 2000
+                }
+            },
+            "L_RO": {
+                "label": "dmpl__RepairOrder__c",
+                "type": "LOAD_DATASET",
+                "top": 672.5,
+                "left": 812.1,
+                "parameters": {
+                    "sampleSize": 2000
+                }
+            },
+            "L_ACC": {
+                "label": "Account",
+                "type": "LOAD_DATASET",
+                "top": 250.3,
+                "left": 112,
+                "parameters": {
+                    "sampleSize": 2000
+                }
+            },
+            "L_MAST": {
+                "label": "SEG_Account_Master",
+                "type": "LOAD_DATASET",
+                "top": 530.3,
+                "left": 252,
+                "parameters": {
+                    "sampleSize": 2000
+                }
+            },
+            "J_ACCMAP": {
+                "label": "J_ACCMAP",
+                "type": "JOIN",
+                "top": 250.3,
+                "left": 252
+            },
+            "TRANSFORM0": {
+                "label": "TRANSFORM0",
+                "type": "TRANSFORM",
+                "top": 250.3,
+                "left": 392,
+                "graph": {
+                    "F_ACCMAP": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    }
+                },
+                "connectors": []
+            },
+            "TRANSFORM1": {
+                "label": "TRANSFORM1",
+                "type": "TRANSFORM",
+                "top": 250.3,
+                "left": 532,
+                "graph": {
+                    "S_ACCMAP": null
+                },
+                "connectors": []
+            },
+            "TRANSFORM2": {
+                "label": "TRANSFORM2",
+                "type": "TRANSFORM",
+                "top": 952.5,
+                "left": 672.4,
+                "graph": {
+                    "F_A0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    }
+                },
+                "connectors": []
+            },
+            "FI_A": {
+                "label": "FI_A",
+                "type": "FILTER",
+                "top": 812.5,
+                "left": 672.3
+            },
+            "J_A_RO": {
+                "label": "J_A_RO",
+                "type": "JOIN",
+                "top": 672.5,
+                "left": 672.1
+            },
+            "TRANSFORM3": {
+                "label": "TRANSFORM3",
+                "type": "TRANSFORM",
+                "top": 390.3,
+                "left": 672,
+                "graph": {
+                    "F_A1": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    }
+                },
+                "connectors": []
+            },
+            "J_A_AM": {
+                "label": "J_A_AM",
+                "type": "JOIN",
+                "top": 250.3,
+                "left": 672
+            },
+            "TRANSFORM4": {
+                "label": "TRANSFORM4",
+                "type": "TRANSFORM",
+                "top": 250.3,
+                "left": 812,
+                "graph": {
+                    "F_A2_0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_A2_1": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_A2_2": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_A2_3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_A2": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_A3_0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_A3_3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_A3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    }
+                },
+                "connectors": [
+                    {
+                        "source": "F_A3_0",
+                        "target": "F_A3_3"
+                    },
+                    {
+                        "source": "F_A2_2",
+                        "target": "F_A2_3"
+                    },
+                    {
+                        "source": "F_A3_3",
+                        "target": "F_A3"
+                    },
+                    {
+                        "source": "F_A2_0",
+                        "target": "F_A2_1"
+                    },
+                    {
+                        "source": "F_A2_1",
+                        "target": "F_A2_2"
+                    },
+                    {
+                        "source": "F_A2",
+                        "target": "F_A3_0"
+                    },
+                    {
+                        "source": "F_A2_3",
+                        "target": "F_A2"
+                    }
+                ]
+            },
+            "L_CLM": {
+                "label": "dmpl__Claim__c",
+                "type": "LOAD_DATASET",
+                "top": 530.3,
+                "left": 532,
+                "parameters": {
+                    "sampleSize": 2000
+                }
+            },
+            "J_A_CLM": {
+                "label": "J_A_CLM",
+                "type": "JOIN",
+                "top": 530.3,
+                "left": 672
+            },
+            "S_INVR": {
+                "label": "S_INVR",
+                "type": "SCHEMA",
+                "top": 250.3,
+                "left": 1300
+            },
+            "OUT_INV": {
+                "label": "OUT_INV",
+                "type": "OUTPUT",
+                "top": 250.3,
+                "left": 1500
+            }
+        },
+        "connectors": [
+            {
+                "source": "TRANSFORM2",
+                "target": "FI_A"
+            },
+            {
+                "source": "L_INV",
+                "target": "TRANSFORM2"
+            },
+            {
+                "source": "TRANSFORM0",
+                "target": "TRANSFORM1"
+            },
+            {
+                "source": "TRANSFORM3",
+                "target": "J_A_AM"
+            },
+            {
+                "source": "TRANSFORM1",
+                "target": "J_A_AM"
+            },
+            {
+                "source": "L_ACC",
+                "target": "J_ACCMAP"
+            },
+            {
+                "source": "L_MAST",
+                "target": "J_ACCMAP"
+            },
+            {
+                "source": "J_A_RO",
+                "target": "J_A_CLM"
+            },
+            {
+                "source": "L_CLM",
+                "target": "J_A_CLM"
+            },
+            {
+                "source": "J_ACCMAP",
+                "target": "TRANSFORM0"
+            },
+            {
+                "source": "J_A_CLM",
+                "target": "TRANSFORM3"
+            },
+            {
+                "source": "FI_A",
+                "target": "J_A_RO"
+            },
+            {
+                "source": "L_RO",
+                "target": "J_A_RO"
+            },
+            {
+                "source": "J_A_AM",
+                "target": "TRANSFORM4"
+            },
+            {
+                "source": "TRANSFORM4",
+                "target": "S_INVR"
+            },
+            {
+                "source": "S_INVR",
+                "target": "OUT_INV"
+            }
+        ],
+        "hiddenColumns": []
+    }
+}
