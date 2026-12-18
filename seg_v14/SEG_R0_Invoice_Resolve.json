@@ -701,9 +701,13 @@
             },
             "S_INVR": {
                 "label": "S_INVR",
-                "type": "SCHEMA",
+                "type": "TRANSFORM",
                 "top": 250.3,
-                "left": 1300
+                "left": 1300,
+                "graph": {
+                    "S_INVR": null
+                },
+                "connectors": []
             },
             "OUT_INV": {
                 "label": "OUT_INV",
