@@ -64,9 +64,7 @@
                 },
                 "fields": [
                     "Id",
-                    "Name",
-                    "CustomerSegment__c",
-                    "IsCustomerSegmentVerified__c"
+                    "Name"
                 ],
                 "preserveCurrencyFields": [],
                 "sampleDetails": {
@@ -120,7 +118,8 @@
                     "Id",
                     "dmpl__SaleInvoiceId__c",
                     "dmpl__ItemId__c",
-                    "dmpl__Amount__c"
+                    "dmpl__Amount__c",
+                    "CreatedDate"
                 ],
                 "preserveCurrencyFields": [],
                 "sampleDetails": {
@@ -2127,7 +2126,7 @@
                 }
             },
             "sources": [
-                "L_LINE",
+                "FI_LINE",
                 "S_HDR"
             ]
         },
@@ -3850,6 +3849,25 @@
                 "F_S2_15"
             ]
         },
+        "F_S2_16B": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "case when CAMC_Revenue > 0 then 'CAMC' else 'Not CAMC' end",
+                        "label": "CAMC Status",
+                        "name": "CAMC_Status",
+                        "precision": 255,
+                        "type": "TEXT"
+                    }
+                ]
+            },
+            "sources": [
+                "F_S2_16"
+            ]
+        },
         "F_S2_17": {
             "action": "formula",
             "parameters": {
@@ -5366,7 +5384,7 @@
                 ]
             },
             "sources": [
-                "F_S8"
+                "FI_COH"
             ]
         },
         "F_S9": {
@@ -5376,7 +5394,7 @@
                 "fields": [
                     {
                         "defaultValue": "",
-                        "formulaExpression": "case when In_Cohort = 'Yes' then Rank_All end",
+                        "formulaExpression": "case when In_Cohort = 'Yes' then \"RK.Rank_All\" end",
                         "label": "Top RFM Rank",
                         "name": "Cohort_Rank",
                         "precision": 18,
@@ -5386,7 +5404,7 @@
                 ]
             },
             "sources": [
-                "CR_RANK"
+                "J_RANK"
             ]
         },
         "S_OUT": {
@@ -5783,6 +5801,25 @@
                 "F_M_9"
             ]
         },
+        "F_M_10B": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "\"S.CAMC_Status\"",
+                        "label": "CAMC Status",
+                        "name": "CAMC_Status",
+                        "precision": 255,
+                        "type": "TEXT"
+                    }
+                ]
+            },
+            "sources": [
+                "F_M_10"
+            ]
+        },
         "F_M_11": {
             "action": "formula",
             "parameters": {
@@ -5980,14 +6017,15 @@
             "action": "load",
             "parameters": {
                 "dataset": {
+                    "label": "Customer Segment Base",
                     "name": "Customer_Segment_Base",
                     "type": "analyticsDataset"
                 },
                 "fields": [
-                    "Account_ID",
                     "Customer_Segment",
                     "Account_Name",
-                    "Is_Customer_Segment_Verified"
+                    "Is_Customer_Segment_Verified",
+                    "Preprod_Account_ID"
                 ],
                 "preserveCurrencyFields": [],
                 "sampleDetails": {
@@ -5997,91 +6035,15 @@
             },
             "sources": []
         },
-        "F_CSB0": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "lower(trim(Account_Name))",
-                        "label": "Name_Key",
-                        "name": "Name_Key",
-                        "precision": 255,
-                        "type": "TEXT"
-                    }
-                ]
-            },
-            "sources": [
-                "L_CSB"
-            ]
-        },
-        "CR_CSB": {
-            "action": "computeRelative",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "row_number()",
-                        "label": "rn",
-                        "name": "rn",
-                        "precision": 10,
-                        "scale": 0,
-                        "type": "NUMBER"
-                    }
-                ],
-                "orderBy": [
-                    {
-                        "direction": "ASC",
-                        "fieldName": "Customer_Segment"
-                    }
-                ],
-                "partitionBy": [
-                    "Name_Key"
-                ]
-            },
-            "sources": [
-                "F_CSB0"
-            ]
-        },
-        "FI_CSB": {
-            "action": "sqlFilter",
-            "parameters": {
-                "sqlFilterExpression": "rn = 1 AND Name_Key IS NOT NULL AND Name_Key != ''"
-            },
-            "sources": [
-                "CR_CSB"
-            ]
-        },
-        "F_S0": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "lower(trim(Name))",
-                        "label": "Name_Key",
-                        "name": "Name_Key",
-                        "precision": 255,
-                        "type": "TEXT"
-                    }
-                ]
-            },
-            "sources": [
-                "J_S_E"
-            ]
-        },
         "J_S_CSB": {
             "action": "join",
             "parameters": {
                 "joinType": "LOOKUP",
                 "leftKeys": [
-                    "Name_Key"
+                    "Id"
                 ],
                 "rightKeys": [
-                    "Name_Key"
+                    "Preprod_Account_ID"
                 ],
                 "rightQualifier": "CSB"
             },
@@ -6094,46 +6056,68 @@
                 }
             },
             "sources": [
-                "F_S0",
-                "FI_CSB"
+                "J_S_E",
+                "L_CSB"
             ]
         },
-        "F_S2_16B": {
-            "action": "formula",
+        "FI_LINE": {
+            "action": "sqlFilter",
             "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "case when CAMC_Revenue > 0 then 'CAMC' else 'Not CAMC' end",
-                        "label": "CAMC Status",
-                        "name": "CAMC_Status",
-                        "precision": 255,
-                        "type": "TEXT"
-                    }
-                ]
+                "sqlFilterExpression": "CreatedDate >= to_date('2025-02-01')"
             },
             "sources": [
-                "F_S2_16"
+                "L_LINE"
             ]
         },
-        "F_M_10B": {
-            "action": "formula",
+        "FI_COH": {
+            "action": "sqlFilter",
             "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "\"S.CAMC_Status\"",
-                        "label": "CAMC Status",
-                        "name": "CAMC_Status",
-                        "precision": 255,
-                        "type": "TEXT"
-                    }
-                ]
+                "sqlFilterExpression": "In_Cohort = 'Yes'"
             },
             "sources": [
-                "F_M_10"
+                "F_S8"
+            ]
+        },
+        "S_RANK": {
+            "action": "schema",
+            "parameters": {
+                "fields": [],
+                "slice": {
+                    "fields": [
+                        "Account_Id",
+                        "Rank_All"
+                    ],
+                    "ignoreMissingFields": true,
+                    "mode": "SELECT"
+                }
+            },
+            "sources": [
+                "CR_RANK"
+            ]
+        },
+        "J_RANK": {
+            "action": "join",
+            "parameters": {
+                "joinType": "LOOKUP",
+                "leftKeys": [
+                    "Account_Id"
+                ],
+                "rightKeys": [
+                    "Account_Id"
+                ],
+                "rightQualifier": "RK"
+            },
+            "schema": {
+                "fields": [],
+                "slice": {
+                    "fields": [],
+                    "ignoreMissingFields": true,
+                    "mode": "DROP"
+                }
+            },
+            "sources": [
+                "F_S8",
+                "S_RANK"
             ]
         }
     },
@@ -6142,8 +6126,8 @@
             "L_INV": {
                 "label": "dmpl__SaleInvoice__c",
                 "type": "LOAD_DATASET",
-                "top": 1650.2,
-                "left": 952,
+                "top": 952,
+                "left": 672.2,
                 "parameters": {
                     "sampleSize": 2000
                 }
@@ -6151,8 +6135,8 @@
             "L_RO": {
                 "label": "dmpl__RepairOrder__c",
                 "type": "LOAD_DATASET",
-                "top": 1230.2,
-                "left": 1092,
+                "top": 531.6,
+                "left": 812,
                 "parameters": {
                     "sampleSize": 2000
                 }
@@ -6160,7 +6144,7 @@
             "L_ACC": {
                 "label": "Account",
                 "type": "LOAD_DATASET",
-                "top": 250.2,
+                "top": 112.6,
                 "left": 112,
                 "parameters": {
                     "sampleSize": 2000
@@ -6169,8 +6153,8 @@
             "L_AST": {
                 "label": "Asset",
                 "type": "LOAD_DATASET",
-                "top": 530.2,
-                "left": 672,
+                "top": 952.1,
+                "left": 1512.1,
                 "parameters": {
                     "sampleSize": 2000
                 }
@@ -6178,8 +6162,8 @@
             "L_LINE": {
                 "label": "dmpl__SaleInvoiceLine__c",
                 "type": "LOAD_DATASET",
-                "top": 950.2,
-                "left": 3752,
+                "top": 252,
+                "left": 1092,
                 "parameters": {
                     "sampleSize": 2000
                 }
@@ -6187,8 +6171,8 @@
             "L_ITEM": {
                 "label": "dmpl__Item__c",
                 "type": "LOAD_DATASET",
-                "top": 810.2,
-                "left": 3752,
+                "top": 252,
+                "left": 1232,
                 "parameters": {
                     "sampleSize": 2000
                 }
@@ -6196,8 +6180,8 @@
             "L_TAX": {
                 "label": "SEG_Segment_Taxonomy",
                 "type": "LOAD_DATASET",
-                "top": 530.2,
-                "left": 2632,
+                "top": 1231.8,
+                "left": 2912.3,
                 "parameters": {
                     "sampleSize": 2000
                 }
@@ -6205,8 +6189,8 @@
             "L_HP": {
                 "label": "SEG_Model_HP",
                 "type": "LOAD_DATASET",
-                "top": 390.2,
-                "left": 1512,
+                "top": 532,
+                "left": 2072,
                 "parameters": {
                     "sampleSize": 2000
                 }
@@ -6214,8 +6198,8 @@
             "L_TAGS": {
                 "label": "SEG_Account_Tags",
                 "type": "LOAD_DATASET",
-                "top": 670.2,
-                "left": 2632,
+                "top": 1232,
+                "left": 2772.5,
                 "parameters": {
                     "sampleSize": 2000
                 }
@@ -6223,7 +6207,7 @@
             "L_MAST": {
                 "label": "SEG_Account_Master",
                 "type": "LOAD_DATASET",
-                "top": 390.2,
+                "top": 391.9,
                 "left": 252,
                 "parameters": {
                     "sampleSize": 2000
@@ -6232,128 +6216,143 @@
             "L_ICLS": {
                 "label": "SEG_Item_Class",
                 "type": "LOAD_DATASET",
-                "top": 670.2,
-                "left": 3752,
+                "top": 252,
+                "left": 1372,
                 "parameters": {
                     "sampleSize": 2000
                 }
             },
             "J_ACCMAP": {
-                "label": "Account + dedup master",
+                "label": "J_ACCMAP",
                 "type": "JOIN",
-                "top": 250.2,
+                "top": 112.6,
                 "left": 252
             },
-            "T_F_ACCMAP": {
-                "label": "Master_Id",
+            "TRANSFORM0": {
+                "label": "TRANSFORM0",
                 "type": "TRANSFORM",
-                "top": 250.2,
+                "top": 112.6,
                 "left": 392,
                 "graph": {
                     "F_ACCMAP": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Master_Id"
+                        }
                     }
                 },
                 "connectors": []
             },
-            "T_S_ACCMAP": {
-                "label": "Select columns",
+            "TRANSFORM1": {
+                "label": "TRANSFORM1",
                 "type": "TRANSFORM",
-                "top": 250.2,
+                "top": 111.9,
                 "left": 532,
                 "graph": {
-                    "S_ACCMAP": {
-                        "label": "Select columns"
-                    }
+                    "S_ACCMAP": null
                 },
                 "connectors": []
             },
-            "T_F_A0": {
-                "label": "Invoice date",
+            "TRANSFORM2": {
+                "label": "TRANSFORM2",
                 "type": "TRANSFORM",
-                "top": 1510.2,
-                "left": 952,
+                "top": 811.9,
+                "left": 672,
                 "graph": {
                     "F_A0": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Inv_Date"
+                        }
                     }
                 },
                 "connectors": []
             },
             "FI_A": {
-                "label": "Window + status",
+                "label": "FI_A",
                 "type": "FILTER",
-                "top": 1370.2,
-                "left": 952
+                "top": 671.9,
+                "left": 671.9
             },
             "J_A_RO": {
-                "label": "Lookup Repair Order",
+                "label": "J_A_RO",
                 "type": "JOIN",
-                "top": 1230.2,
-                "left": 952
+                "top": 532.1,
+                "left": 672
             },
-            "T_F_A1": {
-                "label": "Final_Account_Id",
+            "TRANSFORM3": {
+                "label": "TRANSFORM3",
                 "type": "TRANSFORM",
-                "top": 1090.2,
-                "left": 952,
+                "top": 252,
+                "left": 672,
                 "graph": {
                     "F_A1": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Final_Account_Id"
+                        }
                     }
                 },
                 "connectors": []
             },
             "J_A_AM": {
-                "label": "Final account -> master",
+                "label": "J_A_AM",
                 "type": "JOIN",
-                "top": 950.2,
-                "left": 952
+                "top": 112.19999999999999,
+                "left": 671.9
             },
-            "T_F_A2": {
-                "label": "Master, amount, type",
+            "TRANSFORM4": {
+                "label": "TRANSFORM4",
                 "type": "TRANSFORM",
-                "top": 810.2,
-                "left": 952,
+                "top": 112.1,
+                "left": 812,
                 "graph": {
                     "F_A2_0": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Master_Id"
+                        }
                     },
                     "F_A2_1": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Amount"
+                        }
                     },
                     "F_A2_2": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Sales_Type"
+                        }
                     },
                     "F_A2_3": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Inv_Day"
+                        }
                     },
                     "F_A2": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Inv_Month"
+                        }
+                    },
+                    "F_A3_0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_A3_1": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_A3_2": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_A3_3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_A3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
                     }
                 },
                 "connectors": [
@@ -6372,47 +6371,11 @@
                     {
                         "source": "F_A2_3",
                         "target": "F_A2"
-                    }
-                ]
-            },
-            "T_F_A3": {
-                "label": "Amount columns",
-                "type": "TRANSFORM",
-                "top": 670.2,
-                "left": 952,
-                "graph": {
-                    "F_A3_0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "CAMC_Amount"
                     },
-                    "F_A3_1": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Warranty_Amount"
+                    {
+                        "source": "F_A2",
+                        "target": "F_A3_0"
                     },
-                    "F_A3_2": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "LTM_Amount"
-                    },
-                    "F_A3_3": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "H1_Base_Amt"
-                    },
-                    "F_A3": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "H1_Cur_Amt"
-                    }
-                },
-                "connectors": [
                     {
                         "source": "F_A3_0",
                         "target": "F_A3_1"
@@ -6431,11 +6394,11 @@
                     }
                 ]
             },
-            "AG_AGG_A": {
-                "label": "Lane A by master",
+            "AGGREGATE0": {
+                "label": "AGGREGATE0",
                 "type": "AGGREGATE",
-                "top": 530.2,
-                "left": 952,
+                "top": 392,
+                "left": 1231.7,
                 "graph": {
                     "AGG_A_X": null,
                     "AGG_A": null
@@ -6447,22 +6410,20 @@
                     }
                 ]
             },
-            "T_S_AMAST": {
-                "label": "Select columns",
+            "TRANSFORM5": {
+                "label": "TRANSFORM5",
                 "type": "TRANSFORM",
-                "top": 390.2,
-                "left": 952,
+                "top": 392,
+                "left": 1371.7,
                 "graph": {
-                    "S_AMAST": {
-                        "label": "Select columns"
-                    }
+                    "S_AMAST": null
                 },
                 "connectors": []
             },
-            "AG_AGG_M": {
-                "label": "By month",
+            "AGGREGATE1": {
+                "label": "AGGREGATE1",
                 "type": "AGGREGATE",
-                "top": 530.2,
+                "top": 112.1,
                 "left": 5852,
                 "graph": {
                     "AGG_M_X": null,
@@ -6475,168 +6436,149 @@
                     }
                 ]
             },
-            "T_S_HDR": {
-                "label": "Select columns",
+            "TRANSFORM6": {
+                "label": "TRANSFORM6",
                 "type": "TRANSFORM",
-                "top": 950.2,
-                "left": 3472,
+                "top": 112.19999999999999,
+                "left": 952,
                 "graph": {
-                    "S_HDR": {
-                        "label": "Select columns"
-                    }
+                    "S_HDR": null
                 },
                 "connectors": []
             },
             "FI_RO": {
-                "label": "RO readings",
+                "label": "FI_RO",
                 "type": "FILTER",
-                "top": 950.2,
-                "left": 1092
+                "top": 952.9,
+                "left": 1793.4
             },
-            "T_F_RO": {
-                "label": "RO date",
+            "TRANSFORM7": {
+                "label": "TRANSFORM7",
                 "type": "TRANSFORM",
-                "top": 810.2,
-                "left": 1092,
+                "top": 812,
+                "left": 1792.1,
                 "graph": {
                     "F_RO": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "RO_Date"
-                    }
+                        }
+                    },
+                    "CR_RO": null
                 },
-                "connectors": []
-            },
-            "T_CR_RO": {
-                "label": "Row number",
-                "type": "TRANSFORM",
-                "top": 670.2,
-                "left": 1092,
-                "graph": {
-                    "CR_RO": {
-                        "label": "Row number"
+                "connectors": [
+                    {
+                        "source": "F_RO",
+                        "target": "CR_RO"
                     }
-                },
-                "connectors": []
+                ]
             },
             "FI_RO2": {
-                "label": "Max reading per asset",
+                "label": "FI_RO2",
                 "type": "FILTER",
-                "top": 530.2,
-                "left": 1092
+                "top": 672.1,
+                "left": 1792
             },
-            "T_S_RO": {
-                "label": "Select columns",
+            "TRANSFORM8": {
+                "label": "TRANSFORM8",
                 "type": "TRANSFORM",
-                "top": 390.2,
-                "left": 1092,
+                "top": 532,
+                "left": 1792,
                 "graph": {
-                    "S_RO": {
-                        "label": "Select columns"
-                    }
+                    "S_RO": null
                 },
                 "connectors": []
             },
             "FI_AST": {
-                "label": "Engines/gensets only",
+                "label": "FI_AST",
                 "type": "FILTER",
-                "top": 390.2,
-                "left": 672
+                "top": 811.9,
+                "left": 1512
             },
             "J_B_AM": {
-                "label": "Asset -> master",
+                "label": "J_B_AM",
                 "type": "JOIN",
-                "top": 250.2,
-                "left": 672
+                "top": 672,
+                "left": 1512
             },
-            "T_F_B0": {
-                "label": "Master_Id",
+            "TRANSFORM9": {
+                "label": "TRANSFORM9",
                 "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 812,
+                "top": 532,
+                "left": 1512,
                 "graph": {
                     "F_B0": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Master_Id"
+                        }
                     }
                 },
                 "connectors": []
             },
             "J_B_SC": {
-                "label": "Keep invoicing masters",
+                "label": "J_B_SC",
                 "type": "JOIN",
-                "top": 250.2,
-                "left": 952
+                "top": 392,
+                "left": 1511.7
             },
             "J_B_RO": {
-                "label": "RO hour fill",
+                "label": "J_B_RO",
                 "type": "JOIN",
-                "top": 250.2,
-                "left": 1092
+                "top": 392,
+                "left": 1792.1
             },
-            "T_F_B1": {
-                "label": "Clean asset fields",
+            "TRANSFORM10": {
+                "label": "TRANSFORM10",
                 "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 1232,
+                "top": 392.1,
+                "left": 1932.1,
                 "graph": {
                     "F_B1_0": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Model_Upper"
+                        }
                     },
                     "F_B1_1": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "AKVA_T"
+                        }
                     },
                     "F_B1_2": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "EKVA_T"
+                        }
                     },
                     "F_B1_3": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Comm_Raw"
+                        }
                     },
                     "F_B1_4": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Meter_Hours"
+                        }
                     },
                     "F_B1_5": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "HP_Rec"
+                        }
                     },
                     "F_B1_6": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Platform_S"
+                        }
                     },
                     "F_B1_7": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Platform_M"
+                        }
                     },
                     "F_B1": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "LOB_Clean"
-                    }
+                        }
+                    },
+                    "TC_B_0": null,
+                    "TC_B": null
                 },
                 "connectors": [
                     {
@@ -6670,23 +6612,11 @@
                     {
                         "source": "F_B1_7",
                         "target": "F_B1"
-                    }
-                ]
-            },
-            "T_TC_B": {
-                "label": "To number",
-                "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 1372,
-                "graph": {
-                    "TC_B_0": {
-                        "label": "To number"
                     },
-                    "TC_B": {
-                        "label": "To number"
-                    }
-                },
-                "connectors": [
+                    {
+                        "source": "F_B1",
+                        "target": "TC_B_0"
+                    },
                     {
                         "source": "TC_B_0",
                         "target": "TC_B"
@@ -6694,52 +6624,126 @@
                 ]
             },
             "J_B_HP": {
-                "label": "Model -> HP class",
+                "label": "J_B_HP",
                 "type": "JOIN",
-                "top": 250.2,
-                "left": 1512
+                "top": 392.3,
+                "left": 2072.1
             },
-            "T_F_B2": {
-                "label": "kVA, date, hours",
+            "TRANSFORM11": {
+                "label": "TRANSFORM11",
                 "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 1652,
+                "top": 392.3,
+                "left": 2212.1,
                 "graph": {
                     "F_B2_0": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "kVA"
+                        }
                     },
                     "F_B2_1": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Comm_Date"
+                        }
                     },
                     "F_B2_2": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Hours"
+                        }
                     },
                     "F_B2_3": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Hours_To"
+                        }
                     },
                     "F_B2_4": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Duty_Source"
+                        }
                     },
                     "F_B2": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Engine_Platform"
+                        }
+                    },
+                    "F_B3_0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_B3_1": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_B3_2": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_B3_3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_B3_4": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_B3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_B4_0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_B4_1": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_B4_2": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_B4_3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_B4": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_B5_0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_B5_1": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_B5_2": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_B5_3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_B5": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
                     }
                 },
                 "connectors": [
@@ -6762,53 +6766,11 @@
                     {
                         "source": "F_B2_4",
                         "target": "F_B2"
-                    }
-                ]
-            },
-            "T_F_B3": {
-                "label": "Age, HP, kVA band",
-                "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 1792,
-                "graph": {
-                    "F_B3_0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Age_Raw"
                     },
-                    "F_B3_1": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Months_In_Svc"
+                    {
+                        "source": "F_B2",
+                        "target": "F_B3_0"
                     },
-                    "F_B3_2": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "HP_Class"
-                    },
-                    "F_B3_3": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "HP_Source"
-                    },
-                    "F_B3_4": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "kVA_Band"
-                    },
-                    "F_B3": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "DEF_New"
-                    }
-                },
-                "connectors": [
                     {
                         "source": "F_B3_0",
                         "target": "F_B3_1"
@@ -6828,47 +6790,11 @@
                     {
                         "source": "F_B3_4",
                         "target": "F_B3"
-                    }
-                ]
-            },
-            "T_F_B4": {
-                "label": "Age, duty",
-                "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 1932,
-                "graph": {
-                    "F_B4_0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Age_Yrs"
                     },
-                    "F_B4_1": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Duty_HPM"
+                    {
+                        "source": "F_B3",
+                        "target": "F_B4_0"
                     },
-                    "F_B4_2": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Has_kVA"
-                    },
-                    "F_B4_3": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Has_HPRec"
-                    },
-                    "F_B4": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Has_HP"
-                    }
-                },
-                "connectors": [
                     {
                         "source": "F_B4_0",
                         "target": "F_B4_1"
@@ -6884,47 +6810,11 @@
                     {
                         "source": "F_B4_3",
                         "target": "F_B4"
-                    }
-                ]
-            },
-            "T_F_B5": {
-                "label": "Flags",
-                "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 2072,
-                "graph": {
-                    "F_B5_0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Has_Age"
                     },
-                    "F_B5_1": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Is_12y"
+                    {
+                        "source": "F_B4",
+                        "target": "F_B5_0"
                     },
-                    "F_B5_2": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Has_Duty"
-                    },
-                    "F_B5_3": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Meter_Duty"
-                    },
-                    "F_B5": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "RO_Duty"
-                    }
-                },
-                "connectors": [
                     {
                         "source": "F_B5_0",
                         "target": "F_B5_1"
@@ -6943,11 +6833,11 @@
                     }
                 ]
             },
-            "AG_AGG_B": {
-                "label": "Lane B by master",
+            "AGGREGATE2": {
+                "label": "AGGREGATE2",
                 "type": "AGGREGATE",
-                "top": 390.2,
-                "left": 2072,
+                "top": 531.3,
+                "left": 2772,
                 "graph": {
                     "AGG_B_X": null,
                     "AGG_B": null
@@ -6960,16 +6850,16 @@
                 ]
             },
             "FI_CL": {
-                "label": "LOB_Clean present",
+                "label": "FI_CL",
                 "type": "FILTER",
-                "top": 250.2,
-                "left": 2212
+                "top": 392.3,
+                "left": 2352.1
             },
-            "AG_AGG_CL": {
-                "label": "Count by LOB_Clean",
+            "AGGREGATE3": {
+                "label": "AGGREGATE3",
                 "type": "AGGREGATE",
-                "top": 250.2,
-                "left": 2352,
+                "top": 392.3,
+                "left": 2492.1,
                 "graph": {
                     "AGG_CL_X": null,
                     "AGG_CL": null
@@ -6981,29 +6871,27 @@
                     }
                 ]
             },
-            "T_CR_CL": {
-                "label": "Row number",
+            "TRANSFORM12": {
+                "label": "TRANSFORM12",
                 "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 2492,
+                "top": 392.3,
+                "left": 2632.1,
                 "graph": {
-                    "CR_CL": {
-                        "label": "Row number"
-                    }
+                    "CR_CL": null
                 },
                 "connectors": []
             },
             "FI_CL2": {
-                "label": "Top LOB_Clean",
+                "label": "FI_CL2",
                 "type": "FILTER",
-                "top": 250.2,
-                "left": 2632
+                "top": 392.3,
+                "left": 2772.1
             },
-            "AG_AGG_CLT": {
-                "label": "Total LOB_Clean",
+            "AGGREGATE4": {
+                "label": "AGGREGATE4",
                 "type": "AGGREGATE",
-                "top": 390.2,
-                "left": 3332,
+                "top": 532,
+                "left": 3472,
                 "graph": {
                     "AGG_CLT_X": null,
                     "AGG_CLT": null
@@ -7016,16 +6904,16 @@
                 ]
             },
             "FI_CH": {
-                "label": "HP_Class present",
+                "label": "FI_CH",
                 "type": "FILTER",
-                "top": 390.2,
-                "left": 2352
+                "top": 672,
+                "left": 2352.5
             },
-            "AG_AGG_CH": {
-                "label": "Count by HP_Class",
+            "AGGREGATE5": {
+                "label": "AGGREGATE5",
                 "type": "AGGREGATE",
-                "top": 390.2,
-                "left": 2492,
+                "top": 812,
+                "left": 3052,
                 "graph": {
                     "AGG_CH_X": null,
                     "AGG_CH": null
@@ -7037,29 +6925,27 @@
                     }
                 ]
             },
-            "T_CR_CH": {
-                "label": "Row number",
+            "TRANSFORM13": {
+                "label": "TRANSFORM13",
                 "type": "TRANSFORM",
-                "top": 390.2,
-                "left": 2632,
+                "top": 672,
+                "left": 3052,
                 "graph": {
-                    "CR_CH": {
-                        "label": "Row number"
-                    }
+                    "CR_CH": null
                 },
                 "connectors": []
             },
             "FI_CH2": {
-                "label": "Top HP_Class",
+                "label": "FI_CH2",
                 "type": "FILTER",
-                "top": 390.2,
-                "left": 2912
+                "top": 531.9,
+                "left": 3052
             },
-            "AG_AGG_CHT": {
-                "label": "Total HP_Class",
+            "AGGREGATE6": {
+                "label": "AGGREGATE6",
                 "type": "AGGREGATE",
-                "top": 390.2,
-                "left": 3472,
+                "top": 532.3,
+                "left": 3612,
                 "graph": {
                     "AGG_CHT_X": null,
                     "AGG_CHT": null
@@ -7072,16 +6958,16 @@
                 ]
             },
             "FI_CK": {
-                "label": "kVA_Band present",
+                "label": "FI_CK",
                 "type": "FILTER",
-                "top": 530.2,
-                "left": 2212
+                "top": 951.4,
+                "left": 2352.5
             },
-            "AG_AGG_CK": {
-                "label": "Count by kVA_Band",
+            "AGGREGATE7": {
+                "label": "AGGREGATE7",
                 "type": "AGGREGATE",
-                "top": 530.2,
-                "left": 2912,
+                "top": 951.2,
+                "left": 3192.1,
                 "graph": {
                     "AGG_CK_X": null,
                     "AGG_CK": null
@@ -7093,35 +6979,33 @@
                     }
                 ]
             },
-            "T_CR_CK": {
-                "label": "Row number",
+            "TRANSFORM14": {
+                "label": "TRANSFORM14",
                 "type": "TRANSFORM",
-                "top": 530.3,
-                "left": 3052,
+                "top": 672,
+                "left": 3192.2,
                 "graph": {
-                    "CR_CK": {
-                        "label": "Row number"
-                    }
+                    "CR_CK": null
                 },
                 "connectors": []
             },
             "FI_CK2": {
-                "label": "Top kVA_Band",
+                "label": "FI_CK2",
                 "type": "FILTER",
-                "top": 390.3,
-                "left": 3052
+                "top": 532,
+                "left": 3192
             },
             "FI_CP": {
-                "label": "Engine_Platform present",
+                "label": "FI_CP",
                 "type": "FILTER",
-                "top": 670.3,
-                "left": 3052
+                "top": 812.6,
+                "left": 2352.1
             },
-            "AG_AGG_CP": {
-                "label": "Count by Engine_Platform",
+            "AGGREGATE8": {
+                "label": "AGGREGATE8",
                 "type": "AGGREGATE",
-                "top": 670.2,
-                "left": 3192,
+                "top": 812,
+                "left": 3332,
                 "graph": {
                     "AGG_CP_X": null,
                     "AGG_CP": null
@@ -7133,89 +7017,80 @@
                     }
                 ]
             },
-            "T_CR_CP": {
-                "label": "Row number",
+            "TRANSFORM15": {
+                "label": "TRANSFORM15",
                 "type": "TRANSFORM",
-                "top": 530.2,
-                "left": 3192,
+                "top": 672,
+                "left": 3332,
                 "graph": {
-                    "CR_CP": {
-                        "label": "Row number"
-                    }
+                    "CR_CP": null
                 },
                 "connectors": []
             },
             "FI_CP2": {
-                "label": "Top Engine_Platform",
+                "label": "FI_CP2",
                 "type": "FILTER",
-                "top": 390.2,
-                "left": 3192
+                "top": 532.1,
+                "left": 3332
             },
             "J_E_H": {
-                "label": "Line -> header",
+                "label": "J_E_H",
                 "type": "JOIN",
-                "top": 950.2,
-                "left": 3612
+                "top": 111.9,
+                "left": 1092
             },
             "J_E_I": {
-                "label": "Item",
+                "label": "J_E_I",
                 "type": "JOIN",
-                "top": 810.2,
-                "left": 3612
+                "top": 112,
+                "left": 1232
             },
             "J_E_C": {
-                "label": "Item class",
+                "label": "J_E_C",
                 "type": "JOIN",
-                "top": 670.2,
-                "left": 3612
+                "top": 112,
+                "left": 1372
             },
-            "T_F_E": {
-                "label": "Part amounts",
+            "TRANSFORM16": {
+                "label": "TRANSFORM16",
                 "type": "TRANSFORM",
-                "top": 530.2,
-                "left": 3612,
+                "top": 112,
+                "left": 1512,
                 "graph": {
                     "F_E_0": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Master_Id"
+                        }
                     },
                     "F_E_1": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Amt"
+                        }
                     },
                     "F_E_2": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Parts_Amt"
+                        }
                     },
                     "F_E_3": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "DEF_Amt"
+                        }
                     },
                     "F_E_4": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Retro_Amt"
+                        }
                     },
                     "F_E_5": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "PCC_Amt"
+                        }
                     },
                     "F_E": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Classed"
+                        }
                     }
                 },
                 "connectors": [
@@ -7245,11 +7120,11 @@
                     }
                 ]
             },
-            "AG_AGG_E": {
-                "label": "Lane E by master",
+            "AGGREGATE9": {
+                "label": "AGGREGATE9",
                 "type": "AGGREGATE",
-                "top": 390.2,
-                "left": 3612,
+                "top": 112.1,
+                "left": 1652,
                 "graph": {
                     "AGG_E_X": null,
                     "AGG_E": null
@@ -7262,340 +7137,522 @@
                 ]
             },
             "FI_SP": {
-                "label": "Masters only",
+                "label": "FI_SP",
                 "type": "FILTER",
-                "top": 950.2,
-                "left": 2772
+                "top": 393,
+                "left": 392.3
             },
             "J_S_A": {
-                "label": "Invoicing masters",
+                "label": "J_S_A",
                 "type": "JOIN",
-                "top": 810.2,
-                "left": 2772
+                "top": 1092.2,
+                "left": 1232.5
             },
             "J_S_T": {
-                "label": "Research tags",
+                "label": "J_S_T",
                 "type": "JOIN",
-                "top": 670.2,
-                "left": 2772
+                "top": 1092.2,
+                "left": 2772.2
             },
             "J_S_X": {
-                "label": "Taxonomy",
+                "label": "J_S_X",
                 "type": "JOIN",
-                "top": 530.2,
-                "left": 2772
+                "top": 1092.2,
+                "left": 2912.5
             },
             "J_S_B": {
-                "label": "Fleet",
+                "label": "J_S_B",
                 "type": "JOIN",
-                "top": 390.2,
-                "left": 2772
-            },
-            "J_S_CL": {
-                "label": "Majority L",
-                "type": "JOIN",
-                "top": 250.2,
-                "left": 2772
-            },
-            "J_S_CH": {
-                "label": "Majority H",
-                "type": "JOIN",
-                "top": 250.2,
+                "top": 531.8,
                 "left": 2912
             },
-            "J_S_CK": {
-                "label": "Majority K",
+            "J_S_CL": {
+                "label": "J_S_CL",
                 "type": "JOIN",
-                "top": 250.3,
-                "left": 3052
+                "top": 392.3,
+                "left": 2912.1
+            },
+            "J_S_CH": {
+                "label": "J_S_CH",
+                "type": "JOIN",
+                "top": 392.3,
+                "left": 3052.1
+            },
+            "J_S_CK": {
+                "label": "J_S_CK",
+                "type": "JOIN",
+                "top": 392.3,
+                "left": 3192.1
             },
             "J_S_CP": {
-                "label": "Majority P",
+                "label": "J_S_CP",
                 "type": "JOIN",
-                "top": 250.2,
-                "left": 3192
+                "top": 392.3,
+                "left": 3332.1
             },
             "J_S_CLT": {
-                "label": "Total L",
+                "label": "J_S_CLT",
                 "type": "JOIN",
-                "top": 250.2,
-                "left": 3332
+                "top": 392.3,
+                "left": 3472.1
             },
             "J_S_CHT": {
-                "label": "Total H",
+                "label": "J_S_CHT",
                 "type": "JOIN",
-                "top": 250.2,
-                "left": 3472
+                "top": 392.3,
+                "left": 3612.1
             },
             "J_S_E": {
-                "label": "Parts",
+                "label": "J_S_E",
                 "type": "JOIN",
-                "top": 250.2,
+                "top": 252,
                 "left": 3612
             },
-            "T_F_S1": {
-                "label": "Base columns",
+            "TRANSFORM17": {
+                "label": "TRANSFORM17",
                 "type": "TRANSFORM",
                 "top": 250.2,
-                "left": 3752,
+                "left": 4032,
                 "graph": {
                     "F_S1_0": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Account_Id"
+                        }
                     },
                     "F_S1_1": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Account_Name"
+                        }
                     },
                     "F_S1_2": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Customer_Segment"
+                        }
                     },
                     "F_S1_3": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "CS_Verified"
+                        }
                     },
                     "F_S1_4": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Seg_Raw"
+                        }
                     },
                     "F_S1_5": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Researched_Segment"
+                        }
                     },
                     "F_S1_6": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Segment_Group"
+                        }
                     },
                     "F_S1_7": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Segment_Confidence"
+                        }
                     },
                     "F_S1_8": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Channel_Override"
+                        }
                     },
                     "F_S1_9": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Revenue"
+                        }
                     },
                     "F_S1_10": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Invoices"
+                        }
                     },
                     "F_S1_11": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Day_Min"
+                        }
                     },
                     "F_S1_12": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Day_Max"
+                        }
                     },
                     "F_S1_13": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "CAMC_Revenue"
+                        }
                     },
                     "F_S1_14": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Warranty_Revenue"
+                        }
                     },
                     "F_S1_15": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "LTM_Revenue"
+                        }
                     },
                     "F_S1_16": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "H1_Base"
+                        }
                     },
                     "F_S1_17": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "H1_Current"
+                        }
                     },
                     "F_S1_18": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Gensets"
+                        }
                     },
                     "F_S1_19": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Dated_Gensets"
+                        }
                     },
                     "F_S1_20": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Mean_Age_Yrs"
+                        }
                     },
                     "F_S1_21": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Gensets_12y_Plus"
+                        }
                     },
                     "F_S1_22": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Measured_Gensets"
+                        }
                     },
                     "F_S1_23": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Duty_Hrs_Month"
+                        }
                     },
                     "F_S1_24": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Meter_Gensets"
+                        }
                     },
                     "F_S1_25": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "RO_Gensets"
+                        }
                     },
                     "F_S1_26": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "kVA_Gensets"
+                        }
                     },
                     "F_S1_27": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Fleet_kVA"
+                        }
                     },
                     "F_S1_28": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "kVA_Mean"
+                        }
                     },
                     "F_S1_29": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "DEF_New_Sets"
+                        }
                     },
                     "F_S1_30": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "HP_Recorded_Gensets"
+                        }
                     },
                     "F_S1_31": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "HP_Classed_Gensets"
+                        }
                     },
                     "F_S1_32": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "LOB_c_Majority"
+                        }
                     },
                     "F_S1_33": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "LOB_c_Share_Pct"
+                        }
                     },
                     "F_S1_34": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "HP_Major"
+                        }
                     },
                     "F_S1_35": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "HP_Share_Pct"
+                        }
                     },
                     "F_S1_36": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "kVA_Band"
+                        }
                     },
                     "F_S1_37": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Engine_Platform_Maj"
+                        }
                     },
                     "F_S1_38": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Line_Value"
+                        }
                     },
                     "F_S1_39": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Parts_Value"
+                        }
                     },
                     "F_S1_40": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "DEF_Value"
+                        }
                     },
                     "F_S1_41": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Retrofit_Value"
+                        }
                     },
                     "F_S1": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "PCC_Value"
+                        }
+                    },
+                    "F_S2_0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_1": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_2": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_4": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_5": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_6": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_7": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_8": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_9": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_10": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_11": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_12": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_13": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_14": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_15": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_16": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_16B": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_17": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_18": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_19": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_20": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_21": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_22": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_23": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_24": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_25": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_26": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_27": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_28": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_29": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_30": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_31": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_32": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2_33": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S2": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S3_0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S3_1": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S3_2": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S3_3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S3_4": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S4_0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S4_1": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S4": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
                     }
                 },
                 "connectors": [
@@ -7766,233 +7823,11 @@
                     {
                         "source": "F_S1_41",
                         "target": "F_S1"
-                    }
-                ]
-            },
-            "T_F_S2": {
-                "label": "Bands, ratios, LOB, channel",
-                "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 3892,
-                "graph": {
-                    "F_S2_0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Recency_Days"
                     },
-                    "F_S2_1": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "First_Invoice"
+                    {
+                        "source": "F_S1",
+                        "target": "F_S2_0"
                     },
-                    "F_S2_2": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Last_Invoice"
-                    },
-                    "F_S2_3": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Fleet_Band"
-                    },
-                    "F_S2_4": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Age_Band"
-                    },
-                    "F_S2_5": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Usage_Band"
-                    },
-                    "F_S2_6": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Usage_Pts"
-                    },
-                    "F_S2_7": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Scale_Pts"
-                    },
-                    "F_S2_8": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Age_Pts"
-                    },
-                    "F_S2_9": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Ageing_Share_Pct"
-                    },
-                    "F_S2_10": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Dated_Pct"
-                    },
-                    "F_S2_11": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Measured_Pct"
-                    },
-                    "F_S2_12": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "kVA_Pct"
-                    },
-                    "F_S2_13": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Rev_per_Genset"
-                    },
-                    "F_S2_14": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Rev_per_kVA"
-                    },
-                    "F_S2_15": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Rev_per_Engine_Hour"
-                    },
-                    "F_S2_16": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Holds_Contract"
-                    },
-                    "F_S2_17": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Contract_Share_Pct"
-                    },
-                    "F_S2_18": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Growth_H1_Pct"
-                    },
-                    "F_S2_19": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "LOB_Final"
-                    },
-                    "F_S2_20": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "LOB_Source"
-                    },
-                    "F_S2_21": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Is_Channel"
-                    },
-                    "F_S2_22": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Channel_Reason"
-                    },
-                    "F_S2_23": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "HP_Class"
-                    },
-                    "F_S2_24": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "HP_Mix"
-                    },
-                    "F_S2_25": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "HP_Basis"
-                    },
-                    "F_S2_26": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Duty_Basis"
-                    },
-                    "F_S2_27": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Engine_Platform"
-                    },
-                    "F_S2_28": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "kVA_Band_Final"
-                    },
-                    "F_S2_29": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Revenue_Cr"
-                    },
-                    "F_S2_30": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "LTM_Revenue_Cr"
-                    },
-                    "F_S2_31": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "CAMC_Revenue_Cr"
-                    },
-                    "F_S2_32": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Warranty_Revenue_Cr"
-                    },
-                    "F_S2_33": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "H1_Base_Cr"
-                    },
-                    "F_S2": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "H1_Current_Cr"
-                    },
-                    "F_S2_16B": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "CAMC Status"
-                    }
-                },
-                "connectors": [
                     {
                         "source": "F_S2_0",
                         "target": "F_S2_1"
@@ -8056,6 +7891,10 @@
                     {
                         "source": "F_S2_15",
                         "target": "F_S2_16"
+                    },
+                    {
+                        "source": "F_S2_16",
+                        "target": "F_S2_16B"
                     },
                     {
                         "source": "F_S2_16B",
@@ -8130,55 +7969,9 @@
                         "target": "F_S2"
                     },
                     {
-                        "source": "F_S2_16",
-                        "target": "F_S2_16B"
-                    }
-                ]
-            },
-            "T_F_S3": {
-                "label": "RFM scores, criticality score",
-                "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 4032,
-                "graph": {
-                    "F_S3_0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "R"
+                        "source": "F_S2",
+                        "target": "F_S3_0"
                     },
-                    "F_S3_1": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "F"
-                    },
-                    "F_S3_2": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "M"
-                    },
-                    "F_S3_3": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Crit_Score"
-                    },
-                    "F_S3_4": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "In_Powergen_Base"
-                    },
-                    "F_S3": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Rev_per_Genset_L"
-                    }
-                },
-                "connectors": [
                     {
                         "source": "F_S3_0",
                         "target": "F_S3_1"
@@ -8198,35 +7991,11 @@
                     {
                         "source": "F_S3_4",
                         "target": "F_S3"
-                    }
-                ]
-            },
-            "T_F_S4": {
-                "label": "Cohort, criticality",
-                "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 4172,
-                "graph": {
-                    "F_S4_0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "In_Cohort"
                     },
-                    "F_S4_1": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "RFM_Code"
+                    {
+                        "source": "F_S3",
+                        "target": "F_S4_0"
                     },
-                    "F_S4": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Criticality"
-                    }
-                },
-                "connectors": [
                     {
                         "source": "F_S4_0",
                         "target": "F_S4_1"
@@ -8238,16 +8007,16 @@
                 ]
             },
             "FI_BN": {
-                "label": "Benchmark population",
+                "label": "FI_BN",
                 "type": "FILTER",
                 "top": 250.2,
-                "left": 4312
+                "left": 4172
             },
-            "AG_AGG_BN": {
-                "label": "Accounts per segment",
+            "AGGREGATE10": {
+                "label": "AGGREGATE10",
                 "type": "AGGREGATE",
-                "top": 250.2,
-                "left": 4452,
+                "top": 812,
+                "left": 5011.9,
                 "graph": {
                     "AGG_BN_X": null,
                     "AGG_BN": null
@@ -8260,27 +8029,25 @@
                 ]
             },
             "FI_BNK": {
-                "label": "Rev_per_kVA present",
+                "label": "FI_BNK",
                 "type": "FILTER",
-                "top": 950.2,
+                "top": 250.2,
                 "left": 4312
             },
-            "T_CR_BNK": {
-                "label": "Row number",
+            "TRANSFORM18": {
+                "label": "TRANSFORM18",
                 "type": "TRANSFORM",
-                "top": 1090.2,
-                "left": 4312,
+                "top": 252,
+                "left": 4452,
                 "graph": {
-                    "CR_BNK": {
-                        "label": "Row number"
-                    }
+                    "CR_BNK": null
                 },
                 "connectors": []
             },
-            "AG_AGG_BNK": {
-                "label": "n Rev_per_kVA",
+            "AGGREGATE11": {
+                "label": "AGGREGATE11",
                 "type": "AGGREGATE",
-                "top": 950.2,
+                "top": 670.2,
                 "left": 4452,
                 "graph": {
                     "AGG_BNK_X": null,
@@ -8294,51 +8061,47 @@
                 ]
             },
             "J_BNK": {
-                "label": "n Rev_per_kVA",
+                "label": "J_BNK",
                 "type": "JOIN",
-                "top": 1090.2,
-                "left": 4452
+                "top": 250.2,
+                "left": 4592
             },
             "FI_BNK2": {
-                "label": "Median Rev_per_kVA",
+                "label": "FI_BNK2",
                 "type": "FILTER",
-                "top": 950.2,
+                "top": 250.2,
                 "left": 4732
             },
-            "T_S_BNK": {
-                "label": "Select columns",
+            "TRANSFORM19": {
+                "label": "TRANSFORM19",
                 "type": "TRANSFORM",
-                "top": 390.2,
-                "left": 4732,
+                "top": 250.2,
+                "left": 4872,
                 "graph": {
-                    "S_BNK": {
-                        "label": "Select columns"
-                    }
+                    "S_BNK": null
                 },
                 "connectors": []
             },
             "FI_BNG": {
-                "label": "Rev_per_Genset present",
+                "label": "FI_BNG",
                 "type": "FILTER",
-                "top": 530.2,
+                "top": 390.2,
                 "left": 4312
             },
-            "T_CR_BNG": {
-                "label": "Row number",
+            "TRANSFORM20": {
+                "label": "TRANSFORM20",
                 "type": "TRANSFORM",
-                "top": 670.2,
-                "left": 4592,
+                "top": 392,
+                "left": 4452,
                 "graph": {
-                    "CR_BNG": {
-                        "label": "Row number"
-                    }
+                    "CR_BNG": null
                 },
                 "connectors": []
             },
-            "AG_AGG_BNG": {
-                "label": "n Rev_per_Genset",
+            "AGGREGATE12": {
+                "label": "AGGREGATE12",
                 "type": "AGGREGATE",
-                "top": 530.2,
+                "top": 810.2,
                 "left": 4452,
                 "graph": {
                     "AGG_BNG_X": null,
@@ -8352,52 +8115,48 @@
                 ]
             },
             "J_BNG": {
-                "label": "n Rev_per_Genset",
+                "label": "J_BNG",
                 "type": "JOIN",
-                "top": 530.2,
+                "top": 390.2,
                 "left": 4592
             },
             "FI_BNG2": {
-                "label": "Median Rev_per_Genset",
+                "label": "FI_BNG2",
                 "type": "FILTER",
-                "top": 530.2,
-                "left": 4872
+                "top": 390.2,
+                "left": 4732
             },
-            "T_S_BNG": {
-                "label": "Select columns",
+            "TRANSFORM21": {
+                "label": "TRANSFORM21",
                 "type": "TRANSFORM",
                 "top": 390.2,
                 "left": 4872,
                 "graph": {
-                    "S_BNG": {
-                        "label": "Select columns"
-                    }
+                    "S_BNG": null
                 },
                 "connectors": []
             },
             "FI_BNR": {
-                "label": "Revenue present",
+                "label": "FI_BNR",
                 "type": "FILTER",
-                "top": 670.2,
-                "left": 4732
+                "top": 530.2,
+                "left": 4312
             },
-            "T_CR_BNR": {
-                "label": "Row number",
+            "TRANSFORM22": {
+                "label": "TRANSFORM22",
                 "type": "TRANSFORM",
-                "top": 670.2,
-                "left": 4872,
+                "top": 530.2,
+                "left": 4452,
                 "graph": {
-                    "CR_BNR": {
-                        "label": "Row number"
-                    }
+                    "CR_BNR": null
                 },
                 "connectors": []
             },
-            "AG_AGG_BNR": {
-                "label": "n Revenue",
+            "AGGREGATE13": {
+                "label": "AGGREGATE13",
                 "type": "AGGREGATE",
-                "top": 810.2,
-                "left": 5012,
+                "top": 951.5,
+                "left": 4452.5,
                 "graph": {
                     "AGG_BNR_X": null,
                     "AGG_BNR": null
@@ -8410,103 +8169,181 @@
                 ]
             },
             "J_BNR": {
-                "label": "n Revenue",
+                "label": "J_BNR",
                 "type": "JOIN",
-                "top": 670.2,
-                "left": 5012
+                "top": 530.2,
+                "left": 4592
             },
             "FI_BNR2": {
-                "label": "Median Revenue",
+                "label": "FI_BNR2",
                 "type": "FILTER",
                 "top": 530.2,
-                "left": 5012
+                "left": 4732
             },
-            "T_S_BNR": {
-                "label": "Select columns",
+            "TRANSFORM23": {
+                "label": "TRANSFORM23",
                 "type": "TRANSFORM",
-                "top": 252,
-                "left": 5012,
+                "top": 530.2,
+                "left": 4872,
                 "graph": {
-                    "S_BNR": {
-                        "label": "Select columns"
-                    }
+                    "S_BNR": null
                 },
                 "connectors": []
             },
             "J_S_BN": {
-                "label": "Segment count",
+                "label": "J_S_BN",
                 "type": "JOIN",
-                "top": 250.2,
-                "left": 4592
+                "top": 671.6,
+                "left": 5012
             },
             "J_S_BNK": {
-                "label": "Bench K",
+                "label": "J_S_BNK",
                 "type": "JOIN",
                 "top": 250.2,
-                "left": 4732
+                "left": 5012
             },
             "J_S_BNG": {
-                "label": "Bench G",
+                "label": "J_S_BNG",
                 "type": "JOIN",
                 "top": 250.2,
-                "left": 4872
+                "left": 5152
             },
             "J_S_BNR": {
-                "label": "Bench R",
+                "label": "J_S_BNR",
                 "type": "JOIN",
-                "top": 112.30000000000001,
-                "left": 5012
+                "top": 250.2,
+                "left": 5292
             },
             "L_SC": {
                 "label": "SEG_Segment_Scorecard",
                 "type": "LOAD_DATASET",
-                "top": 390.2,
-                "left": 5152,
+                "top": 392.1,
+                "left": 5432,
                 "parameters": {
                     "sampleSize": 2000
                 }
             },
             "J_S_V": {
-                "label": "Segment verdict",
+                "label": "J_S_V",
                 "type": "JOIN",
                 "top": 250.2,
-                "left": 5152
+                "left": 5432
             },
-            "T_F_S5": {
-                "label": "Benchmarks",
+            "TRANSFORM24": {
+                "label": "TRANSFORM24",
                 "type": "TRANSFORM",
                 "top": 250.2,
-                "left": 5292,
+                "left": 5572,
                 "graph": {
                     "F_S5_0": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Seg_Account_Count"
+                        }
                     },
                     "F_S5_1": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Seg_Bench_Rev_per_kVA"
+                        }
                     },
                     "F_S5_2": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Seg_Bench_Rev_per_Genset"
+                        }
                     },
                     "F_S5_3": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Seg_Median_Revenue"
+                        }
                     },
                     "F_S5": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Segment_Verdict"
+                        }
+                    },
+                    "F_S6_0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S6_1": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S6_2": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S6": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S7_0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S7_1": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S7_2": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S7_3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S7_4": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S7_5": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S7": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S8_0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S8_1": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S8_2": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S8_3": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S8_4": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_S8": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
                     }
                 },
                 "connectors": [
@@ -8525,41 +8362,11 @@
                     {
                         "source": "F_S5_3",
                         "target": "F_S5"
-                    }
-                ]
-            },
-            "T_F_S6": {
-                "label": "Potential basis, peer index",
-                "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 5432,
-                "graph": {
-                    "F_S6_0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Potential_Basis"
                     },
-                    "F_S6_1": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Peer_Index"
+                    {
+                        "source": "F_S5",
+                        "target": "F_S6_0"
                     },
-                    "F_S6_2": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Pot_Raw"
-                    },
-                    "F_S6": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Flag_Declining"
-                    }
-                },
-                "connectors": [
                     {
                         "source": "F_S6_0",
                         "target": "F_S6_1"
@@ -8571,59 +8378,11 @@
                     {
                         "source": "F_S6_2",
                         "target": "F_S6"
-                    }
-                ]
-            },
-            "T_F_S7": {
-                "label": "Potential, action, triggers",
-                "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 5572,
-                "graph": {
-                    "F_S7_0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Potential"
                     },
-                    "F_S7_1": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Candidate_Action"
+                    {
+                        "source": "F_S6",
+                        "target": "F_S7_0"
                     },
-                    "F_S7_2": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Fl_Str"
-                    },
-                    "F_S7_3": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "DEF_Band_In"
-                    },
-                    "F_S7_4": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Buys_DEF"
-                    },
-                    "F_S7_5": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Retrofit_Buyer"
-                    },
-                    "F_S7": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Falling_Spend"
-                    }
-                },
-                "connectors": [
                     {
                         "source": "F_S7_0",
                         "target": "F_S7_1"
@@ -8647,53 +8406,11 @@
                     {
                         "source": "F_S7_5",
                         "target": "F_S7"
-                    }
-                ]
-            },
-            "T_F_S8": {
-                "label": "Final columns",
-                "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 5712,
-                "graph": {
-                    "F_S8_0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Potential_Cr"
                     },
-                    "F_S8_1": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Action_Flags"
+                    {
+                        "source": "F_S7",
+                        "target": "F_S8_0"
                     },
-                    "F_S8_2": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Priority_Action"
-                    },
-                    "F_S8_3": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Action_Reason"
-                    },
-                    "F_S8_4": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Trig_DEF"
-                    },
-                    "F_S8": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Snapshot_Date"
-                    }
-                },
-                "connectors": [
                     {
                         "source": "F_S8_0",
                         "target": "F_S8_1"
@@ -8716,177 +8433,130 @@
                     }
                 ]
             },
-            "T_CR_RANK": {
-                "label": "Row number",
+            "TRANSFORM25": {
+                "label": "TRANSFORM25",
                 "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 5852,
-                "graph": {
-                    "CR_RANK": {
-                        "label": "Row number"
-                    }
-                },
-                "connectors": []
-            },
-            "T_F_S9": {
-                "label": "Cohort rank",
-                "type": "TRANSFORM",
-                "top": 250.2,
+                "top": 392.1,
                 "left": 5992,
                 "graph": {
-                    "F_S9": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Cohort_Rank"
-                    }
-                },
-                "connectors": []
-            },
-            "T_S_OUT": {
-                "label": "Select columns",
-                "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 6132,
-                "graph": {
-                    "S_OUT": {
-                        "label": "Select columns"
-                    }
+                    "S_OUT": null
                 },
                 "connectors": []
             },
             "OUT_ACC": {
-                "label": "SEG_Account",
+                "label": "OUT_ACC",
                 "type": "OUTPUT",
-                "top": 250.2,
-                "left": 6272
+                "top": 392,
+                "left": 6132
             },
-            "T_S_SLICE": {
-                "label": "Select columns",
+            "TRANSFORM26": {
+                "label": "TRANSFORM26",
                 "type": "TRANSFORM",
-                "top": 390.2,
-                "left": 5992,
+                "top": 250.2,
+                "left": 5712,
                 "graph": {
-                    "S_SLICE": {
-                        "label": "Select columns"
-                    }
+                    "S_SLICE": null
                 },
                 "connectors": []
             },
             "J_M": {
-                "label": "Month + slicers",
+                "label": "J_M",
                 "type": "JOIN",
-                "top": 530.2,
-                "left": 5992
+                "top": 250.2,
+                "left": 5852
             },
-            "T_F_M": {
-                "label": "Month columns",
+            "TRANSFORM27": {
+                "label": "TRANSFORM27",
                 "type": "TRANSFORM",
-                "top": 670.2,
+                "top": 250.2,
                 "left": 5992,
                 "graph": {
                     "F_M_0": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Month"
+                        }
                     },
                     "F_M_1": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Month_Date"
+                        }
                     },
                     "F_M_2": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Revenue_L"
+                        }
                     },
                     "F_M_3": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Account_Name"
+                        }
                     },
                     "F_M_4": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Researched_Segment"
+                        }
                     },
                     "F_M_5": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Segment_Group"
+                        }
                     },
                     "F_M_6": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "LOB_Final"
+                        }
                     },
                     "F_M_7": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Customer_Segment"
+                        }
                     },
                     "F_M_8": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Criticality"
+                        }
                     },
                     "F_M_9": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Fleet_Band"
+                        }
                     },
                     "F_M_10": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Holds_Contract"
-                    },
-                    "F_M_11": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "In_Cohort"
-                    },
-                    "F_M_12": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "In_Powergen_Base"
-                    },
-                    "F_M_13": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Is_Channel"
-                    },
-                    "F_M_14": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Segment_Verdict"
-                    },
-                    "F_M": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Priority_Action"
+                        }
                     },
                     "F_M_10B": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "CAMC Status"
-                    }
+                        }
+                    },
+                    "F_M_11": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_M_12": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_M_13": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_M_14": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "F_M": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        }
+                    },
+                    "S_MOUT": null
                 },
                 "connectors": [
                     {
@@ -8930,6 +8600,10 @@
                         "target": "F_M_10"
                     },
                     {
+                        "source": "F_M_10",
+                        "target": "F_M_10B"
+                    },
+                    {
                         "source": "F_M_10B",
                         "target": "F_M_11"
                     },
@@ -8950,109 +8624,101 @@
                         "target": "F_M"
                     },
                     {
-                        "source": "F_M_10",
-                        "target": "F_M_10B"
+                        "source": "F_M",
+                        "target": "S_MOUT"
                     }
                 ]
             },
-            "T_S_MOUT": {
-                "label": "Select columns",
-                "type": "TRANSFORM",
-                "top": 810.2,
-                "left": 5992,
-                "graph": {
-                    "S_MOUT": {
-                        "label": "Select columns"
-                    }
-                },
-                "connectors": []
-            },
             "OUT_MON": {
-                "label": "SEG_Account_Month",
+                "label": "OUT_MON",
                 "type": "OUTPUT",
-                "top": 950.2,
-                "left": 5992
+                "top": 250.2,
+                "left": 6132
             },
             "L_CLM": {
                 "label": "dmpl__Claim__c",
                 "type": "LOAD_DATASET",
-                "top": 1370.2,
-                "left": 1092,
+                "top": 392,
+                "left": 532,
                 "parameters": {
                     "sampleSize": 2000
                 }
             },
             "J_A_CLM": {
-                "label": "Lookup Claim customer",
+                "label": "J_A_CLM",
                 "type": "JOIN",
-                "top": 1230.2,
-                "left": 1092
+                "top": 392.2,
+                "left": 672
             },
             "L_CSB": {
-                "label": "Customer_Segment_Base",
+                "label": "Customer Segment Base",
                 "type": "LOAD_DATASET",
-                "top": 810.2,
-                "left": 2632,
+                "top": 672,
+                "left": 3892.4,
                 "parameters": {
                     "sampleSize": 2000
                 }
             },
-            "T_F_CSB0": {
-                "label": "Name_Key (base)",
-                "type": "TRANSFORM",
-                "top": 810.2,
-                "left": 2772,
-                "graph": {
-                    "F_CSB0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Name_Key"
-                    }
-                },
-                "connectors": []
-            },
-            "T_CR_CSB": {
-                "label": "One row per name",
-                "type": "TRANSFORM",
-                "top": 810.2,
-                "left": 2912,
-                "graph": {
-                    "CR_CSB": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Row number"
-                    }
-                },
-                "connectors": []
-            },
-            "FI_CSB": {
-                "label": "First per name",
-                "type": "FILTER",
-                "top": 810.2,
-                "left": 3052
-            },
-            "T_F_S0": {
-                "label": "Name_Key (account)",
-                "type": "TRANSFORM",
-                "top": 390.2,
-                "left": 3752,
-                "graph": {
-                    "F_S0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Name_Key"
-                    }
-                },
-                "connectors": []
-            },
             "J_S_CSB": {
-                "label": "Lookup Customer_Segment_Base",
+                "label": "J_S_CSB",
                 "type": "JOIN",
-                "top": 390.2,
+                "top": 250.2,
                 "left": 3892
+            },
+            "FI_LINE": {
+                "label": "Lines since Feb 2025",
+                "type": "FILTER",
+                "top": 252,
+                "left": 1232
+            },
+            "FI_COH": {
+                "label": "Top RFM accounts",
+                "type": "FILTER",
+                "top": 392.2,
+                "left": 5572
+            },
+            "T_CR_RANK": {
+                "label": "Cohort rank",
+                "type": "TRANSFORM",
+                "top": 532.2,
+                "left": 5712,
+                "graph": {
+                    "CR_RANK": {
+                        "label": "Cohort rank"
+                    }
+                },
+                "connectors": []
+            },
+            "T_S_RANK": {
+                "label": "Rank columns",
+                "type": "TRANSFORM",
+                "top": 532.2,
+                "left": 5852,
+                "graph": {
+                    "S_RANK": null
+                },
+                "connectors": []
+            },
+            "J_RANK": {
+                "label": "Lookup cohort rank",
+                "type": "JOIN",
+                "top": 250.2,
+                "left": 5852
+            },
+            "T_F_S9": {
+                "label": "Cohort_Rank",
+                "type": "TRANSFORM",
+                "top": 250.2,
+                "left": 5992,
+                "graph": {
+                    "F_S9": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "Cohort_Rank"
+                    }
+                },
+                "connectors": []
             }
         },
         "connectors": [
@@ -9066,18 +8732,18 @@
             },
             {
                 "source": "J_ACCMAP",
-                "target": "T_F_ACCMAP"
+                "target": "TRANSFORM0"
             },
             {
-                "source": "T_F_ACCMAP",
-                "target": "T_S_ACCMAP"
+                "source": "TRANSFORM0",
+                "target": "TRANSFORM1"
             },
             {
                 "source": "L_INV",
-                "target": "T_F_A0"
+                "target": "TRANSFORM2"
             },
             {
-                "source": "T_F_A0",
+                "source": "TRANSFORM2",
                 "target": "FI_A"
             },
             {
@@ -9090,39 +8756,35 @@
             },
             {
                 "source": "J_A_CLM",
-                "target": "T_F_A1"
+                "target": "TRANSFORM3"
             },
             {
-                "source": "T_F_A1",
+                "source": "TRANSFORM3",
                 "target": "J_A_AM"
             },
             {
-                "source": "T_S_ACCMAP",
+                "source": "TRANSFORM1",
                 "target": "J_A_AM"
             },
             {
                 "source": "J_A_AM",
-                "target": "T_F_A2"
+                "target": "TRANSFORM4"
             },
             {
-                "source": "T_F_A2",
-                "target": "T_F_A3"
+                "source": "TRANSFORM4",
+                "target": "AGGREGATE0"
             },
             {
-                "source": "T_F_A3",
-                "target": "AG_AGG_A"
+                "source": "AGGREGATE0",
+                "target": "TRANSFORM5"
             },
             {
-                "source": "AG_AGG_A",
-                "target": "T_S_AMAST"
+                "source": "TRANSFORM4",
+                "target": "AGGREGATE1"
             },
             {
-                "source": "T_F_A3",
-                "target": "AG_AGG_M"
-            },
-            {
-                "source": "T_F_A3",
-                "target": "T_S_HDR"
+                "source": "TRANSFORM4",
+                "target": "TRANSFORM6"
             },
             {
                 "source": "L_RO",
@@ -9130,19 +8792,15 @@
             },
             {
                 "source": "FI_RO",
-                "target": "T_F_RO"
+                "target": "TRANSFORM7"
             },
             {
-                "source": "T_F_RO",
-                "target": "T_CR_RO"
-            },
-            {
-                "source": "T_CR_RO",
+                "source": "TRANSFORM7",
                 "target": "FI_RO2"
             },
             {
                 "source": "FI_RO2",
-                "target": "T_S_RO"
+                "target": "TRANSFORM8"
             },
             {
                 "source": "L_AST",
@@ -9153,19 +8811,19 @@
                 "target": "J_B_AM"
             },
             {
-                "source": "T_S_ACCMAP",
+                "source": "TRANSFORM1",
                 "target": "J_B_AM"
             },
             {
                 "source": "J_B_AM",
-                "target": "T_F_B0"
+                "target": "TRANSFORM9"
             },
             {
-                "source": "T_F_B0",
+                "source": "TRANSFORM9",
                 "target": "J_B_SC"
             },
             {
-                "source": "T_S_AMAST",
+                "source": "TRANSFORM5",
                 "target": "J_B_SC"
             },
             {
@@ -9173,19 +8831,15 @@
                 "target": "J_B_RO"
             },
             {
-                "source": "T_S_RO",
+                "source": "TRANSFORM8",
                 "target": "J_B_RO"
             },
             {
                 "source": "J_B_RO",
-                "target": "T_F_B1"
+                "target": "TRANSFORM10"
             },
             {
-                "source": "T_F_B1",
-                "target": "T_TC_B"
-            },
-            {
-                "source": "T_TC_B",
+                "source": "TRANSFORM10",
                 "target": "J_B_HP"
             },
             {
@@ -9194,102 +8848,86 @@
             },
             {
                 "source": "J_B_HP",
-                "target": "T_F_B2"
+                "target": "TRANSFORM11"
             },
             {
-                "source": "T_F_B2",
-                "target": "T_F_B3"
+                "source": "TRANSFORM11",
+                "target": "AGGREGATE2"
             },
             {
-                "source": "T_F_B3",
-                "target": "T_F_B4"
-            },
-            {
-                "source": "T_F_B4",
-                "target": "T_F_B5"
-            },
-            {
-                "source": "T_F_B5",
-                "target": "AG_AGG_B"
-            },
-            {
-                "source": "T_F_B5",
+                "source": "TRANSFORM11",
                 "target": "FI_CL"
             },
             {
                 "source": "FI_CL",
-                "target": "AG_AGG_CL"
+                "target": "AGGREGATE3"
             },
             {
-                "source": "AG_AGG_CL",
-                "target": "T_CR_CL"
+                "source": "AGGREGATE3",
+                "target": "TRANSFORM12"
             },
             {
-                "source": "T_CR_CL",
+                "source": "TRANSFORM12",
                 "target": "FI_CL2"
             },
             {
-                "source": "AG_AGG_CL",
-                "target": "AG_AGG_CLT"
+                "source": "AGGREGATE3",
+                "target": "AGGREGATE4"
             },
             {
-                "source": "T_F_B5",
+                "source": "TRANSFORM11",
                 "target": "FI_CH"
             },
             {
                 "source": "FI_CH",
-                "target": "AG_AGG_CH"
+                "target": "AGGREGATE5"
             },
             {
-                "source": "AG_AGG_CH",
-                "target": "T_CR_CH"
+                "source": "AGGREGATE5",
+                "target": "TRANSFORM13"
             },
             {
-                "source": "T_CR_CH",
+                "source": "TRANSFORM13",
                 "target": "FI_CH2"
             },
             {
-                "source": "AG_AGG_CH",
-                "target": "AG_AGG_CHT"
+                "source": "AGGREGATE5",
+                "target": "AGGREGATE6"
             },
             {
-                "source": "T_F_B5",
+                "source": "TRANSFORM11",
                 "target": "FI_CK"
             },
             {
                 "source": "FI_CK",
-                "target": "AG_AGG_CK"
+                "target": "AGGREGATE7"
             },
             {
-                "source": "AG_AGG_CK",
-                "target": "T_CR_CK"
+                "source": "AGGREGATE7",
+                "target": "TRANSFORM14"
             },
             {
-                "source": "T_CR_CK",
+                "source": "TRANSFORM14",
                 "target": "FI_CK2"
             },
             {
-                "source": "T_F_B5",
+                "source": "TRANSFORM11",
                 "target": "FI_CP"
             },
             {
                 "source": "FI_CP",
-                "target": "AG_AGG_CP"
+                "target": "AGGREGATE8"
             },
             {
-                "source": "AG_AGG_CP",
-                "target": "T_CR_CP"
+                "source": "AGGREGATE8",
+                "target": "TRANSFORM15"
             },
             {
-                "source": "T_CR_CP",
+                "source": "TRANSFORM15",
                 "target": "FI_CP2"
             },
             {
-                "source": "L_LINE",
-                "target": "J_E_H"
-            },
-            {
-                "source": "T_S_HDR",
+                "source": "TRANSFORM6",
                 "target": "J_E_H"
             },
             {
@@ -9310,14 +8948,14 @@
             },
             {
                 "source": "J_E_C",
-                "target": "T_F_E"
+                "target": "TRANSFORM16"
             },
             {
-                "source": "T_F_E",
-                "target": "AG_AGG_E"
+                "source": "TRANSFORM16",
+                "target": "AGGREGATE9"
             },
             {
-                "source": "T_F_ACCMAP",
+                "source": "TRANSFORM0",
                 "target": "FI_SP"
             },
             {
@@ -9325,7 +8963,7 @@
                 "target": "J_S_A"
             },
             {
-                "source": "AG_AGG_A",
+                "source": "AGGREGATE0",
                 "target": "J_S_A"
             },
             {
@@ -9349,7 +8987,7 @@
                 "target": "J_S_B"
             },
             {
-                "source": "AG_AGG_B",
+                "source": "AGGREGATE2",
                 "target": "J_S_B"
             },
             {
@@ -9389,7 +9027,7 @@
                 "target": "J_S_CLT"
             },
             {
-                "source": "AG_AGG_CLT",
+                "source": "AGGREGATE4",
                 "target": "J_S_CLT"
             },
             {
@@ -9397,7 +9035,7 @@
                 "target": "J_S_CHT"
             },
             {
-                "source": "AG_AGG_CHT",
+                "source": "AGGREGATE6",
                 "target": "J_S_CHT"
             },
             {
@@ -9405,32 +9043,20 @@
                 "target": "J_S_E"
             },
             {
-                "source": "AG_AGG_E",
+                "source": "AGGREGATE9",
                 "target": "J_S_E"
             },
             {
-                "source": "J_S_E",
-                "target": "T_F_S0"
+                "source": "J_S_CSB",
+                "target": "TRANSFORM17"
             },
             {
-                "source": "T_F_S1",
-                "target": "T_F_S2"
-            },
-            {
-                "source": "T_F_S2",
-                "target": "T_F_S3"
-            },
-            {
-                "source": "T_F_S3",
-                "target": "T_F_S4"
-            },
-            {
-                "source": "T_F_S4",
+                "source": "TRANSFORM17",
                 "target": "FI_BN"
             },
             {
                 "source": "FI_BN",
-                "target": "AG_AGG_BN"
+                "target": "AGGREGATE10"
             },
             {
                 "source": "FI_BN",
@@ -9438,18 +9064,18 @@
             },
             {
                 "source": "FI_BNK",
-                "target": "T_CR_BNK"
+                "target": "TRANSFORM18"
             },
             {
                 "source": "FI_BNK",
-                "target": "AG_AGG_BNK"
+                "target": "AGGREGATE11"
             },
             {
-                "source": "T_CR_BNK",
+                "source": "TRANSFORM18",
                 "target": "J_BNK"
             },
             {
-                "source": "AG_AGG_BNK",
+                "source": "AGGREGATE11",
                 "target": "J_BNK"
             },
             {
@@ -9458,7 +9084,7 @@
             },
             {
                 "source": "FI_BNK2",
-                "target": "T_S_BNK"
+                "target": "TRANSFORM19"
             },
             {
                 "source": "FI_BN",
@@ -9466,18 +9092,18 @@
             },
             {
                 "source": "FI_BNG",
-                "target": "T_CR_BNG"
+                "target": "TRANSFORM20"
             },
             {
                 "source": "FI_BNG",
-                "target": "AG_AGG_BNG"
+                "target": "AGGREGATE12"
             },
             {
-                "source": "T_CR_BNG",
+                "source": "TRANSFORM20",
                 "target": "J_BNG"
             },
             {
-                "source": "AG_AGG_BNG",
+                "source": "AGGREGATE12",
                 "target": "J_BNG"
             },
             {
@@ -9486,7 +9112,7 @@
             },
             {
                 "source": "FI_BNG2",
-                "target": "T_S_BNG"
+                "target": "TRANSFORM21"
             },
             {
                 "source": "FI_BN",
@@ -9494,18 +9120,18 @@
             },
             {
                 "source": "FI_BNR",
-                "target": "T_CR_BNR"
+                "target": "TRANSFORM22"
             },
             {
                 "source": "FI_BNR",
-                "target": "AG_AGG_BNR"
+                "target": "AGGREGATE13"
             },
             {
-                "source": "T_CR_BNR",
+                "source": "TRANSFORM22",
                 "target": "J_BNR"
             },
             {
-                "source": "AG_AGG_BNR",
+                "source": "AGGREGATE13",
                 "target": "J_BNR"
             },
             {
@@ -9514,14 +9140,14 @@
             },
             {
                 "source": "FI_BNR2",
-                "target": "T_S_BNR"
+                "target": "TRANSFORM23"
             },
             {
-                "source": "T_F_S4",
+                "source": "TRANSFORM17",
                 "target": "J_S_BN"
             },
             {
-                "source": "AG_AGG_BN",
+                "source": "AGGREGATE10",
                 "target": "J_S_BN"
             },
             {
@@ -9529,7 +9155,7 @@
                 "target": "J_S_BNK"
             },
             {
-                "source": "T_S_BNK",
+                "source": "TRANSFORM19",
                 "target": "J_S_BNK"
             },
             {
@@ -9537,7 +9163,7 @@
                 "target": "J_S_BNG"
             },
             {
-                "source": "T_S_BNG",
+                "source": "TRANSFORM21",
                 "target": "J_S_BNG"
             },
             {
@@ -9545,7 +9171,7 @@
                 "target": "J_S_BNR"
             },
             {
-                "source": "T_S_BNR",
+                "source": "TRANSFORM23",
                 "target": "J_S_BNR"
             },
             {
@@ -9558,58 +9184,26 @@
             },
             {
                 "source": "J_S_V",
-                "target": "T_F_S5"
+                "target": "TRANSFORM24"
             },
             {
-                "source": "T_F_S5",
-                "target": "T_F_S6"
-            },
-            {
-                "source": "T_F_S6",
-                "target": "T_F_S7"
-            },
-            {
-                "source": "T_F_S7",
-                "target": "T_F_S8"
-            },
-            {
-                "source": "T_F_S8",
-                "target": "T_CR_RANK"
-            },
-            {
-                "source": "T_CR_RANK",
-                "target": "T_F_S9"
-            },
-            {
-                "source": "T_F_S9",
-                "target": "T_S_OUT"
-            },
-            {
-                "source": "T_S_OUT",
+                "source": "TRANSFORM25",
                 "target": "OUT_ACC"
             },
             {
-                "source": "T_F_S9",
-                "target": "T_S_SLICE"
-            },
-            {
-                "source": "AG_AGG_M",
+                "source": "AGGREGATE1",
                 "target": "J_M"
             },
             {
-                "source": "T_S_SLICE",
+                "source": "TRANSFORM26",
                 "target": "J_M"
             },
             {
                 "source": "J_M",
-                "target": "T_F_M"
+                "target": "TRANSFORM27"
             },
             {
-                "source": "T_F_M",
-                "target": "T_S_MOUT"
-            },
-            {
-                "source": "T_S_MOUT",
+                "source": "TRANSFORM27",
                 "target": "OUT_MON"
             },
             {
@@ -9621,28 +9215,52 @@
                 "target": "J_A_CLM"
             },
             {
+                "source": "L_LINE",
+                "target": "FI_LINE"
+            },
+            {
+                "source": "FI_LINE",
+                "target": "J_E_H"
+            },
+            {
+                "source": "J_S_E",
+                "target": "J_S_CSB"
+            },
+            {
                 "source": "L_CSB",
-                "target": "T_F_CSB0"
-            },
-            {
-                "source": "T_F_CSB0",
-                "target": "T_CR_CSB"
-            },
-            {
-                "source": "T_CR_CSB",
-                "target": "FI_CSB"
-            },
-            {
-                "source": "T_F_S0",
                 "target": "J_S_CSB"
             },
             {
-                "source": "FI_CSB",
-                "target": "J_S_CSB"
+                "source": "TRANSFORM24",
+                "target": "FI_COH"
             },
             {
-                "source": "J_S_CSB",
-                "target": "T_F_S1"
+                "source": "TRANSFORM24",
+                "target": "J_RANK"
+            },
+            {
+                "source": "FI_COH",
+                "target": "T_CR_RANK"
+            },
+            {
+                "source": "T_CR_RANK",
+                "target": "T_S_RANK"
+            },
+            {
+                "source": "T_S_RANK",
+                "target": "J_RANK"
+            },
+            {
+                "source": "J_RANK",
+                "target": "T_F_S9"
+            },
+            {
+                "source": "T_F_S9",
+                "target": "TRANSFORM25"
+            },
+            {
+                "source": "T_F_S9",
+                "target": "TRANSFORM26"
             }
         ],
         "hiddenColumns": []
