@@ -18,7 +18,8 @@
                     "dmpl__TotalAmount__c",
                     "ClaimType__c",
                     "dmpl__Status__c",
-                    "Status__c"
+                    "Status__c",
+                    "dmpl__ClaimId__c"
                 ],
                 "preserveCurrencyFields": [],
                 "sampleDetails": {
@@ -372,7 +373,7 @@
                 "fields": [
                     {
                         "defaultValue": "",
-                        "formulaExpression": "coalesce(\"RO.dmpl__AccountId__c\", dmpl__AccountId__c)",
+                        "formulaExpression": "coalesce(\"CLM.dmpl__AccountId__c\", \"RO.dmpl__AccountId__c\", dmpl__AccountId__c)",
                         "label": "Final_Account_Id",
                         "name": "Final_Account_Id",
                         "precision": 255,
@@ -381,7 +382,7 @@
                 ]
             },
             "sources": [
-                "J_A_RO"
+                "J_A_CLM"
             ]
         },
         "J_A_AM": {
@@ -2684,7 +2685,7 @@
                 ]
             },
             "sources": [
-                "J_S_E"
+                "J_S_CSB"
             ]
         },
         "F_S1_1": {
@@ -2713,7 +2714,7 @@
                 "fields": [
                     {
                         "defaultValue": "",
-                        "formulaExpression": "coalesce(case when trim(CustomerSegment__c) = '' then null else trim(CustomerSegment__c) end, 'Blank')",
+                        "formulaExpression": "coalesce(case when trim(\"CSB.Customer_Segment\") = '' then null else trim(\"CSB.Customer_Segment\") end, 'Blank')",
                         "label": "Customer_Segment",
                         "name": "Customer_Segment",
                         "precision": 255,
@@ -2732,7 +2733,7 @@
                 "fields": [
                     {
                         "defaultValue": "",
-                        "formulaExpression": "case when lower(string(IsCustomerSegmentVerified__c)) in ('true','1') then 'Yes' else 'No' end",
+                        "formulaExpression": "case when lower(string(\"CSB.Is_Customer_Segment_Verified\")) in ('true','1','yes') then 'Yes' else 'No' end",
                         "label": "CS_Verified",
                         "name": "CS_Verified",
                         "precision": 255,
@@ -2770,7 +2771,7 @@
                 "fields": [
                     {
                         "defaultValue": "",
-                        "formulaExpression": "coalesce(\"T.Researched_Segment\", 'Untagged')",
+                        "formulaExpression": "case when Seg_Raw is null or Seg_Raw like 'Channel%' or Seg_Raw like 'Unclear%' then 'Untagged' when coalesce(\"CL.LOB_Clean\", case when Seg_Raw like '%Metro and Rail%' then 'Railways' when Seg_Raw = 'Mining' then 'Mining' when Seg_Raw like 'Marine%' then 'Marine' else 'Powergen' end) != 'Powergen' then 'Untagged' when Seg_Raw = 'Mining' then 'Mining (Powergen)' when Seg_Raw like 'Marine%' then 'Marine (Powergen)' when Seg_Raw like '%Metro and Rail%' then 'Metro and Rail (Powergen)' else Seg_Raw end",
                         "label": "Researched_Segment",
                         "name": "Researched_Segment",
                         "precision": 255,
@@ -2789,7 +2790,7 @@
                 "fields": [
                     {
                         "defaultValue": "",
-                        "formulaExpression": "coalesce(\"X.Segment_Group\", 'Untagged')",
+                        "formulaExpression": "case when Researched_Segment = 'Untagged' then 'Untagged' else coalesce(\"X.Segment_Group\", 'Untagged') end",
                         "label": "Segment_Group",
                         "name": "Segment_Group",
                         "precision": 255,
@@ -3840,6 +3841,14 @@
                         "formulaExpression": "case when CAMC_Revenue > 0 then 'Yes' else 'No' end",
                         "label": "Holds_Contract",
                         "name": "Holds_Contract",
+                        "precision": 255,
+                        "type": "TEXT"
+                    },
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "case when CAMC_Revenue > 0 then 'CAMC' else 'Not CAMC' end",
+                        "label": "CAMC Status",
+                        "name": "CAMC_Status",
                         "precision": 255,
                         "type": "TEXT"
                     }
@@ -5426,6 +5435,7 @@
                         "Warranty_Revenue_Cr",
                         "Contract_Share_Pct",
                         "Holds_Contract",
+                        "CAMC_Status",
                         "Gensets",
                         "Fleet_Band",
                         "Dated_Gensets",
@@ -5531,6 +5541,7 @@
                         "Criticality",
                         "Fleet_Band",
                         "Holds_Contract",
+                        "CAMC_Status",
                         "In_Cohort",
                         "In_Powergen_Base",
                         "Is_Channel",
@@ -5773,6 +5784,14 @@
                         "name": "Holds_Contract",
                         "precision": 255,
                         "type": "TEXT"
+                    },
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "\"S.CAMC_Status\"",
+                        "label": "CAMC Status",
+                        "name": "CAMC_Status",
+                        "precision": 255,
+                        "type": "TEXT"
                     }
                 ]
             },
@@ -5896,6 +5915,7 @@
                         "Criticality",
                         "Fleet_Band",
                         "Holds_Contract",
+                        "CAMC_Status",
                         "In_Cohort",
                         "In_Powergen_Base",
                         "Is_Channel",
@@ -5924,6 +5944,174 @@
             },
             "sources": [
                 "S_MOUT"
+            ]
+        },
+        "L_CLM": {
+            "action": "load",
+            "parameters": {
+                "dataset": {
+                    "connectionName": "SFDC_LOCAL",
+                    "mode": "SYNCED",
+                    "sourceObjectName": "dmpl__Claim__c",
+                    "type": "connectedDataset"
+                },
+                "fields": [
+                    "Id",
+                    "dmpl__AccountId__c"
+                ],
+                "preserveCurrencyFields": [],
+                "sampleDetails": {
+                    "sortBy": [],
+                    "type": "TopN"
+                }
+            },
+            "sources": []
+        },
+        "J_A_CLM": {
+            "action": "join",
+            "parameters": {
+                "joinType": "LOOKUP",
+                "leftKeys": [
+                    "dmpl__ClaimId__c"
+                ],
+                "rightKeys": [
+                    "Id"
+                ],
+                "rightQualifier": "CLM"
+            },
+            "schema": {
+                "fields": [],
+                "slice": {
+                    "fields": [],
+                    "ignoreMissingFields": true,
+                    "mode": "DROP"
+                }
+            },
+            "sources": [
+                "J_A_RO",
+                "L_CLM"
+            ]
+        },
+        "L_CSB": {
+            "action": "load",
+            "parameters": {
+                "dataset": {
+                    "name": "Customer_Segment_Base",
+                    "type": "analyticsDataset"
+                },
+                "fields": [
+                    "Account_ID",
+                    "Customer_Segment",
+                    "Account_Name",
+                    "Is_Customer_Segment_Verified"
+                ],
+                "preserveCurrencyFields": [],
+                "sampleDetails": {
+                    "sortBy": [],
+                    "type": "TopN"
+                }
+            },
+            "sources": []
+        },
+        "F_CSB0": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "lower(trim(Account_Name))",
+                        "label": "Name_Key",
+                        "name": "Name_Key",
+                        "precision": 255,
+                        "type": "TEXT"
+                    }
+                ]
+            },
+            "sources": [
+                "L_CSB"
+            ]
+        },
+        "CR_CSB": {
+            "action": "computeRelative",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "row_number()",
+                        "label": "rn",
+                        "name": "rn",
+                        "precision": 10,
+                        "scale": 0,
+                        "type": "NUMBER"
+                    }
+                ],
+                "orderBy": [
+                    {
+                        "direction": "ASC",
+                        "fieldName": "Customer_Segment"
+                    }
+                ],
+                "partitionBy": [
+                    "Name_Key"
+                ]
+            },
+            "sources": [
+                "F_CSB0"
+            ]
+        },
+        "FI_CSB": {
+            "action": "sqlFilter",
+            "parameters": {
+                "sqlFilterExpression": "rn = 1 AND Name_Key IS NOT NULL AND Name_Key != ''"
+            },
+            "sources": [
+                "CR_CSB"
+            ]
+        },
+        "F_S0": {
+            "action": "formula",
+            "parameters": {
+                "expressionType": "SQL",
+                "fields": [
+                    {
+                        "defaultValue": "",
+                        "formulaExpression": "lower(trim(Name))",
+                        "label": "Name_Key",
+                        "name": "Name_Key",
+                        "precision": 255,
+                        "type": "TEXT"
+                    }
+                ]
+            },
+            "sources": [
+                "J_S_E"
+            ]
+        },
+        "J_S_CSB": {
+            "action": "join",
+            "parameters": {
+                "joinType": "LOOKUP",
+                "leftKeys": [
+                    "Name_Key"
+                ],
+                "rightKeys": [
+                    "Name_Key"
+                ],
+                "rightQualifier": "CSB"
+            },
+            "schema": {
+                "fields": [],
+                "slice": {
+                    "fields": [],
+                    "ignoreMissingFields": true,
+                    "mode": "DROP"
+                }
+            },
+            "sources": [
+                "F_S0",
+                "FI_CSB"
             ]
         }
     },
@@ -8742,6 +8930,87 @@
                 "type": "OUTPUT",
                 "top": 950.2,
                 "left": 5992
+            },
+            "L_CLM": {
+                "label": "dmpl__Claim__c",
+                "type": "LOAD_DATASET",
+                "top": 1370.2,
+                "left": 1092,
+                "parameters": {
+                    "sampleSize": 2000
+                }
+            },
+            "J_A_CLM": {
+                "label": "Lookup Claim customer",
+                "type": "JOIN",
+                "top": 1230.2,
+                "left": 1092
+            },
+            "L_CSB": {
+                "label": "Customer_Segment_Base",
+                "type": "LOAD_DATASET",
+                "top": 810.2,
+                "left": 2632,
+                "parameters": {
+                    "sampleSize": 2000
+                }
+            },
+            "T_F_CSB0": {
+                "label": "Name_Key (base)",
+                "type": "TRANSFORM",
+                "top": 810.2,
+                "left": 2772,
+                "graph": {
+                    "F_CSB0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "Name_Key"
+                    }
+                },
+                "connectors": []
+            },
+            "T_CR_CSB": {
+                "label": "One row per name",
+                "type": "TRANSFORM",
+                "top": 810.2,
+                "left": 2912,
+                "graph": {
+                    "CR_CSB": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "Row number"
+                    }
+                },
+                "connectors": []
+            },
+            "FI_CSB": {
+                "label": "First per name",
+                "type": "FILTER",
+                "top": 810.2,
+                "left": 3052
+            },
+            "T_F_S0": {
+                "label": "Name_Key (account)",
+                "type": "TRANSFORM",
+                "top": 390.2,
+                "left": 3752,
+                "graph": {
+                    "F_S0": {
+                        "parameters": {
+                            "type": "BASE_FORMULA_UI"
+                        },
+                        "label": "Name_Key"
+                    }
+                },
+                "connectors": []
+            },
+            "J_S_CSB": {
+                "label": "Lookup Customer_Segment_Base",
+                "type": "JOIN",
+                "top": 390.2,
+                "left": 3892
             }
         },
         "connectors": [
@@ -8778,7 +9047,7 @@
                 "target": "J_A_RO"
             },
             {
-                "source": "J_A_RO",
+                "source": "J_A_CLM",
                 "target": "T_F_A1"
             },
             {
@@ -9099,7 +9368,7 @@
             },
             {
                 "source": "J_S_E",
-                "target": "T_F_S1"
+                "target": "T_F_S0"
             },
             {
                 "source": "T_F_S1",
@@ -9300,6 +9569,38 @@
             {
                 "source": "T_S_MOUT",
                 "target": "OUT_MON"
+            },
+            {
+                "source": "J_A_RO",
+                "target": "J_A_CLM"
+            },
+            {
+                "source": "L_CLM",
+                "target": "J_A_CLM"
+            },
+            {
+                "source": "L_CSB",
+                "target": "T_F_CSB0"
+            },
+            {
+                "source": "T_F_CSB0",
+                "target": "T_CR_CSB"
+            },
+            {
+                "source": "T_CR_CSB",
+                "target": "FI_CSB"
+            },
+            {
+                "source": "T_F_S0",
+                "target": "J_S_CSB"
+            },
+            {
+                "source": "FI_CSB",
+                "target": "J_S_CSB"
+            },
+            {
+                "source": "J_S_CSB",
+                "target": "T_F_S1"
             }
         ],
         "hiddenColumns": []
