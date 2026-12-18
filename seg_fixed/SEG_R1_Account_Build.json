@@ -5114,25 +5114,6 @@
                 "F_M_10B"
             ]
         },
-        "F_M_12": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "\"S.In_Powergen_Base\"",
-                        "label": "In_Powergen_Base",
-                        "name": "In_Powergen_Base",
-                        "precision": 255,
-                        "type": "TEXT"
-                    }
-                ]
-            },
-            "sources": [
-                "F_M_11"
-            ]
-        },
         "F_M_13": {
             "action": "formula",
             "parameters": {
@@ -5149,7 +5130,7 @@
                 ]
             },
             "sources": [
-                "F_M_12"
+                "F_M_11"
             ]
         },
         "F_M_14": {
@@ -7498,11 +7479,6 @@
                             "type": "BASE_FORMULA_UI"
                         }
                     },
-                    "F_M_12": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
                     "F_M_13": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
@@ -7563,10 +7539,6 @@
                     },
                     {
                         "source": "F_M_11",
-                        "target": "F_M_12"
-                    },
-                    {
-                        "source": "F_M_12",
                         "target": "F_M_13"
                     },
                     {
