@@ -66,7 +66,7 @@ for p in pages:
         w['column']*=2; w['colspan']*=2
         if n.startswith('title_'):
             w['colspan']-=2
-        if shift and w['row']>=10: w['row']+=1
+        if w['row']>=4: w['row']-=1
         new.append(w)
     # title logo
     W['img_logo']=img('img_logo')
@@ -74,9 +74,9 @@ for p in pages:
     # nav
     col=0
     for j in range(9):
-        sel=j==i; span=8 if sel else 2
+        sel=j==i; span=7 if sel else (3 if j==8 or (i==8 and j==7) else 2)
         nm=f"nav_{i}_{j}"; W[nm]=navtile(i,j)
-        new.append({"colspan":span,"column":col,"name":nm,"row":2,"rowspan":2,"widgetStyle":st(BLUE if sel else '#FFFFFF',BLUE if sel else '#E3E8F0',["all"],20,1)})
+        new.append({"colspan":span,"column":col,"name":nm,"row":2,"rowspan":1,"widgetStyle":st(BLUE if sel else '#FFFFFF',BLUE if sel else '#E3E8F0',["all"],20,1)})
         col+=span
     # kpis
     cards=[];extra=[]
@@ -87,27 +87,45 @@ for p in pages:
             r=w['row'];cc=w['column'];sp=w['colspan']
             new.remove(w)
             cn='card_'+n[4:]; W[cn]={"parameters":{"alignmentX":"left","alignmentY":"top","fit":"original","interactions":[]},"type":"container"}
-            cards.append({"colspan":sp,"column":cc,"name":cn,"row":r,"rowspan":4,"widgetStyle":st('#FFFFFF',colr,["top"],12,4)})
-            ic=icons.get(n)
-            off=0
+            cards.append({"colspan":sp,"column":cc,"name":cn,"row":r,"rowspan":3,"widgetStyle":st('#FFFFFF',colr,["top"],12,4)})
+            ic=icons.get(n); off=0
             if ic:
-                W[ic]=img(ic); extra.append({"colspan":2,"column":cc,"name":ic,"row":r,"rowspan":3,"widgetStyle":st('#FFFFFF','#FFFFFF',[],0,0)}); off=2
-            extra.append({"colspan":sp-off,"column":cc+off,"name":n,"row":r,"rowspan":3,"widgetStyle":st('#FFFFFF','#FFFFFF',[],0,0)})
+                W[ic]=img(ic); W[ic]['parameters']['alignmentX']='left'; extra.append({"colspan":1,"column":cc,"name":ic,"row":r,"rowspan":1,"widgetStyle":st('#FFFFFF','#FFFFFF',[],0,0)}); off=1
+            ln='lbl_'+n[4:]; ttl=W[n]['parameters'].get('title','')
+            W[ln]={"parameters":{"content":{"richTextContent":[{"attributes":{"size":"11px","color":"#33475B","bold":True},"insert":ttl.upper()},{"attributes":{"align":"left"},"insert":"\n"}]},"interactions":[],"showActionMenu":False},"type":"text"}
+            extra.append({"colspan":sp-off,"column":cc+off,"name":ln,"row":r,"rowspan":1,"widgetStyle":st('#FFFFFF','#FFFFFF',[],0,0)})
+            W[n]['parameters']['title']=''
+            extra.append({"colspan":sp,"column":cc,"name":n,"row":r+1,"rowspan":1,"widgetStyle":st('#FFFFFF','#FFFFFF',[],0,0)})
             bn='bar_'+n[4:]; W[bn]=bartext(f,colr,c)
-            extra.append({"colspan":sp,"column":cc,"name":bn,"row":r+3,"rowspan":1,"widgetStyle":st('#FFFFFF','#FFFFFF',[],0,0)})
+            extra.append({"colspan":sp,"column":cc,"name":bn,"row":r+2,"rowspan":1,"widgetStyle":st('#FFFFFF','#FFFFFF',[],0,0)})
     # insights icons
     insmap={'ins_1':'img_ins_biggest_segment','ins_2':'img_ins_fastest_growing','ins_3':'img_ins_biggest_risk','ins_4':'img_ins_biggest_opening'}
     for w in list(new):
         if w['name'] in insmap:
-            ic=insmap[w['name']];W[ic]=img(ic)
+            ic=insmap[w['name']];W[ic]=img(ic);W[ic]['parameters']['alignmentX']='left';W[ic]['parameters']['alignmentY']='top'
+            k=int(w['name'][-1]); w['row']=9+2*(k-1); w['rowspan']=2
             bg=w['widgetStyle']['backgroundColor']
-            extra.append({"colspan":1,"column":w['column'],"name":ic,"row":w['row'],"rowspan":w['rowspan'],"widgetStyle":st(bg,bg,[],8,0)})
+            extra.append({"colspan":1,"column":w['column'],"name":ic,"row":w['row'],"rowspan":1,"widgetStyle":st(bg,bg,[],8,0)})
             w['column']+=1;w['colspan']-=1
     p['widgets']=cards+new+extra
 # tighten: charts rows on page 1 shrink
 p0=pages[0]['widgets']
 for w in p0:
     if w['name'] in('ch_lob','ch_month'): w['rowspan']=8
+    if w['name'] in('repeater_1','ch_act_p1'): w['row']=17; w['rowspan']=10
+rp=W['repeater_1']['parameters']
+for k,h in rp['headerCellProperties'].items():
+    h['widgetStyle'] if False else None
+    h['parameters']['content']['richTextContent'][0]['attributes'].update({'size':'10px','color':'#5B6B80'})
+    for r_ in h['parameters']['content']['richTextContent']:
+        if 'align' in r_['attributes'] and r_['attributes']['align']=='center': r_['attributes']['align']='right'
+    h.setdefault('widgetStyle',{})
+for k,c in rp['cellProperties'].items():
+    if c['type']=='number': c['parameters']['textAlignment']='right'; c['parameters']['numberSize']=13; c['parameters']['numberBold']=False
+    if c['type']=='text':
+        for r_ in c['parameters']['content']['richTextContent']:
+            if r_['attributes'].get('bold'): r_['attributes']['size']='12px'; r_['attributes']['bold']=False; r_['attributes']['color']='#091A3E'
+            if r_['attributes'].get('align')=='center': r_['attributes']['align']='right'
 v['label']=v.get('label','')
 json.dump(v,open('seg_v17/Customer_Segmentation_Dashboard_v17.json','w'),ensure_ascii=False)
 # validate
