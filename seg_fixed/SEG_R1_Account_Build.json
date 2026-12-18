@@ -159,8 +159,7 @@
                 },
                 "fields": [
                     "Segment",
-                    "Segment_Group",
-                    "Default_LOB"
+                    "Segment_Group"
                 ],
                 "preserveCurrencyFields": [],
                 "sampleDetails": {
@@ -200,8 +199,7 @@
                     "Account_Id",
                     "Researched_Segment",
                     "Segment_Confidence",
-                    "Channel_Override",
-                    "Tagged_On"
+                    "Channel_Override"
                 ],
                 "preserveCurrencyFields": [],
                 "sampleDetails": {
@@ -240,7 +238,6 @@
                 "fields": [
                     "Item_Code",
                     "Item_Class",
-                    "Family",
                     "Trigger_Type"
                 ],
                 "preserveCurrencyFields": [],
@@ -526,46 +523,6 @@
                 "F_A2"
             ]
         },
-        "F_A3_1": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "case when Sales_Type = 'Warranty' then Amount else 0 end",
-                        "label": "Warranty_Amount",
-                        "name": "Warranty_Amount",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_A3_0"
-            ]
-        },
-        "F_A3_2": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "case when Inv_Date >= to_date('2025-10-01') then Amount else 0 end",
-                        "label": "LTM_Amount",
-                        "name": "LTM_Amount",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_A3_1"
-            ]
-        },
         "F_A3_3": {
             "action": "formula",
             "parameters": {
@@ -583,7 +540,7 @@
                 ]
             },
             "sources": [
-                "F_A3_2"
+                "F_A3_0"
             ]
         },
         "F_A3": {
@@ -631,12 +588,6 @@
                         "name": "Invoices"
                     },
                     {
-                        "action": "MIN",
-                        "label": "Day_Min",
-                        "name": "Day_Min",
-                        "source": "Inv_Day"
-                    },
-                    {
                         "action": "MAX",
                         "label": "Day_Max",
                         "name": "Day_Max",
@@ -647,18 +598,6 @@
                         "label": "CAMC_Revenue",
                         "name": "CAMC_Revenue",
                         "source": "CAMC_Amount"
-                    },
-                    {
-                        "action": "SUM",
-                        "label": "Warranty_Revenue",
-                        "name": "Warranty_Revenue",
-                        "source": "Warranty_Amount"
-                    },
-                    {
-                        "action": "SUM",
-                        "label": "LTM_Revenue",
-                        "name": "LTM_Revenue",
-                        "source": "LTM_Amount"
                     },
                     {
                         "action": "SUM",
@@ -1356,25 +1295,6 @@
                 "F_B3_1"
             ]
         },
-        "F_B3_3": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "case when HP_Rec is not null then 'HPType__c' when \"MH.HP_Class\" is not null then 'Engine model' when kVA is not null then 'kVA rule' else 'Unknown' end",
-                        "label": "HP_Source",
-                        "name": "HP_Source",
-                        "precision": 255,
-                        "type": "TEXT"
-                    }
-                ]
-            },
-            "sources": [
-                "F_B3_2"
-            ]
-        },
         "F_B3_4": {
             "action": "formula",
             "parameters": {
@@ -1391,7 +1311,7 @@
                 ]
             },
             "sources": [
-                "F_B3_3"
+                "F_B3_2"
             ]
         },
         "F_B3": {
@@ -1687,12 +1607,6 @@
                         "source": "kVA"
                     },
                     {
-                        "action": "AVG",
-                        "label": "kVA_Mean",
-                        "name": "kVA_Mean",
-                        "source": "kVA"
-                    },
-                    {
                         "action": "SUM",
                         "label": "DEF_New_Sets",
                         "name": "DEF_New_Sets",
@@ -1800,36 +1714,6 @@
             },
             "sources": [
                 "CR_CL"
-            ]
-        },
-        "AGG_CLT_X": {
-            "action": "extractGrains",
-            "parameters": {
-                "grainExtractions": []
-            },
-            "sources": [
-                "AGG_CL"
-            ]
-        },
-        "AGG_CLT": {
-            "action": "aggregate",
-            "parameters": {
-                "aggregations": [
-                    {
-                        "action": "SUM",
-                        "label": "tot",
-                        "name": "tot",
-                        "source": "n"
-                    }
-                ],
-                "groupings": [
-                    "Master_Id"
-                ],
-                "nodeType": "STANDARD",
-                "pivots": []
-            },
-            "sources": [
-                "AGG_CLT_X"
             ]
         },
         "FI_CH": {
@@ -2199,26 +2083,6 @@
                 "J_E_C"
             ]
         },
-        "F_E_1": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "coalesce(dmpl__Amount__c, 0)",
-                        "label": "Amt",
-                        "name": "Amt",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_E_0"
-            ]
-        },
         "F_E_2": {
             "action": "formula",
             "parameters": {
@@ -2236,7 +2100,7 @@
                 ]
             },
             "sources": [
-                "F_E_1"
+                "F_E_0"
             ]
         },
         "F_E_3": {
@@ -2299,56 +2163,19 @@
                 "F_E_4"
             ]
         },
-        "F_E": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "case when \"IC.Item_Class\" is not null then 1 else 0 end",
-                        "label": "Classed",
-                        "name": "Classed",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_E_5"
-            ]
-        },
         "AGG_E_X": {
             "action": "extractGrains",
             "parameters": {
                 "grainExtractions": []
             },
             "sources": [
-                "F_E"
+                "F_E_5"
             ]
         },
         "AGG_E": {
             "action": "aggregate",
             "parameters": {
                 "aggregations": [
-                    {
-                        "action": "SUM",
-                        "label": "Line_Value",
-                        "name": "Line_Value",
-                        "source": "Amt"
-                    },
-                    {
-                        "action": "COUNT",
-                        "label": "Lines",
-                        "name": "Lines"
-                    },
-                    {
-                        "action": "SUM",
-                        "label": "Classed_Lines",
-                        "name": "Classed_Lines",
-                        "source": "Classed"
-                    },
                     {
                         "action": "SUM",
                         "label": "Parts_Value",
@@ -2593,31 +2420,6 @@
                 "FI_CP2"
             ]
         },
-        "J_S_CLT": {
-            "action": "join",
-            "parameters": {
-                "joinType": "LOOKUP",
-                "leftKeys": [
-                    "Id"
-                ],
-                "rightKeys": [
-                    "Master_Id"
-                ],
-                "rightQualifier": "CLT"
-            },
-            "schema": {
-                "fields": [],
-                "slice": {
-                    "fields": [],
-                    "ignoreMissingFields": true,
-                    "mode": "DROP"
-                }
-            },
-            "sources": [
-                "J_S_CP",
-                "AGG_CLT"
-            ]
-        },
         "J_S_CHT": {
             "action": "join",
             "parameters": {
@@ -2639,7 +2441,7 @@
                 }
             },
             "sources": [
-                "J_S_CLT",
+                "J_S_CP",
                 "AGG_CHT"
             ]
         },
@@ -2879,26 +2681,6 @@
                 "F_S1_9"
             ]
         },
-        "F_S1_11": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "\"A.Day_Min\"",
-                        "label": "Day_Min",
-                        "name": "Day_Min",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S1_10"
-            ]
-        },
         "F_S1_12": {
             "action": "formula",
             "parameters": {
@@ -2916,7 +2698,7 @@
                 ]
             },
             "sources": [
-                "F_S1_11"
+                "F_S1_10"
             ]
         },
         "F_S1_13": {
@@ -2939,46 +2721,6 @@
                 "F_S1_12"
             ]
         },
-        "F_S1_14": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "coalesce(\"A.Warranty_Revenue\", 0)",
-                        "label": "Warranty_Revenue",
-                        "name": "Warranty_Revenue",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S1_13"
-            ]
-        },
-        "F_S1_15": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "coalesce(\"A.LTM_Revenue\", 0)",
-                        "label": "LTM_Revenue",
-                        "name": "LTM_Revenue",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S1_14"
-            ]
-        },
         "F_S1_16": {
             "action": "formula",
             "parameters": {
@@ -2996,7 +2738,7 @@
                 ]
             },
             "sources": [
-                "F_S1_15"
+                "F_S1_13"
             ]
         },
         "F_S1_17": {
@@ -3219,26 +2961,6 @@
                 "F_S1_26"
             ]
         },
-        "F_S1_28": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "\"B.kVA_Mean\"",
-                        "label": "kVA_Mean",
-                        "name": "kVA_Mean",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S1_27"
-            ]
-        },
         "F_S1_29": {
             "action": "formula",
             "parameters": {
@@ -3256,7 +2978,7 @@
                 ]
             },
             "sources": [
-                "F_S1_28"
+                "F_S1_27"
             ]
         },
         "F_S1_30": {
@@ -3318,26 +3040,6 @@
                 "F_S1_31"
             ]
         },
-        "F_S1_33": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "case when (\"CLT.tot\") is null or (\"CLT.tot\") = 0 then null else (100 * \"CL.n\") / (\"CLT.tot\") end",
-                        "label": "LOB_c_Share_Pct",
-                        "name": "LOB_c_Share_Pct",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S1_32"
-            ]
-        },
         "F_S1_34": {
             "action": "formula",
             "parameters": {
@@ -3354,7 +3056,7 @@
                 ]
             },
             "sources": [
-                "F_S1_33"
+                "F_S1_32"
             ]
         },
         "F_S1_35": {
@@ -3415,26 +3117,6 @@
                 "F_S1_36"
             ]
         },
-        "F_S1_38": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "coalesce(\"E.Line_Value\", 0)",
-                        "label": "Line_Value",
-                        "name": "Line_Value",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S1_37"
-            ]
-        },
         "F_S1_39": {
             "action": "formula",
             "parameters": {
@@ -3452,7 +3134,7 @@
                 ]
             },
             "sources": [
-                "F_S1_38"
+                "F_S1_37"
             ]
         },
         "F_S1_40": {
@@ -3535,44 +3217,6 @@
                 "F_S1"
             ]
         },
-        "F_S2_1": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "format": "yyyy-MM-dd",
-                        "formulaExpression": "date_add(to_date('2000-01-01'), Day_Min)",
-                        "label": "First_Invoice",
-                        "name": "First_Invoice",
-                        "type": "DATE_ONLY"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S2_0"
-            ]
-        },
-        "F_S2_2": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "format": "yyyy-MM-dd",
-                        "formulaExpression": "date_add(to_date('2000-01-01'), Day_Max)",
-                        "label": "Last_Invoice",
-                        "name": "Last_Invoice",
-                        "type": "DATE_ONLY"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S2_1"
-            ]
-        },
         "F_S2_3": {
             "action": "formula",
             "parameters": {
@@ -3589,7 +3233,7 @@
                 ]
             },
             "sources": [
-                "F_S2_2"
+                "F_S2_0"
             ]
         },
         "F_S2_4": {
@@ -3690,26 +3334,6 @@
                 "F_S2_7"
             ]
         },
-        "F_S2_9": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "case when (Gensets) is null or (Gensets) = 0 then null else (100 * Gensets_12y_Plus) / (Gensets) end",
-                        "label": "Ageing_Share_Pct",
-                        "name": "Ageing_Share_Pct",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S2_8"
-            ]
-        },
         "F_S2_10": {
             "action": "formula",
             "parameters": {
@@ -3727,7 +3351,7 @@
                 ]
             },
             "sources": [
-                "F_S2_9"
+                "F_S2_8"
             ]
         },
         "F_S2_11": {
@@ -3810,26 +3434,6 @@
                 "F_S2_13"
             ]
         },
-        "F_S2_15": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "case when (Duty_Hrs_Month * Gensets * 12) is null or (Duty_Hrs_Month * Gensets * 12) = 0 then null else (Revenue) / (Duty_Hrs_Month * Gensets * 12) end",
-                        "label": "Rev_per_Engine_Hour",
-                        "name": "Rev_per_Engine_Hour",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S2_14"
-            ]
-        },
         "F_S2_16": {
             "action": "formula",
             "parameters": {
@@ -3846,7 +3450,7 @@
                 ]
             },
             "sources": [
-                "F_S2_15"
+                "F_S2_14"
             ]
         },
         "F_S2_16B": {
@@ -3868,26 +3472,6 @@
                 "F_S2_16"
             ]
         },
-        "F_S2_17": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "case when (Revenue) is null or (Revenue) = 0 then null else (100 * CAMC_Revenue) / (Revenue) end",
-                        "label": "Contract_Share_Pct",
-                        "name": "Contract_Share_Pct",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S2_16B"
-            ]
-        },
         "F_S2_18": {
             "action": "formula",
             "parameters": {
@@ -3905,7 +3489,7 @@
                 ]
             },
             "sources": [
-                "F_S2_17"
+                "F_S2_16B"
             ]
         },
         "F_S2_19": {
@@ -3965,25 +3549,6 @@
                 "F_S2_20"
             ]
         },
-        "F_S2_22": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "case when Seg_Raw like 'Channel%' then 'Channel tag' when Channel_Override = 'Yes' then 'Verified reseller / OEM' when Gensets >= 200 and Revenue / Gensets < 25000 then '200+ gensets at < Rs 25k each' end",
-                        "label": "Channel_Reason",
-                        "name": "Channel_Reason",
-                        "precision": 255,
-                        "type": "TEXT"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S2_21"
-            ]
-        },
         "F_S2_23": {
             "action": "formula",
             "parameters": {
@@ -4000,7 +3565,7 @@
                 ]
             },
             "sources": [
-                "F_S2_22"
+                "F_S2_21"
             ]
         },
         "F_S2_24": {
@@ -4118,106 +3683,6 @@
                 "F_S2_28"
             ]
         },
-        "F_S2_30": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "LTM_Revenue / 10000000",
-                        "label": "LTM_Revenue_Cr",
-                        "name": "LTM_Revenue_Cr",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S2_29"
-            ]
-        },
-        "F_S2_31": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "CAMC_Revenue / 10000000",
-                        "label": "CAMC_Revenue_Cr",
-                        "name": "CAMC_Revenue_Cr",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S2_30"
-            ]
-        },
-        "F_S2_32": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "Warranty_Revenue / 10000000",
-                        "label": "Warranty_Revenue_Cr",
-                        "name": "Warranty_Revenue_Cr",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S2_31"
-            ]
-        },
-        "F_S2_33": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "H1_Base / 10000000",
-                        "label": "H1_Base_Cr",
-                        "name": "H1_Base_Cr",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S2_32"
-            ]
-        },
-        "F_S2": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "H1_Current / 10000000",
-                        "label": "H1_Current_Cr",
-                        "name": "H1_Current_Cr",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S2_33"
-            ]
-        },
         "F_S3_0": {
             "action": "formula",
             "parameters": {
@@ -4235,7 +3700,7 @@
                 ]
             },
             "sources": [
-                "F_S2"
+                "F_S2_29"
             ]
         },
         "F_S3_1": {
@@ -4356,26 +3821,6 @@
                 "F_S3"
             ]
         },
-        "F_S4_1": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "R * 100 + F * 10 + M",
-                        "label": "RFM_Code",
-                        "name": "RFM_Code",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S4_0"
-            ]
-        },
         "F_S4": {
             "action": "formula",
             "parameters": {
@@ -4392,7 +3837,7 @@
                 ]
             },
             "sources": [
-                "F_S4_1"
+                "F_S4_0"
             ]
         },
         "FI_BN": {
@@ -5186,25 +4631,6 @@
                 "F_S7_2"
             ]
         },
-        "F_S7_4": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "case when DEF_Value > 0 then 'Yes' else 'No' end",
-                        "label": "Buys_DEF",
-                        "name": "Buys_DEF",
-                        "precision": 255,
-                        "type": "TEXT"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S7_3"
-            ]
-        },
         "F_S7_5": {
             "action": "formula",
             "parameters": {
@@ -5221,7 +4647,7 @@
                 ]
             },
             "sources": [
-                "F_S7_4"
+                "F_S7_3"
             ]
         },
         "F_S7": {
@@ -5339,74 +4765,6 @@
                 "F_S8_3"
             ]
         },
-        "F_S8": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "format": "yyyy-MM-dd",
-                        "formulaExpression": "to_date('2026-09-30')",
-                        "label": "Snapshot_Date",
-                        "name": "Snapshot_Date",
-                        "type": "DATE_ONLY"
-                    }
-                ]
-            },
-            "sources": [
-                "F_S8_4"
-            ]
-        },
-        "CR_RANK": {
-            "action": "computeRelative",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "row_number()",
-                        "label": "Rank_All",
-                        "name": "Rank_All",
-                        "precision": 10,
-                        "scale": 0,
-                        "type": "NUMBER"
-                    }
-                ],
-                "orderBy": [
-                    {
-                        "direction": "DESC",
-                        "fieldName": "Revenue"
-                    }
-                ],
-                "partitionBy": [
-                    "In_Cohort"
-                ]
-            },
-            "sources": [
-                "FI_COH"
-            ]
-        },
-        "F_S9": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "case when In_Cohort = 'Yes' then \"RK.Rank_All\" end",
-                        "label": "Top RFM Rank",
-                        "name": "Cohort_Rank",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "J_RANK"
-            ]
-        },
         "S_OUT": {
             "action": "schema",
             "parameters": {
@@ -5415,84 +4773,45 @@
                     "fields": [
                         "Account_Id",
                         "Account_Name",
-                        "Cohort_Rank",
                         "In_Cohort",
-                        "In_Powergen_Base",
                         "Researched_Segment",
                         "Segment_Group",
                         "Segment_Confidence",
                         "Customer_Segment",
                         "CS_Verified",
-                        "LOB_c_Majority",
-                        "LOB_c_Share_Pct",
                         "LOB_Final",
                         "LOB_Source",
                         "Is_Channel",
-                        "Channel_Reason",
                         "Revenue",
                         "Revenue_Cr",
-                        "Invoices",
-                        "First_Invoice",
-                        "Last_Invoice",
-                        "Recency_Days",
-                        "R",
-                        "F",
-                        "M",
-                        "RFM_Code",
-                        "LTM_Revenue_Cr",
                         "CAMC_Revenue",
-                        "CAMC_Revenue_Cr",
-                        "Warranty_Revenue_Cr",
-                        "Contract_Share_Pct",
                         "Holds_Contract",
                         "CAMC_Status",
                         "Gensets",
                         "Fleet_Band",
                         "Dated_Gensets",
                         "Dated_Pct",
-                        "Mean_Age_Yrs",
                         "Gensets_12y_Plus",
-                        "Ageing_Share_Pct",
                         "Age_Band",
                         "Measured_Gensets",
                         "Measured_Pct",
-                        "Meter_Gensets",
-                        "RO_Gensets",
                         "Duty_Basis",
                         "Duty_Hrs_Month",
                         "Usage_Band",
-                        "Usage_Pts",
-                        "Scale_Pts",
-                        "Age_Pts",
-                        "Crit_Score",
                         "Criticality",
-                        "kVA_Mean",
                         "kVA_Gensets",
                         "kVA_Pct",
-                        "Fleet_kVA",
                         "kVA_Band_Final",
-                        "HP_Class",
                         "HP_Mix",
                         "HP_Basis",
-                        "HP_Recorded_Gensets",
                         "HP_Classed_Gensets",
                         "Engine_Platform",
-                        "Rev_per_Genset",
                         "Rev_per_Genset_L",
-                        "Rev_per_kVA",
-                        "Rev_per_Engine_Hour",
-                        "Seg_Account_Count",
-                        "Seg_Bench_Rev_per_kVA",
-                        "Seg_Bench_Rev_per_Genset",
-                        "Seg_Median_Revenue",
-                        "Peer_Index",
                         "Potential_Basis",
                         "Potential",
                         "Potential_Cr",
                         "H1_Base",
                         "H1_Current",
-                        "H1_Base_Cr",
-                        "H1_Current_Cr",
                         "Growth_H1_Pct",
                         "Segment_Verdict",
                         "Candidate_Action",
@@ -5500,24 +4819,20 @@
                         "Action_Reason",
                         "Action_Flags",
                         "DEF_New_Sets",
-                        "DEF_Band_In",
-                        "Buys_DEF",
                         "Retrofit_Buyer",
                         "Falling_Spend",
                         "Trig_DEF",
-                        "Line_Value",
                         "Parts_Value",
                         "DEF_Value",
                         "Retrofit_Value",
-                        "PCC_Value",
-                        "Snapshot_Date"
+                        "PCC_Value"
                     ],
                     "ignoreMissingFields": true,
                     "mode": "SELECT"
                 }
             },
             "sources": [
-                "F_S9"
+                "F_S8_4"
             ]
         },
         "OUT_ACC": {
@@ -5553,7 +4868,6 @@
                         "Holds_Contract",
                         "CAMC_Status",
                         "In_Cohort",
-                        "In_Powergen_Base",
                         "Is_Channel",
                         "Segment_Verdict",
                         "Priority_Action"
@@ -5563,7 +4877,7 @@
                 }
             },
             "sources": [
-                "F_S9"
+                "F_S8_4"
             ]
         },
         "J_M": {
@@ -5610,45 +4924,6 @@
                 "J_M"
             ]
         },
-        "F_M_1": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "format": "yyyy-MM-dd",
-                        "formulaExpression": "to_date(concat(Inv_Month, '-01'))",
-                        "label": "Month_Date",
-                        "name": "Month_Date",
-                        "type": "DATE_ONLY"
-                    }
-                ]
-            },
-            "sources": [
-                "F_M_0"
-            ]
-        },
-        "F_M_2": {
-            "action": "formula",
-            "parameters": {
-                "expressionType": "SQL",
-                "fields": [
-                    {
-                        "defaultValue": "",
-                        "formulaExpression": "Revenue / 100000",
-                        "label": "Revenue_L",
-                        "name": "Revenue_L",
-                        "precision": 18,
-                        "scale": 4,
-                        "type": "NUMBER"
-                    }
-                ]
-            },
-            "sources": [
-                "F_M_1"
-            ]
-        },
         "F_M_3": {
             "action": "formula",
             "parameters": {
@@ -5665,7 +4940,7 @@
                 ]
             },
             "sources": [
-                "F_M_2"
+                "F_M_0"
             ]
         },
         "F_M_4": {
@@ -5921,13 +5196,9 @@
                 "fields": [],
                 "slice": {
                     "fields": [
-                        "Master_Id",
                         "Month",
-                        "Month_Date",
                         "Sales_Type",
-                        "Invoices",
                         "Revenue",
-                        "Revenue_L",
                         "Account_Name",
                         "Researched_Segment",
                         "Segment_Group",
@@ -5938,7 +5209,6 @@
                         "Holds_Contract",
                         "CAMC_Status",
                         "In_Cohort",
-                        "In_Powergen_Base",
                         "Is_Channel",
                         "Segment_Verdict",
                         "Priority_Action"
@@ -6068,57 +5338,6 @@
             "sources": [
                 "L_LINE"
             ]
-        },
-        "FI_COH": {
-            "action": "sqlFilter",
-            "parameters": {
-                "sqlFilterExpression": "In_Cohort = 'Yes'"
-            },
-            "sources": [
-                "F_S8"
-            ]
-        },
-        "S_RANK": {
-            "action": "schema",
-            "parameters": {
-                "fields": [],
-                "slice": {
-                    "fields": [
-                        "Account_Id",
-                        "Rank_All"
-                    ],
-                    "ignoreMissingFields": true,
-                    "mode": "SELECT"
-                }
-            },
-            "sources": [
-                "CR_RANK"
-            ]
-        },
-        "J_RANK": {
-            "action": "join",
-            "parameters": {
-                "joinType": "LOOKUP",
-                "leftKeys": [
-                    "Account_Id"
-                ],
-                "rightKeys": [
-                    "Account_Id"
-                ],
-                "rightQualifier": "RK"
-            },
-            "schema": {
-                "fields": [],
-                "slice": {
-                    "fields": [],
-                    "ignoreMissingFields": true,
-                    "mode": "DROP"
-                }
-            },
-            "sources": [
-                "F_S8",
-                "S_RANK"
-            ]
         }
     },
     "ui": {
@@ -6126,8 +5345,8 @@
             "L_INV": {
                 "label": "dmpl__SaleInvoice__c",
                 "type": "LOAD_DATASET",
-                "top": 952,
-                "left": 672.2,
+                "top": 1092.5,
+                "left": 672.4,
                 "parameters": {
                     "sampleSize": 2000
                 }
@@ -6135,8 +5354,8 @@
             "L_RO": {
                 "label": "dmpl__RepairOrder__c",
                 "type": "LOAD_DATASET",
-                "top": 531.6,
-                "left": 812,
+                "top": 672.5,
+                "left": 812.1,
                 "parameters": {
                     "sampleSize": 2000
                 }
@@ -6144,7 +5363,7 @@
             "L_ACC": {
                 "label": "Account",
                 "type": "LOAD_DATASET",
-                "top": 112.6,
+                "top": 250.3,
                 "left": 112,
                 "parameters": {
                     "sampleSize": 2000
@@ -6153,8 +5372,8 @@
             "L_AST": {
                 "label": "Asset",
                 "type": "LOAD_DATASET",
-                "top": 952.1,
-                "left": 1512.1,
+                "top": 1090.3,
+                "left": 1512,
                 "parameters": {
                     "sampleSize": 2000
                 }
@@ -6162,7 +5381,7 @@
             "L_LINE": {
                 "label": "dmpl__SaleInvoiceLine__c",
                 "type": "LOAD_DATASET",
-                "top": 252,
+                "top": 531.7,
                 "left": 1092,
                 "parameters": {
                     "sampleSize": 2000
@@ -6171,7 +5390,7 @@
             "L_ITEM": {
                 "label": "dmpl__Item__c",
                 "type": "LOAD_DATASET",
-                "top": 252,
+                "top": 392,
                 "left": 1232,
                 "parameters": {
                     "sampleSize": 2000
@@ -6180,8 +5399,8 @@
             "L_TAX": {
                 "label": "SEG_Segment_Taxonomy",
                 "type": "LOAD_DATASET",
-                "top": 1231.8,
-                "left": 2912.3,
+                "top": 1370.3,
+                "left": 2912,
                 "parameters": {
                     "sampleSize": 2000
                 }
@@ -6189,7 +5408,7 @@
             "L_HP": {
                 "label": "SEG_Model_HP",
                 "type": "LOAD_DATASET",
-                "top": 532,
+                "top": 670.3,
                 "left": 2072,
                 "parameters": {
                     "sampleSize": 2000
@@ -6198,8 +5417,8 @@
             "L_TAGS": {
                 "label": "SEG_Account_Tags",
                 "type": "LOAD_DATASET",
-                "top": 1232,
-                "left": 2772.5,
+                "top": 1370.3,
+                "left": 2772,
                 "parameters": {
                     "sampleSize": 2000
                 }
@@ -6207,7 +5426,7 @@
             "L_MAST": {
                 "label": "SEG_Account_Master",
                 "type": "LOAD_DATASET",
-                "top": 391.9,
+                "top": 530.3,
                 "left": 252,
                 "parameters": {
                     "sampleSize": 2000
@@ -6216,7 +5435,7 @@
             "L_ICLS": {
                 "label": "SEG_Item_Class",
                 "type": "LOAD_DATASET",
-                "top": 252,
+                "top": 392,
                 "left": 1372,
                 "parameters": {
                     "sampleSize": 2000
@@ -6225,13 +5444,13 @@
             "J_ACCMAP": {
                 "label": "J_ACCMAP",
                 "type": "JOIN",
-                "top": 112.6,
+                "top": 250.3,
                 "left": 252
             },
             "TRANSFORM0": {
                 "label": "TRANSFORM0",
                 "type": "TRANSFORM",
-                "top": 112.6,
+                "top": 250.3,
                 "left": 392,
                 "graph": {
                     "F_ACCMAP": {
@@ -6245,7 +5464,7 @@
             "TRANSFORM1": {
                 "label": "TRANSFORM1",
                 "type": "TRANSFORM",
-                "top": 111.9,
+                "top": 250.3,
                 "left": 532,
                 "graph": {
                     "S_ACCMAP": null
@@ -6255,8 +5474,8 @@
             "TRANSFORM2": {
                 "label": "TRANSFORM2",
                 "type": "TRANSFORM",
-                "top": 811.9,
-                "left": 672,
+                "top": 952.5,
+                "left": 672.4,
                 "graph": {
                     "F_A0": {
                         "parameters": {
@@ -6269,19 +5488,19 @@
             "FI_A": {
                 "label": "FI_A",
                 "type": "FILTER",
-                "top": 671.9,
-                "left": 671.9
+                "top": 812.5,
+                "left": 672.3
             },
             "J_A_RO": {
                 "label": "J_A_RO",
                 "type": "JOIN",
-                "top": 532.1,
-                "left": 672
+                "top": 672.5,
+                "left": 672.1
             },
             "TRANSFORM3": {
                 "label": "TRANSFORM3",
                 "type": "TRANSFORM",
-                "top": 252,
+                "top": 390.3,
                 "left": 672,
                 "graph": {
                     "F_A1": {
@@ -6295,13 +5514,13 @@
             "J_A_AM": {
                 "label": "J_A_AM",
                 "type": "JOIN",
-                "top": 112.19999999999999,
-                "left": 671.9
+                "top": 250.3,
+                "left": 672
             },
             "TRANSFORM4": {
                 "label": "TRANSFORM4",
                 "type": "TRANSFORM",
-                "top": 112.1,
+                "top": 250.3,
                 "left": 812,
                 "graph": {
                     "F_A2_0": {
@@ -6330,16 +5549,6 @@
                         }
                     },
                     "F_A3_0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_A3_1": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_A3_2": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
                         }
@@ -6378,14 +5587,6 @@
                     },
                     {
                         "source": "F_A3_0",
-                        "target": "F_A3_1"
-                    },
-                    {
-                        "source": "F_A3_1",
-                        "target": "F_A3_2"
-                    },
-                    {
-                        "source": "F_A3_2",
                         "target": "F_A3_3"
                     },
                     {
@@ -6397,8 +5598,8 @@
             "AGGREGATE0": {
                 "label": "AGGREGATE0",
                 "type": "AGGREGATE",
-                "top": 392,
-                "left": 1231.7,
+                "top": 530.3,
+                "left": 1232,
                 "graph": {
                     "AGG_A_X": null,
                     "AGG_A": null
@@ -6413,8 +5614,8 @@
             "TRANSFORM5": {
                 "label": "TRANSFORM5",
                 "type": "TRANSFORM",
-                "top": 392,
-                "left": 1371.7,
+                "top": 530.3,
+                "left": 1372,
                 "graph": {
                     "S_AMAST": null
                 },
@@ -6423,8 +5624,8 @@
             "AGGREGATE1": {
                 "label": "AGGREGATE1",
                 "type": "AGGREGATE",
-                "top": 112.1,
-                "left": 5852,
+                "top": 252.10000000000002,
+                "left": 6132,
                 "graph": {
                     "AGG_M_X": null,
                     "AGG_M": null
@@ -6439,7 +5640,7 @@
             "TRANSFORM6": {
                 "label": "TRANSFORM6",
                 "type": "TRANSFORM",
-                "top": 112.19999999999999,
+                "top": 250.3,
                 "left": 952,
                 "graph": {
                     "S_HDR": null
@@ -6449,14 +5650,14 @@
             "FI_RO": {
                 "label": "FI_RO",
                 "type": "FILTER",
-                "top": 952.9,
-                "left": 1793.4
+                "top": 1090.3,
+                "left": 1792
             },
             "TRANSFORM7": {
                 "label": "TRANSFORM7",
                 "type": "TRANSFORM",
-                "top": 812,
-                "left": 1792.1,
+                "top": 950.3,
+                "left": 1792,
                 "graph": {
                     "F_RO": {
                         "parameters": {
@@ -6475,13 +5676,13 @@
             "FI_RO2": {
                 "label": "FI_RO2",
                 "type": "FILTER",
-                "top": 672.1,
+                "top": 810.3,
                 "left": 1792
             },
             "TRANSFORM8": {
                 "label": "TRANSFORM8",
                 "type": "TRANSFORM",
-                "top": 532,
+                "top": 670.3,
                 "left": 1792,
                 "graph": {
                     "S_RO": null
@@ -6491,19 +5692,19 @@
             "FI_AST": {
                 "label": "FI_AST",
                 "type": "FILTER",
-                "top": 811.9,
+                "top": 950.3,
                 "left": 1512
             },
             "J_B_AM": {
                 "label": "J_B_AM",
                 "type": "JOIN",
-                "top": 672,
+                "top": 810.3,
                 "left": 1512
             },
             "TRANSFORM9": {
                 "label": "TRANSFORM9",
                 "type": "TRANSFORM",
-                "top": 532,
+                "top": 670.3,
                 "left": 1512,
                 "graph": {
                     "F_B0": {
@@ -6517,20 +5718,20 @@
             "J_B_SC": {
                 "label": "J_B_SC",
                 "type": "JOIN",
-                "top": 392,
-                "left": 1511.7
+                "top": 530.3,
+                "left": 1512
             },
             "J_B_RO": {
                 "label": "J_B_RO",
                 "type": "JOIN",
-                "top": 392,
-                "left": 1792.1
+                "top": 530.3,
+                "left": 1792
             },
             "TRANSFORM10": {
                 "label": "TRANSFORM10",
                 "type": "TRANSFORM",
-                "top": 392.1,
-                "left": 1932.1,
+                "top": 530.3,
+                "left": 1932,
                 "graph": {
                     "F_B1_0": {
                         "parameters": {
@@ -6626,14 +5827,14 @@
             "J_B_HP": {
                 "label": "J_B_HP",
                 "type": "JOIN",
-                "top": 392.3,
-                "left": 2072.1
+                "top": 530.3,
+                "left": 2072
             },
             "TRANSFORM11": {
                 "label": "TRANSFORM11",
                 "type": "TRANSFORM",
-                "top": 392.3,
-                "left": 2212.1,
+                "top": 530.3,
+                "left": 2212,
                 "graph": {
                     "F_B2_0": {
                         "parameters": {
@@ -6676,11 +5877,6 @@
                         }
                     },
                     "F_B3_2": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_B3_3": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
                         }
@@ -6781,10 +5977,6 @@
                     },
                     {
                         "source": "F_B3_2",
-                        "target": "F_B3_3"
-                    },
-                    {
-                        "source": "F_B3_3",
                         "target": "F_B3_4"
                     },
                     {
@@ -6836,7 +6028,7 @@
             "AGGREGATE2": {
                 "label": "AGGREGATE2",
                 "type": "AGGREGATE",
-                "top": 531.3,
+                "top": 670.3,
                 "left": 2772,
                 "graph": {
                     "AGG_B_X": null,
@@ -6852,14 +6044,14 @@
             "FI_CL": {
                 "label": "FI_CL",
                 "type": "FILTER",
-                "top": 392.3,
-                "left": 2352.1
+                "top": 530.3,
+                "left": 2352
             },
             "AGGREGATE3": {
                 "label": "AGGREGATE3",
                 "type": "AGGREGATE",
-                "top": 392.3,
-                "left": 2492.1,
+                "top": 530.3,
+                "left": 2492,
                 "graph": {
                     "AGG_CL_X": null,
                     "AGG_CL": null
@@ -6874,8 +6066,8 @@
             "TRANSFORM12": {
                 "label": "TRANSFORM12",
                 "type": "TRANSFORM",
-                "top": 392.3,
-                "left": 2632.1,
+                "top": 530.3,
+                "left": 2632,
                 "graph": {
                     "CR_CL": null
                 },
@@ -6884,35 +6076,19 @@
             "FI_CL2": {
                 "label": "FI_CL2",
                 "type": "FILTER",
-                "top": 392.3,
-                "left": 2772.1
-            },
-            "AGGREGATE4": {
-                "label": "AGGREGATE4",
-                "type": "AGGREGATE",
-                "top": 532,
-                "left": 3472,
-                "graph": {
-                    "AGG_CLT_X": null,
-                    "AGG_CLT": null
-                },
-                "connectors": [
-                    {
-                        "source": "AGG_CLT_X",
-                        "target": "AGG_CLT"
-                    }
-                ]
+                "top": 530.3,
+                "left": 2772
             },
             "FI_CH": {
                 "label": "FI_CH",
                 "type": "FILTER",
-                "top": 672,
-                "left": 2352.5
+                "top": 810.3,
+                "left": 2352
             },
             "AGGREGATE5": {
                 "label": "AGGREGATE5",
                 "type": "AGGREGATE",
-                "top": 812,
+                "top": 950.3,
                 "left": 3052,
                 "graph": {
                     "AGG_CH_X": null,
@@ -6928,7 +6104,7 @@
             "TRANSFORM13": {
                 "label": "TRANSFORM13",
                 "type": "TRANSFORM",
-                "top": 672,
+                "top": 810.3,
                 "left": 3052,
                 "graph": {
                     "CR_CH": null
@@ -6938,13 +6114,13 @@
             "FI_CH2": {
                 "label": "FI_CH2",
                 "type": "FILTER",
-                "top": 531.9,
+                "top": 670.3,
                 "left": 3052
             },
             "AGGREGATE6": {
                 "label": "AGGREGATE6",
                 "type": "AGGREGATE",
-                "top": 532.3,
+                "top": 670.3,
                 "left": 3612,
                 "graph": {
                     "AGG_CHT_X": null,
@@ -6960,14 +6136,14 @@
             "FI_CK": {
                 "label": "FI_CK",
                 "type": "FILTER",
-                "top": 951.4,
-                "left": 2352.5
+                "top": 1090.3,
+                "left": 2352
             },
             "AGGREGATE7": {
                 "label": "AGGREGATE7",
                 "type": "AGGREGATE",
-                "top": 951.2,
-                "left": 3192.1,
+                "top": 1090.3,
+                "left": 3192,
                 "graph": {
                     "AGG_CK_X": null,
                     "AGG_CK": null
@@ -6982,8 +6158,8 @@
             "TRANSFORM14": {
                 "label": "TRANSFORM14",
                 "type": "TRANSFORM",
-                "top": 672,
-                "left": 3192.2,
+                "top": 810.3,
+                "left": 3192,
                 "graph": {
                     "CR_CK": null
                 },
@@ -6992,19 +6168,19 @@
             "FI_CK2": {
                 "label": "FI_CK2",
                 "type": "FILTER",
-                "top": 532,
+                "top": 670.3,
                 "left": 3192
             },
             "FI_CP": {
                 "label": "FI_CP",
                 "type": "FILTER",
-                "top": 812.6,
-                "left": 2352.1
+                "top": 950.3,
+                "left": 2352
             },
             "AGGREGATE8": {
                 "label": "AGGREGATE8",
                 "type": "AGGREGATE",
-                "top": 812,
+                "top": 950.3,
                 "left": 3332,
                 "graph": {
                     "AGG_CP_X": null,
@@ -7020,7 +6196,7 @@
             "TRANSFORM15": {
                 "label": "TRANSFORM15",
                 "type": "TRANSFORM",
-                "top": 672,
+                "top": 810.3,
                 "left": 3332,
                 "graph": {
                     "CR_CP": null
@@ -7030,39 +6206,34 @@
             "FI_CP2": {
                 "label": "FI_CP2",
                 "type": "FILTER",
-                "top": 532.1,
+                "top": 670.3,
                 "left": 3332
             },
             "J_E_H": {
                 "label": "J_E_H",
                 "type": "JOIN",
-                "top": 111.9,
+                "top": 250.3,
                 "left": 1092
             },
             "J_E_I": {
                 "label": "J_E_I",
                 "type": "JOIN",
-                "top": 112,
+                "top": 250.3,
                 "left": 1232
             },
             "J_E_C": {
                 "label": "J_E_C",
                 "type": "JOIN",
-                "top": 112,
+                "top": 250.3,
                 "left": 1372
             },
             "TRANSFORM16": {
                 "label": "TRANSFORM16",
                 "type": "TRANSFORM",
-                "top": 112,
+                "top": 250.3,
                 "left": 1512,
                 "graph": {
                     "F_E_0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_E_1": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
                         }
@@ -7086,20 +6257,11 @@
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
                         }
-                    },
-                    "F_E": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
                     }
                 },
                 "connectors": [
                     {
                         "source": "F_E_0",
-                        "target": "F_E_1"
-                    },
-                    {
-                        "source": "F_E_1",
                         "target": "F_E_2"
                     },
                     {
@@ -7113,17 +6275,13 @@
                     {
                         "source": "F_E_4",
                         "target": "F_E_5"
-                    },
-                    {
-                        "source": "F_E_5",
-                        "target": "F_E"
                     }
                 ]
             },
             "AGGREGATE9": {
                 "label": "AGGREGATE9",
                 "type": "AGGREGATE",
-                "top": 112.1,
+                "top": 250.3,
                 "left": 1652,
                 "graph": {
                     "AGG_E_X": null,
@@ -7139,79 +6297,73 @@
             "FI_SP": {
                 "label": "FI_SP",
                 "type": "FILTER",
-                "top": 393,
-                "left": 392.3
+                "top": 530.3,
+                "left": 392
             },
             "J_S_A": {
                 "label": "J_S_A",
                 "type": "JOIN",
-                "top": 1092.2,
+                "top": 1232.3,
                 "left": 1232.5
             },
             "J_S_T": {
                 "label": "J_S_T",
                 "type": "JOIN",
-                "top": 1092.2,
-                "left": 2772.2
+                "top": 1230.3,
+                "left": 2772
             },
             "J_S_X": {
                 "label": "J_S_X",
                 "type": "JOIN",
-                "top": 1092.2,
-                "left": 2912.5
+                "top": 1230.3,
+                "left": 2912
             },
             "J_S_B": {
                 "label": "J_S_B",
                 "type": "JOIN",
-                "top": 531.8,
+                "top": 670.3,
                 "left": 2912
             },
             "J_S_CL": {
                 "label": "J_S_CL",
                 "type": "JOIN",
-                "top": 392.3,
-                "left": 2912.1
+                "top": 530.3,
+                "left": 2912
             },
             "J_S_CH": {
                 "label": "J_S_CH",
                 "type": "JOIN",
-                "top": 392.3,
-                "left": 3052.1
+                "top": 530.3,
+                "left": 3052
             },
             "J_S_CK": {
                 "label": "J_S_CK",
                 "type": "JOIN",
-                "top": 392.3,
-                "left": 3192.1
+                "top": 530.3,
+                "left": 3192
             },
             "J_S_CP": {
                 "label": "J_S_CP",
                 "type": "JOIN",
-                "top": 392.3,
-                "left": 3332.1
-            },
-            "J_S_CLT": {
-                "label": "J_S_CLT",
-                "type": "JOIN",
-                "top": 392.3,
-                "left": 3472.1
+                "top": 530.3,
+                "left": 3332
             },
             "J_S_CHT": {
                 "label": "J_S_CHT",
                 "type": "JOIN",
-                "top": 392.3,
-                "left": 3612.1
+                "top": 530.3,
+                "left": 3612
             },
             "J_S_E": {
                 "label": "J_S_E",
                 "type": "JOIN",
-                "top": 252,
+                "top": 390.3,
                 "left": 3612
             },
             "TRANSFORM17": {
                 "label": "TRANSFORM17",
                 "type": "TRANSFORM",
-                "top": 250.2,
+                "top": 390.3,
                 "left": 4032,
                 "graph": {
                     "F_S1_0": {
@@ -7269,27 +6421,12 @@
                             "type": "BASE_FORMULA_UI"
                         }
                     },
-                    "F_S1_11": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
                     "F_S1_12": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
                         }
                     },
                     "F_S1_13": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_S1_14": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_S1_15": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
                         }
@@ -7354,11 +6491,6 @@
                             "type": "BASE_FORMULA_UI"
                         }
                     },
-                    "F_S1_28": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
                     "F_S1_29": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
@@ -7379,11 +6511,6 @@
                             "type": "BASE_FORMULA_UI"
                         }
                     },
-                    "F_S1_33": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
                     "F_S1_34": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
@@ -7400,11 +6527,6 @@
                         }
                     },
                     "F_S1_37": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_S1_38": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
                         }
@@ -7430,16 +6552,6 @@
                         }
                     },
                     "F_S2_0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_S2_1": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_S2_2": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
                         }
@@ -7474,11 +6586,6 @@
                             "type": "BASE_FORMULA_UI"
                         }
                     },
-                    "F_S2_9": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
                     "F_S2_10": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
@@ -7504,22 +6611,12 @@
                             "type": "BASE_FORMULA_UI"
                         }
                     },
-                    "F_S2_15": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
                     "F_S2_16": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
                         }
                     },
                     "F_S2_16B": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_S2_17": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
                         }
@@ -7540,11 +6637,6 @@
                         }
                     },
                     "F_S2_21": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_S2_22": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
                         }
@@ -7584,31 +6676,6 @@
                             "type": "BASE_FORMULA_UI"
                         }
                     },
-                    "F_S2_30": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_S2_31": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_S2_32": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_S2_33": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_S2": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
                     "F_S3_0": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
@@ -7640,11 +6707,6 @@
                         }
                     },
                     "F_S4_0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_S4_1": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
                         }
@@ -7698,10 +6760,6 @@
                     },
                     {
                         "source": "F_S1_10",
-                        "target": "F_S1_11"
-                    },
-                    {
-                        "source": "F_S1_11",
                         "target": "F_S1_12"
                     },
                     {
@@ -7710,14 +6768,6 @@
                     },
                     {
                         "source": "F_S1_13",
-                        "target": "F_S1_14"
-                    },
-                    {
-                        "source": "F_S1_14",
-                        "target": "F_S1_15"
-                    },
-                    {
-                        "source": "F_S1_15",
                         "target": "F_S1_16"
                     },
                     {
@@ -7766,10 +6816,6 @@
                     },
                     {
                         "source": "F_S1_27",
-                        "target": "F_S1_28"
-                    },
-                    {
-                        "source": "F_S1_28",
                         "target": "F_S1_29"
                     },
                     {
@@ -7786,10 +6832,6 @@
                     },
                     {
                         "source": "F_S1_32",
-                        "target": "F_S1_33"
-                    },
-                    {
-                        "source": "F_S1_33",
                         "target": "F_S1_34"
                     },
                     {
@@ -7806,10 +6848,6 @@
                     },
                     {
                         "source": "F_S1_37",
-                        "target": "F_S1_38"
-                    },
-                    {
-                        "source": "F_S1_38",
                         "target": "F_S1_39"
                     },
                     {
@@ -7830,14 +6868,6 @@
                     },
                     {
                         "source": "F_S2_0",
-                        "target": "F_S2_1"
-                    },
-                    {
-                        "source": "F_S2_1",
-                        "target": "F_S2_2"
-                    },
-                    {
-                        "source": "F_S2_2",
                         "target": "F_S2_3"
                     },
                     {
@@ -7862,10 +6892,6 @@
                     },
                     {
                         "source": "F_S2_8",
-                        "target": "F_S2_9"
-                    },
-                    {
-                        "source": "F_S2_9",
                         "target": "F_S2_10"
                     },
                     {
@@ -7886,10 +6912,6 @@
                     },
                     {
                         "source": "F_S2_14",
-                        "target": "F_S2_15"
-                    },
-                    {
-                        "source": "F_S2_15",
                         "target": "F_S2_16"
                     },
                     {
@@ -7898,10 +6920,6 @@
                     },
                     {
                         "source": "F_S2_16B",
-                        "target": "F_S2_17"
-                    },
-                    {
-                        "source": "F_S2_17",
                         "target": "F_S2_18"
                     },
                     {
@@ -7918,10 +6936,6 @@
                     },
                     {
                         "source": "F_S2_21",
-                        "target": "F_S2_22"
-                    },
-                    {
-                        "source": "F_S2_22",
                         "target": "F_S2_23"
                     },
                     {
@@ -7950,26 +6964,6 @@
                     },
                     {
                         "source": "F_S2_29",
-                        "target": "F_S2_30"
-                    },
-                    {
-                        "source": "F_S2_30",
-                        "target": "F_S2_31"
-                    },
-                    {
-                        "source": "F_S2_31",
-                        "target": "F_S2_32"
-                    },
-                    {
-                        "source": "F_S2_32",
-                        "target": "F_S2_33"
-                    },
-                    {
-                        "source": "F_S2_33",
-                        "target": "F_S2"
-                    },
-                    {
-                        "source": "F_S2",
                         "target": "F_S3_0"
                     },
                     {
@@ -7998,10 +6992,6 @@
                     },
                     {
                         "source": "F_S4_0",
-                        "target": "F_S4_1"
-                    },
-                    {
-                        "source": "F_S4_1",
                         "target": "F_S4"
                     }
                 ]
@@ -8009,14 +6999,14 @@
             "FI_BN": {
                 "label": "FI_BN",
                 "type": "FILTER",
-                "top": 250.2,
+                "top": 390.3,
                 "left": 4172
             },
             "AGGREGATE10": {
                 "label": "AGGREGATE10",
                 "type": "AGGREGATE",
-                "top": 812,
-                "left": 5011.9,
+                "top": 810.5,
+                "left": 5012.3,
                 "graph": {
                     "AGG_BN_X": null,
                     "AGG_BN": null
@@ -8031,13 +7021,13 @@
             "FI_BNK": {
                 "label": "FI_BNK",
                 "type": "FILTER",
-                "top": 250.2,
+                "top": 390.2,
                 "left": 4312
             },
             "TRANSFORM18": {
                 "label": "TRANSFORM18",
                 "type": "TRANSFORM",
-                "top": 252,
+                "top": 390.2,
                 "left": 4452,
                 "graph": {
                     "CR_BNK": null
@@ -8047,7 +7037,7 @@
             "AGGREGATE11": {
                 "label": "AGGREGATE11",
                 "type": "AGGREGATE",
-                "top": 670.2,
+                "top": 810.2,
                 "left": 4452,
                 "graph": {
                     "AGG_BNK_X": null,
@@ -8063,19 +7053,19 @@
             "J_BNK": {
                 "label": "J_BNK",
                 "type": "JOIN",
-                "top": 250.2,
+                "top": 390.3,
                 "left": 4592
             },
             "FI_BNK2": {
                 "label": "FI_BNK2",
                 "type": "FILTER",
-                "top": 250.2,
+                "top": 390.3,
                 "left": 4732
             },
             "TRANSFORM19": {
                 "label": "TRANSFORM19",
                 "type": "TRANSFORM",
-                "top": 250.2,
+                "top": 390.3,
                 "left": 4872,
                 "graph": {
                     "S_BNK": null
@@ -8085,13 +7075,13 @@
             "FI_BNG": {
                 "label": "FI_BNG",
                 "type": "FILTER",
-                "top": 390.2,
+                "top": 530.2,
                 "left": 4312
             },
             "TRANSFORM20": {
                 "label": "TRANSFORM20",
                 "type": "TRANSFORM",
-                "top": 392,
+                "top": 530.2,
                 "left": 4452,
                 "graph": {
                     "CR_BNG": null
@@ -8101,7 +7091,7 @@
             "AGGREGATE12": {
                 "label": "AGGREGATE12",
                 "type": "AGGREGATE",
-                "top": 810.2,
+                "top": 950.2,
                 "left": 4452,
                 "graph": {
                     "AGG_BNG_X": null,
@@ -8117,20 +7107,20 @@
             "J_BNG": {
                 "label": "J_BNG",
                 "type": "JOIN",
-                "top": 390.2,
+                "top": 530.3,
                 "left": 4592
             },
             "FI_BNG2": {
                 "label": "FI_BNG2",
                 "type": "FILTER",
-                "top": 390.2,
-                "left": 4732
+                "top": 531.9,
+                "left": 4872
             },
             "TRANSFORM21": {
                 "label": "TRANSFORM21",
                 "type": "TRANSFORM",
-                "top": 390.2,
-                "left": 4872,
+                "top": 532,
+                "left": 5152,
                 "graph": {
                     "S_BNG": null
                 },
@@ -8139,13 +7129,13 @@
             "FI_BNR": {
                 "label": "FI_BNR",
                 "type": "FILTER",
-                "top": 530.2,
+                "top": 670.2,
                 "left": 4312
             },
             "TRANSFORM22": {
                 "label": "TRANSFORM22",
                 "type": "TRANSFORM",
-                "top": 530.2,
+                "top": 670.2,
                 "left": 4452,
                 "graph": {
                     "CR_BNR": null
@@ -8155,8 +7145,8 @@
             "AGGREGATE13": {
                 "label": "AGGREGATE13",
                 "type": "AGGREGATE",
-                "top": 951.5,
-                "left": 4452.5,
+                "top": 1090.2,
+                "left": 4452,
                 "graph": {
                     "AGG_BNR_X": null,
                     "AGG_BNR": null
@@ -8171,20 +7161,20 @@
             "J_BNR": {
                 "label": "J_BNR",
                 "type": "JOIN",
-                "top": 530.2,
+                "top": 670.3,
                 "left": 4592
             },
             "FI_BNR2": {
                 "label": "FI_BNR2",
                 "type": "FILTER",
-                "top": 530.2,
+                "top": 670.3,
                 "left": 4732
             },
             "TRANSFORM23": {
                 "label": "TRANSFORM23",
                 "type": "TRANSFORM",
-                "top": 530.2,
-                "left": 4872,
+                "top": 672,
+                "left": 5292,
                 "graph": {
                     "S_BNR": null
                 },
@@ -8193,31 +7183,31 @@
             "J_S_BN": {
                 "label": "J_S_BN",
                 "type": "JOIN",
-                "top": 671.6,
+                "top": 532,
                 "left": 5012
             },
             "J_S_BNK": {
                 "label": "J_S_BNK",
                 "type": "JOIN",
-                "top": 250.2,
+                "top": 390.3,
                 "left": 5012
             },
             "J_S_BNG": {
                 "label": "J_S_BNG",
                 "type": "JOIN",
-                "top": 250.2,
+                "top": 390.3,
                 "left": 5152
             },
             "J_S_BNR": {
                 "label": "J_S_BNR",
                 "type": "JOIN",
-                "top": 250.2,
+                "top": 390.2,
                 "left": 5292
             },
             "L_SC": {
                 "label": "SEG_Segment_Scorecard",
                 "type": "LOAD_DATASET",
-                "top": 392.1,
+                "top": 530.2,
                 "left": 5432,
                 "parameters": {
                     "sampleSize": 2000
@@ -8226,13 +7216,13 @@
             "J_S_V": {
                 "label": "J_S_V",
                 "type": "JOIN",
-                "top": 250.2,
+                "top": 390.2,
                 "left": 5432
             },
             "TRANSFORM24": {
                 "label": "TRANSFORM24",
                 "type": "TRANSFORM",
-                "top": 250.2,
+                "top": 390.2,
                 "left": 5572,
                 "graph": {
                     "F_S5_0": {
@@ -8300,11 +7290,6 @@
                             "type": "BASE_FORMULA_UI"
                         }
                     },
-                    "F_S7_4": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
                     "F_S7_5": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
@@ -8336,11 +7321,6 @@
                         }
                     },
                     "F_S8_4": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_S8": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
                         }
@@ -8397,10 +7377,6 @@
                     },
                     {
                         "source": "F_S7_3",
-                        "target": "F_S7_4"
-                    },
-                    {
-                        "source": "F_S7_4",
                         "target": "F_S7_5"
                     },
                     {
@@ -8426,18 +7402,14 @@
                     {
                         "source": "F_S8_3",
                         "target": "F_S8_4"
-                    },
-                    {
-                        "source": "F_S8_4",
-                        "target": "F_S8"
                     }
                 ]
             },
             "TRANSFORM25": {
                 "label": "TRANSFORM25",
                 "type": "TRANSFORM",
-                "top": 392.1,
-                "left": 5992,
+                "top": 532.3,
+                "left": 6133.5,
                 "graph": {
                     "S_OUT": null
                 },
@@ -8446,14 +7418,14 @@
             "OUT_ACC": {
                 "label": "OUT_ACC",
                 "type": "OUTPUT",
-                "top": 392,
-                "left": 6132
+                "top": 532.3,
+                "left": 6273.5
             },
             "TRANSFORM26": {
                 "label": "TRANSFORM26",
                 "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 5712,
+                "top": 392.1,
+                "left": 5992,
                 "graph": {
                     "S_SLICE": null
                 },
@@ -8462,26 +7434,16 @@
             "J_M": {
                 "label": "J_M",
                 "type": "JOIN",
-                "top": 250.2,
-                "left": 5852
+                "top": 392.3,
+                "left": 6131.9
             },
             "TRANSFORM27": {
                 "label": "TRANSFORM27",
                 "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 5992,
+                "top": 392.3,
+                "left": 6271.9,
                 "graph": {
                     "F_M_0": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_M_1": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        }
-                    },
-                    "F_M_2": {
                         "parameters": {
                             "type": "BASE_FORMULA_UI"
                         }
@@ -8561,14 +7523,6 @@
                 "connectors": [
                     {
                         "source": "F_M_0",
-                        "target": "F_M_1"
-                    },
-                    {
-                        "source": "F_M_1",
-                        "target": "F_M_2"
-                    },
-                    {
-                        "source": "F_M_2",
                         "target": "F_M_3"
                     },
                     {
@@ -8632,13 +7586,13 @@
             "OUT_MON": {
                 "label": "OUT_MON",
                 "type": "OUTPUT",
-                "top": 250.2,
-                "left": 6132
+                "top": 392.3,
+                "left": 6413.5
             },
             "L_CLM": {
                 "label": "dmpl__Claim__c",
                 "type": "LOAD_DATASET",
-                "top": 392,
+                "top": 530.3,
                 "left": 532,
                 "parameters": {
                     "sampleSize": 2000
@@ -8647,14 +7601,14 @@
             "J_A_CLM": {
                 "label": "J_A_CLM",
                 "type": "JOIN",
-                "top": 392.2,
+                "top": 530.3,
                 "left": 672
             },
             "L_CSB": {
                 "label": "Customer Segment Base",
                 "type": "LOAD_DATASET",
-                "top": 672,
-                "left": 3892.4,
+                "top": 810.3,
+                "left": 3892,
                 "parameters": {
                     "sampleSize": 2000
                 }
@@ -8662,63 +7616,14 @@
             "J_S_CSB": {
                 "label": "J_S_CSB",
                 "type": "JOIN",
-                "top": 250.2,
+                "top": 390.3,
                 "left": 3892
             },
             "FI_LINE": {
                 "label": "Lines since Feb 2025",
                 "type": "FILTER",
-                "top": 252,
-                "left": 1232
-            },
-            "FI_COH": {
-                "label": "Top RFM accounts",
-                "type": "FILTER",
-                "top": 392.2,
-                "left": 5572
-            },
-            "T_CR_RANK": {
-                "label": "Cohort rank",
-                "type": "TRANSFORM",
-                "top": 532.2,
-                "left": 5712,
-                "graph": {
-                    "CR_RANK": {
-                        "label": "Cohort rank"
-                    }
-                },
-                "connectors": []
-            },
-            "T_S_RANK": {
-                "label": "Rank columns",
-                "type": "TRANSFORM",
-                "top": 532.2,
-                "left": 5852,
-                "graph": {
-                    "S_RANK": null
-                },
-                "connectors": []
-            },
-            "J_RANK": {
-                "label": "Lookup cohort rank",
-                "type": "JOIN",
-                "top": 250.2,
-                "left": 5852
-            },
-            "T_F_S9": {
-                "label": "Cohort_Rank",
-                "type": "TRANSFORM",
-                "top": 250.2,
-                "left": 5992,
-                "graph": {
-                    "F_S9": {
-                        "parameters": {
-                            "type": "BASE_FORMULA_UI"
-                        },
-                        "label": "Cohort_Rank"
-                    }
-                },
-                "connectors": []
+                "top": 392,
+                "left": 1092
             }
         },
         "connectors": [
@@ -8869,10 +7774,6 @@
             {
                 "source": "TRANSFORM12",
                 "target": "FI_CL2"
-            },
-            {
-                "source": "AGGREGATE3",
-                "target": "AGGREGATE4"
             },
             {
                 "source": "TRANSFORM11",
@@ -9028,14 +7929,6 @@
             },
             {
                 "source": "J_S_CP",
-                "target": "J_S_CLT"
-            },
-            {
-                "source": "AGGREGATE4",
-                "target": "J_S_CLT"
-            },
-            {
-                "source": "J_S_CLT",
                 "target": "J_S_CHT"
             },
             {
@@ -9191,8 +8084,16 @@
                 "target": "TRANSFORM24"
             },
             {
+                "source": "TRANSFORM24",
+                "target": "TRANSFORM25"
+            },
+            {
                 "source": "TRANSFORM25",
                 "target": "OUT_ACC"
+            },
+            {
+                "source": "TRANSFORM24",
+                "target": "TRANSFORM26"
             },
             {
                 "source": "AGGREGATE1",
@@ -9219,10 +8120,6 @@
                 "target": "J_A_CLM"
             },
             {
-                "source": "L_LINE",
-                "target": "FI_LINE"
-            },
-            {
                 "source": "J_S_E",
                 "target": "J_S_CSB"
             },
@@ -9231,36 +8128,8 @@
                 "target": "J_S_CSB"
             },
             {
-                "source": "TRANSFORM24",
-                "target": "FI_COH"
-            },
-            {
-                "source": "TRANSFORM24",
-                "target": "J_RANK"
-            },
-            {
-                "source": "FI_COH",
-                "target": "T_CR_RANK"
-            },
-            {
-                "source": "T_CR_RANK",
-                "target": "T_S_RANK"
-            },
-            {
-                "source": "T_S_RANK",
-                "target": "J_RANK"
-            },
-            {
-                "source": "J_RANK",
-                "target": "T_F_S9"
-            },
-            {
-                "source": "T_F_S9",
-                "target": "TRANSFORM25"
-            },
-            {
-                "source": "T_F_S9",
-                "target": "TRANSFORM26"
+                "source": "L_LINE",
+                "target": "FI_LINE"
             }
         ],
         "hiddenColumns": []
